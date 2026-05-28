@@ -466,14 +466,14 @@ a{
   /* bg-slate-200/30 */
 }
 
-/* Trusted By Section (Animated Particles + Carousel) */
+/* Trusted By Section */
 
 .trusted-by-section {
   position: relative;
   width: 100%;
   padding: 8rem 0 5rem 0; 
   margin-top: -6rem; 
-  background: linear-gradient(to bottom, transparent 0%, #ffffff 25%, #ffffff 100%);
+  background: linear-gradient(to bottom, transparent 0%, #fafafa 25%, #fafafa 100%);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -504,6 +504,8 @@ a{
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+
 
 .logo-carousel {
   overflow: hidden;
@@ -544,15 +546,53 @@ a{
 
 /* Solutions css */
 .lifecycle-section {
-  padding: 2rem 2rem;
-  background-color: #ffffff;
+  background: #fafafa;
+  padding: 4rem 2rem;
   position: relative;
+  background-size: 80px 100px;
+  background-position: center top;
+}
+
+.lifecycle-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(5, 0, 64, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 0, 64, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+  z-index: -2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 100%);
+}
+
+.lifecycle-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 800px;
+  background: radial-gradient(ellipse at top, rgba(246, 154, 92, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.solutions-content-wrapper, .lifecycle-container{
+  position: relative;
+  z-index: 10;
 }
 
 .section-heading {
   text-align: center;
-  font-family: "Playfair Display", serif;
-  font-size: 2.5rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 3rem;
   color: var(--primary-text);
   margin-bottom: 1rem;
 }
@@ -609,7 +649,7 @@ a{
     left: 0;
     width: 100%;
     height: 33%; /* Updated via JS */
-    background: linear-gradient(to bottom, #4338ca, #8b5cf6);
+    background: linear-gradient(to bottom, rgba(179, 73, 3, 0.221), rgb(82, 34, 2));
     transition: height 0.4s ease;
   }
 
@@ -683,22 +723,27 @@ a{
 }
 
 .bento-card {
-  background-color: var(--hover-bg);
+  background-color: #ffffff;
   border: 1px solid var(--light-gray);
   border-radius: 1rem;
   padding: 2rem;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
 .bento-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
   border-color: #cbd5e1;
 }
 
 .card-icon {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
+  width: 20%;
+  margin-bottom: 1rem;
+}
+
+.card-icon img{
+  width: 100%;
 }
 
 .bento-card h4 {
@@ -714,4 +759,3 @@ a{
   color: var(--secondary-text);
   line-height: 1.5;
 }
-

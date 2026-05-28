@@ -145,3 +145,4 @@ document.addEventListener('DOMContentLoaded', () => {
         steps.forEach(step => spyObserver.observe(step));
     }
 });
+
