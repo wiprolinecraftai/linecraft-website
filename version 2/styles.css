@@ -851,15 +851,12 @@ a {
   line-height: 1.6;
 }
 
-/* Premium Image Container */
 .product-image-container {
-  width: 100%;
+  width: 90%;
   margin: 0 auto 5rem auto;
   border-radius: 16px;
-  /* Smooth, modern corners */
   overflow: hidden;
   border: 1px solid rgba(203, 213, 225, 0.6);
-  /* The "Apple-style" floating shadow */
   box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.08), 0 0 40px rgba(0, 0, 0, 0.02);
   background-color: #ffffff;
 }
@@ -868,10 +865,8 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  /* Maintains a standard 16:9 ratio before your real images load */
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background-color: var(--light-gray);
+  object-fit: fill;
 }
 
 /* Feature Grid */
