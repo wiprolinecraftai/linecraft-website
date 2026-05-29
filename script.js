@@ -475,9 +475,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     // Fade back in & scale down
                     spotImg.classList.remove('fade-transition');
-                }, 200); // 200ms halfway point
+                }, 200); 
             });
         });
+
+        // --- NEW CODE: Set the initial state on page load ---
+        const firstActiveItem = document.querySelector('.roster-item.active') || rosterItems[0];
+        if (firstActiveItem) {
+            spotImg.src = firstActiveItem.getAttribute('data-img');
+            spotName.textContent = firstActiveItem.getAttribute('data-name');
+            spotRole.textContent = firstActiveItem.getAttribute('data-role');
+            spotQuote.textContent = `"${firstActiveItem.getAttribute('data-quote')}"`;
+        }
     };
 
     initTeamSpotlight();
