@@ -507,3 +507,65 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     initCultureMarquee();
+
+    // Blog filtering
+    const initBlogFilters = () => {
+        const filterBtns = document.querySelectorAll('.b-filter-btn');
+        const blogCards = document.querySelectorAll('.b-card');
+
+        if (!filterBtns.length || !blogCards.length) return;
+
+        // 1. Assign a unique transition name to each card 
+        // This tells the browser to track these specific elements as they move
+        blogCards.forEach((card, index) => {
+            card.style.viewTransitionName = `blog-card-${index}`;
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const targetCategory = btn.getAttribute('data-category');
+
+                // The function that actually changes the layout
+                const updateLayout = () => {
+                    blogCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (targetCategory === 'all' || cardCategory === targetCategory) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none'; // Completely removes it from grid flow
+                        }
+                    });
+                };
+
+                // Trigger the smooth reorganization using the View Transitions API
+                if (document.startViewTransition) {
+                    document.startViewTransition(updateLayout);
+                } else {
+                    // Fallback for older browsers
+                    updateLayout();
+                }
+            });
+        });
+    };
+
+    initBlogFilters();
+
+    // article reading progress
+    const initProgressBar = () => {
+        const progressBar = document.getElementById('reading-progress');
+        
+        if (!progressBar) return;
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        });
+    };
+
+    initProgressBar();
