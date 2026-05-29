@@ -2984,3 +2984,388 @@ body {
 }
 
 .back-to-blog a:hover { color: var(--primary-text); }
+
+/* case study listing */
+
+.cs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.cs-header-section {
+  padding: 8rem 0 4rem 0;
+  text-align: center;
+  background-color: #fafafa;
+}
+
+/* Featured Case Study */
+.cs-featured-section {
+  padding-bottom: 6rem;
+  background-color: #fafafa;
+}
+
+.cs-featured-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #050040; /* Brand dark blue */
+  border-radius: 24px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px rgba(5,0,64,0.15);
+}
+
+@media (min-width: 1024px) {
+  .cs-featured-card {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.cs-featured-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px -12px rgba(5,0,64,0.3);
+}
+
+.csf-image-wrapper {
+  position: relative;
+  height: 300px;
+}
+
+@media (min-width: 1024px) {
+  .csf-image-wrapper { height: 100%; min-height: 500px; }
+}
+
+.csf-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8; /* Slight dim to fit dark theme */
+  transition: transform 0.6s ease;
+}
+
+.cs-featured-card:hover .csf-image { transform: scale(1.05); }
+
+.csf-brand-logo {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 10;
+  background: rgba(255,255,255,0.9);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.csf-brand-logo img {
+  height: 30px;
+  width: auto;
+}
+
+.csf-content { padding: 4rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+
+.csf-industry {
+  color: #db6ccc; /* Brand pink */
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.csf-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.csf-excerpt {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+}
+
+/* Metrics Row inside Featured Card */
+.csf-metrics {
+  display: flex;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.csf-metric { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.csf-metric-val {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #4ade80; /* Success green */
+}
+
+.csf-metric-lbl {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Case Studies Grid */
+.cs-grid-section {
+  padding-bottom: 8rem;
+  background-color: #fafafa;
+}
+
+.cs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.cs-filter-btn {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--secondary-text);
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cs-filter-btn:hover { background: var(--hover-bg); color: var(--primary-text); }
+.cs-filter-btn.active { background: #050040; color: #ffffff; border-color: #050040; }
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) { .cs-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.cs-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.cs-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
+  border-color: #cbd5e1;
+}
+
+.csc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.csc-logo { height: 35px; width: auto; max-width: 120px; object-fit: contain; }
+
+.csc-industry {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.csc-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  flex: 1; /* Pushes metric to bottom */
+}
+
+.csc-metric-callout {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #f8fafc;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+}
+
+.csc-m-val {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #db6ccc; /* Brand pink */
+}
+
+.csc-m-lbl {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  color: var(--secondary-text);
+  line-height: 1.3;
+}
+
+
+/* case study details */
+
+/* Detail Hero */
+.csd-hero-section {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 2rem 4rem 2rem;
+  overflow: hidden;
+  margin-top: -80px; /* Pull up under transparent nav if needed */
+}
+
+.csd-hero-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1;
+}
+
+.csd-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+
+.csd-hero-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(5, 0, 64, 0.95) 0%, rgba(5, 0, 64, 0.8) 100%);
+}
+
+.csd-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.csd-client-logo {
+  height: 40px;
+  width: auto;
+  background: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.csd-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) { .csd-title { font-size: 3.5rem; } }
+
+.csd-subtitle {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.25rem;
+  color: #cbd5e1;
+}
+
+/* Detail Layout Grid */
+.csd-body-section {
+  padding: 6rem 0 8rem 0;
+  background: #fafafa;
+}
+
+.csd-layout-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .csd-layout-grid {
+    grid-template-columns: 350px 1fr;
+    align-items: start;
+  }
+}
+
+/* Sidebar Quick Facts */
+.csd-sidebar { display: block; } /* Always visible, unlike blog TOC */
+
+.csd-sticky-panel {
+  position: sticky;
+  top: 8rem;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.csd-panel-block { margin-bottom: 2.5rem; }
+.csd-panel-block:last-child { margin-bottom: 0; }
+
+.csd-panel-block h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.csd-panel-block p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  color: var(--primary-text);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.csd-tags {
+  list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+
+.csd-tags li {
+  background: var(--light-gray);
+  color: var(--primary-text);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.csd-results-block {
+  padding-top: 2rem;
+  border-top: 1px solid var(--light-gray);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}

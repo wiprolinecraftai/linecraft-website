@@ -510,9 +510,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Blog filtering
     const initBlogFilters = () => {
-        const filterBtns = document.querySelectorAll('.b-filter-btn');
-        const blogCards = document.querySelectorAll('.b-card');
-
+        const initBlogFilters = () => {
+        // Find both blog and case study elements
+        const filterBtns = document.querySelectorAll('.b-filter-btn, .cs-filter-btn');
+        const blogCards = document.querySelectorAll('.b-card, .cs-card');
         if (!filterBtns.length || !blogCards.length) return;
 
         // 1. Assign a unique transition name to each card 
@@ -551,7 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     };
-
+    }
     initBlogFilters();
 
     // article reading progress
@@ -567,5 +568,6 @@ document.addEventListener('DOMContentLoaded', () => {
             progressBar.style.width = scrolled + "%";
         });
     };
+
 
     initProgressBar();
