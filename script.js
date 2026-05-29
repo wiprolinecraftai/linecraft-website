@@ -490,3 +490,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     initTeamSpotlight();
+
+    const initCultureMarquee = () => {
+        const rows = document.querySelectorAll('.culture-row');
+        
+        if (!rows.length) return;
+
+        rows.forEach(row => {
+            const track = row.querySelector('.culture-track');
+            if (track) {
+                // Clone the entire track and append it right next to the original
+                const clone = track.cloneNode(true);
+                row.appendChild(clone);
+            }
+        });
+    };
+
+    initCultureMarquee();

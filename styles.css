@@ -2074,3 +2074,124 @@ a {
   border-left: 3px solid var(--light-gray);
   padding-left: 1rem;
 }
+
+/* Culture section */
+.culture-section {
+  padding: 4rem 0 0 0;
+  background-color: #fafafa;
+  overflow: hidden; /* Crucial: stops horizontal scrollbar */
+}
+
+.text-center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.culture-header {
+  margin-bottom: 4rem;
+}
+
+.culture-marquee-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 8rem; /* Re-adding the bottom padding here */
+}
+
+/* The Marquee Row Base */
+.culture-row {
+  display: flex;
+  width: max-content; /* Allows it to be as wide as it needs */
+  gap: 1.5rem;
+}
+
+.culture-track {
+  display: flex;
+  gap: 1.5rem;
+  /* Will be duplicated in JS to create the infinite loop */
+}
+
+/* Animation Definitions */
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* Scrolls exactly half its width (the duplicated track) */
+}
+
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-left {
+  animation: scrollLeft 60s linear infinite;
+}
+
+.marquee-right {
+  animation: scrollRight 60s linear infinite;
+  margin-left: -500px; /* Offset so it doesn't look identical to the top row */
+}
+
+/* Pause on Hover */
+.culture-marquee-container:hover .marquee-left,
+.culture-marquee-container:hover .marquee-right {
+  animation-play-state: paused;
+}
+
+/* The Individual Photos */
+.culture-item {
+  position: relative;
+  height: 300px; /* Fixed height, variable width */
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--light-gray);
+  cursor: pointer;
+  /* The aspect ratio is determined by the image itself! */
+}
+
+@media (min-width: 1024px) {
+  .culture-item { height: 350px; }
+}
+
+.culture-item img {
+  height: 100%;
+  width: auto; /* Scales width to maintain aspect ratio based on fixed height */
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  /* Smooth mask for safari border-radius bug */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.culture-item:hover img {
+  transform: scale(1.05);
+}
+
+/* The Caption Overlay */
+.culture-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(5, 0, 64, 0.9) 0%, rgba(5, 0, 64, 0) 100%);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.culture-item:hover .culture-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.culture-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  text-align: center;
+}
