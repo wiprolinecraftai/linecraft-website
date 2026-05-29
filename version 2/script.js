@@ -237,3 +237,247 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     initIkshanaInteractive();
+
+    // ==========================================
+    // Rishi Chatbot Interaction Logic
+    // ==========================================
+    const initRishiBot = () => {
+        const addBtn = document.getElementById('rishi-add-btn');
+        const contextMenu = document.getElementById('rishi-context-menu');
+        const chatInput = document.getElementById('rishi-chat-input');
+        const presetBtns = document.querySelectorAll('.r-preset-btn');
+        const homeScreen = document.getElementById('rishi-home-screen');
+        const chatScreen = document.getElementById('rishi-chat-screen');
+        const chatHistory = document.getElementById('r-chat-history');
+
+        if (!addBtn || !chatInput) return;
+
+        // Toggle Context Menu
+        addBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            contextMenu.classList.toggle('show');
+        });
+
+        // Close context menu on outside click
+        document.addEventListener('click', (e) => {
+            if (!addBtn.contains(e.target) && !contextMenu.contains(e.target)) {
+                contextMenu.classList.remove('show');
+            }
+        });
+
+        // Handle Chat Submission
+        const submitQuery = (text) => {
+            if (!text.trim()) return;
+
+            // Hide Home, Show Chat
+            homeScreen.style.display = 'none';
+            chatScreen.style.display = 'flex';
+
+            // Add User Bubble
+            const userBubble = document.createElement('div');
+            userBubble.className = 'r-bubble user';
+            userBubble.textContent = text;
+            chatHistory.appendChild(userBubble);
+
+            // Clear Input
+            chatInput.value = '';
+
+            // Simulate AI Thinking/Response delay
+            setTimeout(() => {
+                const aiBubble = document.createElement('div');
+                aiBubble.className = 'r-bubble ai';
+                aiBubble.innerHTML = `
+                    <div class="ai-title">
+                        <img src="./assets/images/rishi-product-logo.png" alt="Rishi logo">
+                    </div>
+                    <p>That is a great question. Rishi requires an active integration with your factory data pipeline to generate live analytics and workflows.</p>
+                    <a href="#" class="r-waitlist-btn">Join waitlist for a 14-day free trial</a>
+                `;
+                chatHistory.appendChild(aiBubble);
+                
+                // Scroll to bottom
+                chatScreen.scrollTop = chatScreen.scrollHeight;
+            }, 600); // 600ms delay feels natural
+        };
+
+        // Listen for "Enter" key in input
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') submitQuery(chatInput.value);
+        });
+
+        // Listen for Preset Button clicks
+        presetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                submitQuery(btn.textContent);
+            });
+        });
+    };
+
+    initRishiBot();
+
+    // ==========================================
+    // Staggered Testimonials Logic (React Replica)
+    // ==========================================
+    const initStaggerTestimonials = () => {
+        const track = document.getElementById('stagger-track');
+        const prevBtn = document.getElementById('stagger-prev');
+        const nextBtn = document.getElementById('stagger-next');
+
+        if (!track || !prevBtn || !nextBtn) return;
+
+        // Data array from your React component
+        const testimonialsData = [
+            { id: 0, testimonial: "My favorite solution in the market. We work 5x faster with Linecraft.ai.", by: "Alex, CEO at TechCorp", imgSrc: "https://i.pravatar.cc/150?img=1" },
+            { id: 1, testimonial: "I'm confident my data is safe with Linecraft.ai. I can't say that about other providers.", by: "Dan, CTO at SecureNet", imgSrc: "https://i.pravatar.cc/150?img=2" },
+            { id: 2, testimonial: "I know it's cliche, but we were lost before we found Linecraft.ai. Can't thank you guys enough!", by: "Stephanie, COO at InnovateCo", imgSrc: "https://i.pravatar.cc/150?img=3" },
+            { id: 3, testimonial: "Linecraft.ai's products make planning for the future seamless. Can't recommend them enough!", by: "Marie, CFO at FuturePlanning", imgSrc: "https://i.pravatar.cc/150?img=4" },
+            { id: 4, testimonial: "If I could give 11 stars, I'd give 12.", by: "Andre, Head of Design at CreativeSolutions", imgSrc: "https://i.pravatar.cc/150?img=5" },
+            { id: 5, testimonial: "SO SO SO HAPPY WE FOUND YOU GUYS!!!! I'd bet you've saved me 100 hours so far.", by: "Jeremy, Product Manager at TimeWise", imgSrc: "https://i.pravatar.cc/150?img=6" },
+            { id: 6, testimonial: "Took some convincing, but now that we're on Linecraft.ai, we're never going back.", by: "Pam, Marketing Director at BrandBuilders", imgSrc: "https://i.pravatar.cc/150?img=7" },
+            { id: 7, testimonial: "I would be lost without Linecraft.ai's in-depth analytics. The ROI is EASILY 100X for us.", by: "Daniel, Data Scientist at AnalyticsPro", imgSrc: "https://i.pravatar.cc/150?img=8" },
+            { id: 8, testimonial: "It's just the best. Period.", by: "Fernando, UX Designer at UserFirst", imgSrc: "https://i.pravatar.cc/150?img=9" },
+            { id: 9, testimonial: "I switched 5 years ago and never looked back.", by: "Andy, DevOps Engineer at CloudMasters", imgSrc: "https://i.pravatar.cc/150?img=10" },
+            { id: 10, testimonial: "I've been searching for a solution like Linecraft.ai for YEARS. So glad I finally found one!", by: "Pete, Sales Director at RevenueRockets", imgSrc: "https://i.pravatar.cc/150?img=11" },
+            { id: 11, testimonial: "It's so simple and intuitive, we got the team up to speed in 10 minutes.", by: "Marina, HR Manager at TalentForge", imgSrc: "https://i.pravatar.cc/150?img=12" },
+            { id: 12, testimonial: "Linecraft.ai's customer support is unparalleled. They're always there when we need them.", by: "Olivia, Customer Success Manager at ClientCare", imgSrc: "https://i.pravatar.cc/150?img=13" },
+            { id: 13, testimonial: "The efficiency gains we've seen since implementing Linecraft.ai are off the charts!", by: "Raj, Operations Manager at StreamlineSolutions", imgSrc: "https://i.pravatar.cc/150?img=14" },
+            { id: 14, testimonial: "Linecraft.ai has revolutionized how we handle our workflow. It's a game-changer!", by: "Lila, Workflow Specialist at ProcessPro", imgSrc: "https://i.pravatar.cc/150?img=15" },
+            { id: 15, testimonial: "The scalability of Linecraft.ai's solution is impressive. It grows with our business seamlessly.", by: "Trevor, Scaling Officer at GrowthGurus", imgSrc: "https://i.pravatar.cc/150?img=16" },
+            { id: 16, testimonial: "I appreciate how Linecraft.ai continually innovates. They're always one step ahead.", by: "Naomi, Innovation Lead at FutureTech", imgSrc: "https://i.pravatar.cc/150?img=17" },
+            { id: 17, testimonial: "The ROI we've seen with Linecraft.ai is incredible. It's paid for itself many times over.", by: "Victor, Finance Analyst at ProfitPeak", imgSrc: "https://i.pravatar.cc/150?img=18" },
+            { id: 18, testimonial: "Linecraft.ai's platform is so robust, yet easy to use. It's the perfect balance.", by: "Yuki, Tech Lead at BalancedTech", imgSrc: "https://i.pravatar.cc/150?img=19" },
+            { id: 19, testimonial: "We've tried many solutions, but Linecraft.ai stands out in terms of reliability and performance.", by: "Zoe, Performance Manager at ReliableSystems", imgSrc: "https://i.pravatar.cc/150?img=20" }
+        ];
+
+        let cardSize = window.innerWidth >= 640 ? 365 : 290;
+        
+        // Handle Resize
+        window.addEventListener("resize", () => {
+            cardSize = window.innerWidth >= 640 ? 365 : 290;
+            updateDOM();
+        });
+
+        // Create DOM nodes ONCE to allow CSS transitions to animate them
+        const domNodes = testimonialsData.map(item => {
+            const card = document.createElement('div');
+            card.innerHTML = `
+                <span class="stagger-corner-line"></span>
+                <img src="${item.imgSrc}" alt="${item.by.split(',')[0]}" class="stagger-avatar">
+                <h3 class="stagger-quote">"${item.testimonial}"</h3>
+                <p class="stagger-author">- ${item.by.replace('Linecraft.ai', 'Linecraft')}</p>
+            `;
+            track.appendChild(card);
+            return { id: item.id, el: card };
+        });
+
+        // State array to manage order
+        let order = testimonialsData.map(t => t.id);
+
+        const handleMove = (steps) => {
+            if (steps > 0) {
+                // Shift items from front to back
+                for (let i = 0; i < steps; i++) {
+                    order.push(order.shift());
+                }
+            } else {
+                // Shift items from back to front
+                for (let i = 0; i < Math.abs(steps); i++) {
+                    order.unshift(order.pop());
+                }
+            }
+            updateDOM();
+        };
+
+        const updateDOM = () => {
+            const len = order.length;
+            
+            order.forEach((id, index) => {
+                // The exact React position math
+                const position = len % 2 !== 0 
+                    ? index - (len - 1) / 2 
+                    : index - len / 2;
+                
+                const isCenter = position === 0;
+                
+                // Find the DOM node matching this ID
+                const node = domNodes.find(n => n.id === id);
+                const card = node.el;
+
+                // Update classes
+                card.className = `stagger-card ${isCenter ? 'is-center' : 'is-side'}`;
+
+                // Update precise inline transforms
+                const translateX = (cardSize / 1.5) * position;
+                const translateY = isCenter ? -65 : (position % 2 !== 0 ? 15 : -15);
+                const rotate = isCenter ? 0 : (position % 2 !== 0 ? 2.5 : -2.5);
+
+                card.style.width = `${cardSize}px`;
+                card.style.height = `${cardSize}px`;
+                card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg)`;
+                
+                // Attach click listener based on CURRENT position
+                card.onclick = () => {
+                    if(position !== 0) handleMove(position);
+                };
+            });
+        };
+
+        // Attach Button Listeners
+        prevBtn.onclick = () => handleMove(-1);
+        nextBtn.onclick = () => handleMove(1);
+
+        // Initial Render
+        updateDOM();
+    };
+
+    // Initialize
+    initStaggerTestimonials();
+
+    const initTeamSpotlight = () => {
+        const rosterItems = document.querySelectorAll('.roster-item');
+        const spotImg = document.getElementById('spotlight-img');
+        const spotName = document.getElementById('spotlight-name');
+        const spotRole = document.getElementById('spotlight-role');
+        const spotQuote = document.getElementById('spotlight-quote');
+
+        if (!rosterItems.length || !spotImg) return;
+
+        // Preload images for buttery smooth transitions
+        rosterItems.forEach(item => {
+            const img = new Image();
+            img.src = item.getAttribute('data-img');
+        });
+
+        rosterItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                // Remove active class from all, add to current
+                rosterItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                // Extract data
+                const imgSrc = item.getAttribute('data-img');
+                const name = item.getAttribute('data-name');
+                const role = item.getAttribute('data-role');
+                const quote = item.getAttribute('data-quote');
+
+                // Prevent triggering animation if hovering the same person
+                if(spotName.textContent === name) return;
+
+                // Trigger smooth crossfade & scale out
+                spotImg.classList.add('fade-transition');
+                
+                // Wait for the fade out to finish (matches CSS transition time)
+                setTimeout(() => {
+                    spotImg.src = imgSrc;
+                    spotName.textContent = name;
+                    spotRole.textContent = role;
+                    spotQuote.textContent = `"${quote}"`;
+                    
+                    // Fade back in & scale down
+                    spotImg.classList.remove('fade-transition');
+                }, 200); // 200ms halfway point
+            });
+        });
+    };
+
+    initTeamSpotlight();

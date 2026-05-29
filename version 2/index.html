@@ -617,6 +617,7 @@
             </div>
         </div>
         <!-- Ikshana E -->
+
         <!-- Rishi S -->
         <div class="product-showcase rishi-showcase">
             <div class="content-wrapper showcase-wrapper">
@@ -630,8 +631,95 @@
                     </div>
                 </div>
 
-                <div class="product-image-container reveal-up" style="transition-delay: 200ms;">
-                    <img src="./assets/images/rishi.png" alt="Rishi AI Chat Workspace" class="product-image">
+                <!-- Interactive Rishi Chatbot Container -->
+                <div class="rishi-interactive-container reveal-up" style="transition-delay: 200ms;">
+                    
+                    <!-- Left Mini Sidebar -->
+                    <div class="rishi-bot-sidebar">
+                        <div class="r-sidebar-top">
+                            <div class="r-logo">
+                                <img src="./assets/images/rishi-sidebar-logo.png" alt="Rishi Product Logo">
+                            </div>
+                            <button class="r-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+                            <button class="r-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+                        </div>
+                        <div class="r-sidebar-bottom">
+                            <button class="r-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+                        </div>
+                    </div>
+
+                    <!-- Main Chat Area -->
+                    <div class="rishi-bot-main">
+                        
+                        <!-- Initial Home Screen -->
+                        <div id="rishi-home-screen" class="rishi-home-screen">
+                            
+                            <div class="rishi-greeting">
+                                <div class="rishi-glow-logo">
+                                    <img src="./assets/images/rishi-product-logo.png" alt="Rishi Product Logo">
+                                </div>
+                                <h3>Hello, User</h3>
+                                <p>Chat with your manufacturing data</p>
+                            </div>
+
+                            <!-- Input Area -->
+                            <div class="rishi-input-box">
+                                <input type="text" id="rishi-chat-input" placeholder="You can type a question, ask for KPIs & Graphs, or start building your report...">
+                                <div class="rishi-input-actions">
+                                    <button id="rishi-add-btn" class="r-add-btn">@ Add..</button>
+                                </div>
+
+                                <!-- The Context Overlay (Hidden by default) -->
+                                <div id="rishi-context-menu" class="rishi-context-menu">
+                                    <div class="r-ctx-item"><span class="r-dot dot-blue"></span>Machines <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+                                    <div class="r-ctx-item"><span class="r-dot dot-green"></span>Cells <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+                                    <div class="r-ctx-item"><span class="r-dot dot-pink"></span>IoT Parameters <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+                                    <div class="r-ctx-item"><span class="r-dot dot-cyan"></span>Shift <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+                                    <div class="r-ctx-item"><span class="r-dot dot-orange"></span>Part Type <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+                                </div>
+                            </div>
+
+                            <!-- APQ Presets -->
+                            <div class="rishi-presets-grid">
+                                <!-- Availability -->
+                                <div class="r-preset-col">
+                                    <div class="r-preset-header">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> Availability
+                                    </div>
+                                    <button class="r-preset-btn">Provide availability RCA for all machines</button>
+                                    <button class="r-preset-btn">Provide daily availability trend line graph</button>
+                                    <button class="r-preset-btn">Provide top 3 faults with highest downtime</button>
+                                </div>
+                                <!-- Performance -->
+                                <div class="r-preset-col">
+                                    <div class="r-preset-header">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"/></svg> Performance
+                                    </div>
+                                    <button class="r-preset-btn">Provide performance RCA for all machines</button>
+                                    <button class="r-preset-btn">Generate daywise heatmap for all machines</button>
+                                    <button class="r-preset-btn">Provide top 3 machines with highest cycles</button>
+                                </div>
+                                <!-- Quality -->
+                                <div class="r-preset-col">
+                                    <div class="r-preset-header">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Quality
+                                    </div>
+                                    <button class="r-preset-btn">Provide quality RCA for all machines</button>
+                                    <button class="r-preset-btn">Provide Quality bar graph for all machines</button>
+                                    <button class="r-preset-btn">Provide top 3 machines with Bad parts</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Chat Interaction Screen (Hidden by default) -->
+                        <div id="rishi-chat-screen" class="rishi-chat-screen" style="display: none;">
+                            <div class="r-chat-history" id="r-chat-history">
+                                <!-- Bubbles injected via JS -->
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
 
                 <div class="feature-4-col">
@@ -686,6 +774,129 @@
     </section>
 
     <!-- Products E -->
+
+    <!-- Testimonials Section S -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="text-center">
+            <h2 class="section-heading reveal-up">Loved by the people on the floor.</h2>
+            <p class="section-subheading reveal-up" style="transition-delay: 100ms;">
+                See what engineers and plant managers have to say about Linecraft.
+            </p>
+        </div>
+
+        <div class="stagger-container reveal-up" style="transition-delay: 200ms;">
+            <div id="stagger-track" class="stagger-track"></div>
+            
+            <div class="stagger-controls">
+                <button id="stagger-prev" class="stagger-btn" aria-label="Previous testimonial">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button id="stagger-next" class="stagger-btn" aria-label="Next testimonial">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6 6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section E -->
+
+    <!-- Team section S -->
+
+    <section class="team-section" id="team">
+        <div class="team-split-container">
+            
+            <div class="team-roster">
+                <div class="team-header reveal-up">
+                    <h2 class="section-heading text-left">The minds behind the machine.</h2>
+                    <p class="section-subheading text-left">
+                        A collective of industrial engineers, data scientists, and UI experts.
+                    </p>
+                </div>
+
+                <div class="roster-groups reveal-up" style="transition-delay: 100ms;">
+                    <div class="roster-category">
+                        <h3 class="roster-category-title">Leadership</h3>
+                        <ul class="roster-list">
+                            <li class="roster-item active" 
+                                data-img="https://cdn.prod.website-files.com/666ac7b76559e98c59083252/67fe556f080a7ff48481da7b_Mask%20group%20(12).png" 
+                                data-name="Vipul Tandon" 
+                                data-role="CEO" 
+                                data-quote="Building systems that don't just collect data, but actually understand the factory floor.">
+                                <span class="r-name">Vipul Tandon</span>
+                                <span class="r-arrow">→</span>
+                            </li>
+                            <li class="roster-item" 
+                                data-img="https://cdn.prod.website-files.com/666ac7b76559e98c59083252/6a0aa738d0b8b34901431b1d_David%20Website%20Picture_BW.jpg" 
+                                data-name="Rene David Alfaro" 
+                                data-role="CTO" 
+                                data-quote="Translating complex IIoT telemetry into interfaces that engineers actually enjoy using.">
+                                <span class="r-name">Rene David Alfaro</span>
+                                <span class="r-arrow">→</span>
+                            </li>
+                            <li class="roster-item" 
+                                data-img="https://cdn.prod.website-files.com/666ac7b76559e98c59083252/66b47ab53f3175cf91adbe63_Mask%20group%20(7).png" 
+                                data-name="Atul Khiste" 
+                                data-role="Head of Product" 
+                                data-quote="Zero-latency dashboards require ruthless optimization. That's what we deliver.">
+                                <span class="r-name">Atul Khiste</span>
+                                <span class="r-arrow">→</span>
+                            </li>
+                            <li class="roster-item" 
+                                data-img="https://cdn.prod.website-files.com/666ac7b76559e98c59083252/66bc689344e55e69767c0f65_Mask%20group%20(4).png" 
+                                data-name="Nikhil CV" 
+                                data-role="Head of Customer Success & Projects" 
+                                data-quote="Architecting data pipelines that can swallow millions of tags per second without breaking a sweat.">
+                                <span class="r-name">Nikhil CV</span>
+                                <span class="r-arrow">→</span>
+                            </li>
+                            <li class="roster-item" 
+                                data-img="https://cdn.prod.website-files.com/666ac7b76559e98c59083252/66b47a3818b300b4538728d3_Mask%20group%20(5).png" 
+                                data-name="Anklesh Tonde" 
+                                data-role="Head of Engineering" 
+                                data-quote="Architecting data pipelines that can swallow millions of tags per second without breaking a sweat.">
+                                <span class="r-name">Anklesh Tonde</span>
+                                <span class="r-arrow">→</span>
+                            </li>
+                            <li class="roster-item" 
+                                data-img="https://cdn.prod.website-files.com/666ac7b76559e98c59083252/66bc68810f6347c22a5179f0_Mask%20group%20(3).png" 
+                                data-name="Nitin Puraji" 
+                                data-role="Head - Strategic Business Development & Sales" 
+                                data-quote="Architecting data pipelines that can swallow millions of tags per second without breaking a sweat.">
+                                <span class="r-name">Nitin Pujari</span>
+                                <span class="r-arrow">→</span>
+                            </li>
+                            <li class="roster-item" 
+                                data-img="https://cdn.prod.website-files.com/666ac7b76559e98c59083252/66b47a82caa599bd0512c8ec_Mask%20group%20(6).png" 
+                                data-name="Gaurav Barothiya" 
+                                data-role="Software Engineering Manager" 
+                                data-quote="Architecting data pipelines that can swallow millions of tags per second without breaking a sweat.">
+                                <span class="r-name">Gaurav Barothiya</span>
+                                <span class="r-arrow">→</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-spotlight-wrapper reveal-up" style="transition-delay: 300ms;">
+                <div class="team-spotlight-card">
+                    <div class="spotlight-image-container">
+                        <img id="spotlight-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80" alt="Team Member">
+                    </div>
+                    
+                    <div class="spotlight-content">
+                        <div class="spotlight-header">
+                            <h3 id="spotlight-name">Méschac Irung</h3>
+                            <span id="spotlight-role">Creator & CEO</span>
+                        </div>
+                        <p id="spotlight-quote">"Building systems that don't just collect data, but actually understand the factory floor."</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Team section E -->
 
     <script src="script.js"></script>
 </body>
