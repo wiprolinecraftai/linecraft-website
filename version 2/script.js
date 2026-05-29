@@ -146,3 +146,94 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// ==========================================
+    // Interactive Ikshana Tabs & Global Tooltip
+    // ==========================================
+    const initIkshanaInteractive = () => {
+        // 1. Tab Switching Logic
+        const tabBtns = document.querySelectorAll('.ikshana-tabs-nav .tab-btn:not(.explore-tab)');
+        const tabPanes = document.querySelectorAll('.ikshana-tabs-content .tab-pane');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active from all
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanes.forEach(p => p.classList.remove('active'));
+
+                // Add active to clicked
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // 2. Global Tooltip Logic (Works on Heatmap AND Dashboard bars)
+        const interactiveTriggers = document.querySelectorAll('.interactive-trigger');
+        const tooltip = document.getElementById('global-tooltip');
+        const wrapper = document.querySelector('.ikshana-tabs-content'); // Tooltip bounds
+        
+        if (!interactiveTriggers.length || !tooltip || !wrapper) return;
+
+        const ttAsset = document.getElementById('tt-asset');
+        const ttTime = document.getElementById('tt-time');
+        const ttVal = document.getElementById('tt-val');
+        const ttStatus = document.getElementById('tt-status');
+
+        interactiveTriggers.forEach(trigger => {
+            const val = parseInt(trigger.getAttribute('data-val'));
+            
+            // Only apply background colors to heatmap cells, not the dashboard bars
+            if (trigger.classList.contains('hm-cell')) {
+                if (val >= 90) trigger.classList.add('hm-excellent');
+                else if (val >= 80) trigger.classList.add('hm-good');
+                else if (val >= 60) trigger.classList.add('hm-warning');
+                else if (val >= 40) trigger.classList.add('hm-poor');
+                else trigger.classList.add('hm-critical');
+            }
+
+            // Hover Interactions
+            trigger.addEventListener('mouseenter', () => {
+                const asset = trigger.getAttribute('data-asset');
+                const time = trigger.getAttribute('data-time');
+                
+                ttAsset.textContent = asset;
+                ttTime.textContent = time;
+                ttVal.textContent = val + (trigger.classList.contains('hm-cell') ? '%' : ' Units');
+
+                ttStatus.className = 'tt-status-indicator'; 
+                if (val >= 80) {
+                    ttStatus.textContent = 'Operating Normally';
+                    ttStatus.classList.add('tt-status-good');
+                } else if (val >= 60) {
+                    ttStatus.textContent = 'Degraded Performance';
+                    ttStatus.classList.add('tt-status-warn');
+                } else {
+                    ttStatus.textContent = 'Critical Fault';
+                    ttStatus.classList.add('tt-status-bad');
+                }
+
+                tooltip.classList.add('show');
+            });
+
+            trigger.addEventListener('mousemove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                let x = e.clientX - rect.left + 15; 
+                let y = e.clientY - rect.top + 15;
+
+                if (x + 200 > rect.width) x = e.clientX - rect.left - 215; 
+
+                tooltip.style.left = `${x}px`;
+                tooltip.style.top = `${y}px`;
+            });
+
+            trigger.addEventListener('mouseleave', () => {
+                tooltip.classList.remove('show');
+            });
+        });
+        
+        wrapper.addEventListener('mouseleave', () => {
+            tooltip.classList.remove('show');
+        });
+    };
+
+    initIkshanaInteractive();

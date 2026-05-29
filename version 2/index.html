@@ -338,13 +338,236 @@
                         <h2 class="product-title">The <span class="text-gradient">Ikshana</span> ecosystem brings your factory online.</h2>
                     </div>
                     <div class="header-right reveal-up" style="transition-delay: 100ms;">
-                        <p class="product-desc">Empower your engineers with sub-second polling, deep machine monitoring, and continuous data pipelines that scale from a single cell to global enterprises.</p>
+                        <p class="product-desc">Empower your engineers with sub-second polling, deep machine monitoring, and continuous data
+                            pipelines that scale from a single cell to global enterprises.</p>
+                    </div>
+                    </div>
+                    
+                    <!-- Interactive content S -->
+                    <!-- Interactive Tabs Container -->
+                <div class="product-interactive-container reveal-up" style="transition-delay: 200ms;">
+                    
+                    <!-- Tab Navigation -->
+                    <div class="ikshana-tabs-nav">
+                        <button class="tab-btn active" data-target="pane-heatmap">Heatmap</button>
+                        <button class="tab-btn" data-target="pane-dashboard">Dashboard</button>
+                        <button class="tab-btn" data-target="pane-reports">Reports</button>
+                        <div class="tab-btn explore-tab">
+                            <a target="_blank" href="https://linecraft.gitbook.io/knowledgebase">Explore all modules
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content Wrapper -->
+                    <div class="ikshana-tabs-content">
+                        
+                        <!-- TAB 1: Heatmap (Your existing code, just added the 'interactive-trigger' class to cells) -->
+                        <div class="tab-pane active" id="pane-heatmap">
+                            <div class="interactive-heatmap-wrapper">
+                                <div class="heatmap-header">
+                                    <div class="hm-cell-label corner-label">Asset / Hour</div>
+                                    <div class="hm-cell-label">17:00</div>
+                                    <div class="hm-cell-label">18:00</div>
+                                    <div class="hm-cell-label">19:00</div>
+                                    <div class="hm-cell-label">20:00</div>
+                                    <div class="hm-cell-label">21:00</div>
+                                    <div class="hm-cell-label">22:00</div>
+                                    <div class="hm-cell-label">23:00</div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0010</div>
+                                    <div class="hm-cell interactive-trigger" data-val="84" data-asset="STN_0010" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="92" data-asset="STN_0010" data-time="18:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="95" data-asset="STN_0010" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="88" data-asset="STN_0010" data-time="20:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="90" data-asset="STN_0010" data-time="21:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="85" data-asset="STN_0010" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="91" data-asset="STN_0010" data-time="23:00"></div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0020</div>
+                                    <div class="hm-cell interactive-trigger" data-val="76" data-asset="STN_0020" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="12" data-asset="STN_0020" data-time="18:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="45" data-asset="STN_0020" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="82" data-asset="STN_0020" data-time="20:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="89" data-asset="STN_0020" data-time="21:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="94" data-asset="STN_0020" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="95" data-asset="STN_0020" data-time="23:00"></div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0030</div>
+                                    <div class="hm-cell interactive-trigger" data-val="99" data-asset="STN_0030" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="98" data-asset="STN_0030" data-time="18:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="95" data-asset="STN_0030" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="97" data-asset="STN_0030" data-time="20:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="92" data-asset="STN_0030" data-time="21:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="88" data-asset="STN_0030" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="90" data-asset="STN_0030" data-time="23:00"></div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0040</div>
+                                    <div class="hm-cell interactive-trigger" data-val="65" data-asset="STN_0040" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="58" data-asset="STN_0040" data-time="18:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="72" data-asset="STN_0040" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="77" data-asset="STN_0040" data-time="20:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="81" data-asset="STN_0040" data-time="21:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="79" data-asset="STN_0040" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="85" data-asset="STN_0040" data-time="23:00"></div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0050</div>
+                                    <div class="hm-cell interactive-trigger" data-val="88" data-asset="STN_0050" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="91" data-asset="STN_0050" data-time="18:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="90" data-asset="STN_0050" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="30" data-asset="STN_0050" data-time="20:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="25" data-asset="STN_0050" data-time="21:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="60" data-asset="STN_0050" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="82" data-asset="STN_0050" data-time="23:00"></div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0060</div>
+                                    <div class="hm-cell interactive-trigger" data-val="88" data-asset="STN_0050" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="91" data-asset="STN_0050" data-time="18:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="90" data-asset="STN_0050" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="30" data-asset="STN_0050" data-time="20:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="25" data-asset="STN_0050" data-time="21:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="60" data-asset="STN_0050" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="82" data-asset="STN_0050" data-time="23:00"></div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0070</div>
+                                    <div class="hm-cell interactive-trigger" data-val="88" data-asset="STN_0050" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="91" data-asset="STN_0050" data-time="18:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="90" data-asset="STN_0050" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="30" data-asset="STN_0050" data-time="20:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="25" data-asset="STN_0050" data-time="21:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="60" data-asset="STN_0050" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="82" data-asset="STN_0050" data-time="23:00"></div>
+                                </div>
+                                <div class="heatmap-row">
+                                    <div class="hm-cell-label row-label">STN_0080</div>
+                                    <div class="hm-cell interactive-trigger" data-val="88" data-asset="STN_0050" data-time="17:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="91" data-asset="STN_0050" data-time="18:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="90" data-asset="STN_0050" data-time="19:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="30" data-asset="STN_0050" data-time="20:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="25" data-asset="STN_0050" data-time="21:00"></div> 
+                                    <div class="hm-cell interactive-trigger" data-val="60" data-asset="STN_0050" data-time="22:00"></div>
+                                    <div class="hm-cell interactive-trigger" data-val="82" data-asset="STN_0050" data-time="23:00"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: Dashboard -->
+                        <div class="tab-pane" id="pane-dashboard">
+                            <div class="interactive-dashboard-wrapper">
+                                <div class="dash-metrics-grid">
+                                    <div class="dash-metric-card">
+                                        <span class="dm-label">OEE</span>
+                                        <span class="dm-value">84.2%</span>
+                                        <span class="dm-trend positive">+2.1%</span>
+                                    </div>
+                                    <div class="dash-metric-card">
+                                        <span class="dm-label">Availability</span>
+                                        <span class="dm-value">91.5%</span>
+                                        <span class="dm-trend positive">+0.8%</span>
+                                    </div>
+                                    <div class="dash-metric-card">
+                                        <span class="dm-label">Performance</span>
+                                        <span class="dm-value">94.0%</span>
+                                        <span class="dm-trend negative">-1.2%</span>
+                                    </div>
+                                    <div class="dash-metric-card">
+                                        <span class="dm-label">Quality</span>
+                                        <span class="dm-value">97.8%</span>
+                                        <span class="dm-trend positive">+0.3%</span>
+                                    </div>
+                                </div>
+                                <div class="dash-chart-container">
+                                    <div class="dash-chart-title">Line Output (Last 7 Days)</div>
+                                    <div class="dash-chart">
+                                        <!-- Reusing the tooltip logic via 'interactive-trigger' -->
+                                        <div class="dash-bar-col"><div class="dash-bar interactive-trigger" data-val="82" data-asset="Line Output" data-time="Mon" style="height: 60%"></div></div>
+                                        <div class="dash-bar-col"><div class="dash-bar interactive-trigger" data-val="95" data-asset="Line Output" data-time="Tue" style="height: 85%"></div></div>
+                                        <div class="dash-bar-col"><div class="dash-bar interactive-trigger" data-val="98" data-asset="Line Output" data-time="Wed" style="height: 95%"></div></div>
+                                        <div class="dash-bar-col"><div class="dash-bar interactive-trigger" data-val="40" data-asset="Line Output" data-time="Thu" style="height: 30%"></div></div>
+                                        <div class="dash-bar-col"><div class="dash-bar interactive-trigger" data-val="88" data-asset="Line Output" data-time="Fri" style="height: 70%"></div></div>
+                                        <div class="dash-bar-col"><div class="dash-bar interactive-trigger" data-val="92" data-asset="Line Output" data-time="Sat" style="height: 80%"></div></div>
+                                        <div class="dash-bar-col"><div class="dash-bar interactive-trigger" data-val="96" data-asset="Line Output" data-time="Sun" style="height: 90%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: Reports -->
+                        <div class="tab-pane" id="pane-reports">
+                            <div class="interactive-reports-wrapper">
+                                <div class="report-list-header">
+                                    <span>Template Name</span>
+                                    <span>Last Generated</span>
+                                </div>
+                                <div class="report-row">
+                                    <div class="report-info">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f69a5c" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                        <div>
+                                            <h4>Shift End Summary</h4>
+                                            <p>PDF &bull; Line 1</p>
+                                        </div>
+                                    </div>
+                                    <div class="report-meta">Today, 18:00</div>
+                                    <button class="report-btn">View Report</button>
+                                </div>
+                                <div class="report-row">
+                                    <div class="report-info">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#db6ccc" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                        <div>
+                                            <h4>Loss Analysis Breakdown</h4>
+                                            <p>Excel &bull; Global</p>
+                                        </div>
+                                    </div>
+                                    <div class="report-meta">Yesterday, 09:00</div>
+                                    <button class="report-btn">View Report</button>
+                                </div>
+                                <div class="report-row">
+                                    <div class="report-info">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                        <div>
+                                            <h4>OEE Weekly Trend</h4>
+                                            <p>PDF &bull; All Lines</p>
+                                        </div>
+                                    </div>
+                                    <div class="report-meta">Mon, 08:00</div>
+                                    <button class="report-btn">View Report</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shared Global Tooltip (Works across Heatmap and Dashboard) -->
+                        <div id="global-tooltip" class="hm-tooltip">
+                            <div class="tt-header">
+                                <span id="tt-asset">STN_0010</span>
+                                <span id="tt-time">17:00</span>
+                            </div>
+                            <div class="tt-body">
+                                <div class="tt-metric">
+                                    <span class="tt-label">Value:</span>
+                                    <span id="tt-val" class="tt-value">84%</span>
+                                </div>
+                                <div id="tt-status" class="tt-status-indicator">Healthy</div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
+                <!-- Interactive content E -->
+                <!--
                 <div class="product-image-container reveal-up" style="transition-delay: 200ms;">
                     <img src="./assets/images/ikshana.png" alt="Ikshana Dashboard" class="product-image">
                 </div>
-
+                -->
                 <div class="feature-4-col">
                     <div class="feature-item reveal-up" style="transition-delay: 100ms;">
                         <div class="feature-text-container">
