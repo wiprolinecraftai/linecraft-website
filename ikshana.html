@@ -107,7 +107,7 @@
 
                     <div class="module-card reveal-up" id="mod-dashboard">
                         <div class="mc-icon"><img src="./assets/images/dashboard.png" alt="Icon"></div>
-                        <h3 class="mc-title">Customizable & Templatized dashboards</h3>
+                        <h3 class="mc-title">Command Center Dashboards</h3>
                         <p class="mc-desc">View your line metrics and KPIs in a single glance. Customize views for
                             operators, plant managers, and executives so everyone sees the data that matters most to
                             their targets.</p>
@@ -121,86 +121,12 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Custom KPI widget builder</li>
                         </ul>
-                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-dashboard">
-
-                            <div class="sc-toolbar">
-                                <div class="sc-title">
-                                    <span class="live-indicator"><span class="pulse-dot"></span> Live Stream</span>
-                                    <h3>Linecraft.ai dashboard</h3>
-                                </div>
-                                <div class="sc-actions">
-                                    <button class="btn-outline" id="dash-reset">Reset</button>
-                                    <button class="btn-solid bg-red-btn" id="dash-anomaly">Simulate Anomaly</button>
-                                </div>
-                            </div>
-
-                            <div class="sc-main">
-
-                                <div class="sc-alert hidden" id="dash-alert">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path
-                                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                                        <line x1="12" y1="9" x2="12" y2="13" />
-                                        <line x1="12" y1="17" x2="12.01" y2="17" />
-                                    </svg>
-                                    <strong>Critical Drop Detected:</strong> STN_0150 has triggered a major JPH Loss
-                                    anomaly. OEE dropping below 85% target.
-                                </div>
-
-                                <div class="sc-card">
-                                    <div class="sc-card-head">
-                                        <h4>Live OEE Trend</h4>
-                                        <div class="sc-legend">
-                                            <span>
-                                                <div class="leg-line bg-blue"></div> OEE %
-                                            </span>
-                                            <span>
-                                                <div class="leg-line bg-green dashed"></div> Target (85%)
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="sc-chart-container oee-container">
-                                        <div class="target-line" style="bottom: 85%;"></div>
-                                        <div class="scroll-window">
-                                            <svg viewBox="0 0 1000 100" class="oee-svg" preserveAspectRatio="none"
-                                                id="oee-svg">
-                                                <polyline points="" fill="none" stroke="#6c4fe1" stroke-width="3"
-                                                    stroke-linejoin="round" id="oee-line" />
-                                            </svg>
-                                        </div>
-                                        <div class="sc-y-axis"><span>100%</span><span>50%</span><span>0%</span></div>
-                                    </div>
-                                </div>
-
-                                <div class="sc-grid-2">
-                                    <div class="sc-card">
-                                        <div class="sc-card-head">
-                                            <h4>JPH Loss Tracker</h4>
-                                            <div class="sc-legend">
-                                                <span>
-                                                    <div class="leg-box bg-cyan"></div> Avg JPH
-                                                </span>
-                                                <span>
-                                                    <div class="leg-box bg-pink"></div> Loss
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="sc-chart-container bar-container">
-                                            <div class="bar-grid" id="jph-grid">
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="sc-card align-center">
-                                        <h4>Shift
-                                            Good Parts</h4>
-                                        <div class="big-counter" id="good-parts-counter">1,248</div>
-                                        <div class="counter-target">Target: 1,500</div>
-                                    </div>
-                                </div>
-
-                            </div>
+                         <div class="mc-visual">
+                            <img src="./assets/images/ikshana-dashboard.png"
+                                alt="Dashboard UI">
+                        </div>
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
                         </div>
                     </div>
 
@@ -220,41 +146,13 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Live state heatmaps</li>
                         </ul>
-                        <!-- Machine Monitoring Showcase (Native HTML/CSS/JS) S -->
-                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-machine">
-
-                            <!-- Control Bar -->
-                            <div class="sc-toolbar">
-                                <div class="sc-title">
-                                    <span class="live-indicator"><span class="pulse-dot"></span> Live Sync: 100ms</span>
-                                    <h3>Plant Floor Overview</h3>
-                                </div>
-                                <div class="sc-actions">
-                                    <button class="btn-outline" id="mac-reset">Reset Line</button>
-                                    <button class="btn-solid bg-red-btn" id="mac-fault">Trigger Fault
-                                        Simulation</button>
-                                </div>
-                            </div>
-
-                            <!-- Showcase Content -->
-                            <div class="sc-main" style="background: #f1f5f9; padding-top: 1rem;">
-
-                                <!-- Dynamic Filter Pills -->
-                                <div class="mac-filter-row">
-                                    <div class="mac-pill active" id="pill-all">All Machines (12)</div>
-                                    <div class="mac-pill text-green" id="pill-avail">Available (12)</div>
-                                    <div class="mac-pill text-red" id="pill-down">Down (0)</div>
-                                    <div class="mac-pill text-gray">Idle (0)</div>
-                                </div>
-
-                                <!-- The Live Grid -->
-                                <div class="mac-live-grid" id="mac-live-grid">
-                                    <!-- Cards injected via JS to keep HTML clean -->
-                                </div>
-
-                            </div>
+                         <div class="mc-visual">
+                            <img src="./assets/images/ikshana-machine-monitoring.png"
+                                alt="Machine Monitoring UI">
                         </div>
-                        <!-- Machine Monitoring Showcase E -->
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
+                        </div>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-production">
@@ -272,89 +170,12 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Target vs. Actual pacing</li>
                         </ul>
-                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-production">
-
-                            <div class="sc-toolbar">
-                                <div class="sc-title">
-                                    <span class="live-indicator" style="background:#dcfce7; color:#166534;"><span
-                                            class="pulse-dot"
-                                            style="background:#16a34a; animation-name:pulse-green;"></span> Shift
-                                        Active</span>
-                                    <h3>Shift Pacing Simulator</h3>
-                                </div>
-                                <div class="sc-actions">
-                                    <button class="btn-outline" id="prod-reset">Start Shift</button>
-                                    <button class="btn-solid" id="prod-fast-forward">Fast Forward 2H</button>
-                                </div>
-                            </div>
-
-                            <div class="sc-main">
-
-                                <div class="prod-shift-tracker">
-                                    <div class="shift-time-labels">
-                                        <span id="shift-start">07:00</span>
-                                        <strong id="shift-current">07:00</strong>
-                                        <span id="shift-end">15:00</span>
-                                    </div>
-                                    <div class="shift-bar-bg">
-                                        <div class="shift-bar-fill" id="shift-progress" style="width: 0%;"></div>
-                                        <div class="hour-marker" style="left: 12.5%;"></div>
-                                        <div class="hour-marker" style="left: 25%;"></div>
-                                        <div class="hour-marker" style="left: 37.5%;"></div>
-                                        <div class="hour-marker" style="left: 50%;"></div>
-                                        <div class="hour-marker" style="left: 62.5%;"></div>
-                                        <div class="hour-marker" style="left: 75%;"></div>
-                                        <div class="hour-marker" style="left: 87.5%;"></div>
-                                    </div>
-                                    <div class="shift-status-text" id="shift-status-msg">Shift just started. Target:
-                                        3,200 parts.</div>
-                                </div>
-
-                                <div class="prod-kpi-row">
-                                    <div class="prod-kpi-card">
-                                        <span>Current Output</span>
-                                        <strong id="kpi-output">0</strong>
-                                    </div>
-                                    <div class="prod-kpi-card">
-                                        <span>Target Pacing</span>
-                                        <strong id="kpi-pacing">0</strong>
-                                    </div>
-                                    <div class="prod-kpi-card">
-                                        <span>Projected Final</span>
-                                        <strong id="kpi-projected" class="text-blue">--</strong>
-                                    </div>
-                                    <div class="prod-kpi-card">
-                                        <span>Scrap Rate</span>
-                                        <strong id="kpi-scrap">0.0%</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sc-card">
-                                    <div class="sc-card-head">
-                                        <h4>Production Breakup</h4>
-                                        <div class="sc-legend">
-                                            <span>
-                                                <div class="leg-box bg-blue"></div> Good Parts
-                                            </span>
-                                            <span>
-                                                <div class="leg-box bg-pink"></div> Scrap
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="prod-breakup-area">
-                                        <div class="breakup-track">
-                                            <div class="breakup-good" id="bar-good" style="width: 0%;"></div>
-                                            <div class="breakup-bad" id="bar-bad" style="width: 0%;"></div>
-                                        </div>
-                                        <div class="breakup-labels">
-                                            <span id="lbl-good">0 Good</span>
-                                            <span id="lbl-bad">0 Bad</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
+                        <div class="mc-visual">
+                            <img src="./assets/images/ikshana-production-overview.png"
+                                alt="Production Overview UI">
+                        </div>
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
                         </div>
                     </div>
 
@@ -374,56 +195,12 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> CapEx ROI projection</li>
                         </ul>
-                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-bottleneck">
-
-                            <div class="sc-toolbar">
-                                <div class="sc-title">
-                                    <span class="live-indicator"><span class="pulse-dot"></span> Optimization
-                                        Mode</span>
-                                    <h3>Line Constraint Explorer</h3>
-                                </div>
-                                <div class="sc-actions">
-                                    <button class="btn-outline" id="bot-reset">Clear Line</button>
-                                    <button class="btn-solid bg-red-btn" id="bot-trigger">Trigger Station
-                                        Failure</button>
-                                </div>
-                            </div>
-
-                            <div class="sc-main" style="display: flex; gap: 2rem;">
-                                <div class="bot-topology">
-                                    <div class="bot-node active" id="node-0">STN_010 <small>Auto</small></div>
-                                    <div class="bot-edge"></div>
-                                    <div class="bot-node active" id="node-1">STN_020 <small>Pre-Asy</small></div>
-                                    <div class="bot-edge"></div>
-                                    <div class="bot-node active" id="node-2">STN_030 <small>Clamp</small></div>
-                                    <div class="bot-edge"></div>
-                                    <div class="bot-node active pulse-red" id="node-3">STN_040 <small>Weld</small></div>
-                                    <div class="bot-edge"></div>
-                                    <div class="bot-node starv" id="node-4">STN_050 <small>Test</small></div>
-                                </div>
-
-                                <div class="bot-details">
-                                    <div class="bot-insight-card" id="bot-insight">
-                                        <h4 id="bot-focus-title">STN_040 Weld Station</h4>
-                                        <div class="bot-grid">
-                                            <div class="bot-metric"><span>JPH Loss</span><strong>14.2</strong></div>
-                                            <div class="bot-metric"><span>Impact</span><strong
-                                                    class="text-pink">12.4%</strong></div>
-                                        </div>
-                                        <p id="bot-desc">Critical constraint detected. Upstream blockage causing 42m of
-                                            idle time at STN_050.</p>
-                                    </div>
-                                    <div class="bot-timeline">
-                                        <div class="bot-time-marker">10:00</div>
-                                        <div class="bot-track">
-                                            <div class="bot-interval bg-green" style="width: 40%"></div>
-                                            <div class="bot-interval bg-pink" style="width: 20%"></div>
-                                            <div class="bot-interval bg-gold" style="width: 40%"></div>
-                                        </div>
-                                        <div class="bot-time-marker">14:00</div>
-                                    </div>
-                                </div>
-                            </div>
+                         <div class="mc-visual">
+                            <img src="./assets/images/ikshana-bottlenecks.png"
+                                alt="Loss UI">
+                        </div>
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
                         </div>
                     </div>
 
@@ -443,7 +220,13 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Multi-channel alerting</li>
                         </ul>
-                        
+                         <div class="mc-visual">
+                            <img src="./assets/images/ikshana-critical-machines.png"
+                                alt="Loss UI">
+                        </div>
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
+                        </div>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-loss">
@@ -465,6 +248,9 @@
                         <div class="mc-visual">
                             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
                                 alt="Loss UI">
+                        </div>
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
                         </div>
                     </div>
 
@@ -488,6 +274,9 @@
                             <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80"
                                 alt="Part UI">
                         </div>
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
+                        </div>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-config" style="margin-bottom: 0;">
@@ -509,6 +298,9 @@
                         <div class="mc-visual">
                             <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80"
                                 alt="Config UI">
+                        </div>
+                        <div class="mc-read-more">
+                            <a href="#">Read More</a>
                         </div>
                     </div>
 
