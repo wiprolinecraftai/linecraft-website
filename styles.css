@@ -3815,3 +3815,249 @@ body {
   gap: 0.75rem;
   color: #050040;
 }
+
+/* ==========================================================
+   How It Works Section (Interactive Progression Layout)
+   ========================================================== */
+.how-it-works-section {
+  padding: 8rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-top: 1px solid #e2e8f0;
+}
+
+.hiw-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .hiw-layout {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* Left Interactive Rows */
+.hiw-steps-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hiw-step-row {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.hiw-step-row:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.02);
+}
+
+.hiw-step-row.active {
+  border-color: #b49e7b;
+  background: #ffffff;
+  box-shadow: 0 20px 30px -10px rgba(14, 165, 233, 0.08);
+}
+
+/* Connecting track down the active states */
+.hiw-step-row.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: #0ea5e9;
+  border-radius: 4px 0 0 4px;
+}
+
+.hiw-step-number {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0ea5e9;
+  transition: color 0.3s;
+  line-height: 1;
+}
+
+.hiw-step-row.active .hiw-step-number {
+  color: #0ea5e9;
+}
+
+.hiw-step-content h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.hiw-step-content p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hiw-step-content strong {
+  color: #0f172a;
+}
+
+/* Right Visualizing Panel */
+@media (min-width: 1024px) {
+  .hiw-visual-pane {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+.hiw-blueprint-card {
+  background: whitesmoke;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  color: #f8fafc;
+  border: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+}
+
+.blueprint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+#bp-footer-text{
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.bp-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1e293b;
+  padding: 0.6rem 1.2rem;
+  border-radius: 40px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.bp-dot {
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulse-bp-green 2s infinite;
+}
+
+@keyframes pulse-bp-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.bp-step-indicator {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0ea5e9;
+  letter-spacing: 0.5px;
+}
+
+/* Canvas Display */
+.blueprint-canvas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.bp-graphic-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.bp-node-element {
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  width: 180px;
+  text-align: center;
+  transition: all 0.4s ease;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.bp-connector-line {
+  width: 2px;
+  height: 20px;
+  background: #334155;
+  transition: all 0.4s ease;
+}
+
+.bp-connector-line.dashed {
+  border-left: 2px dashed #334155;
+  background: transparent;
+}
+
+/* Morphing State Modifications via JS classes */
+.bp-node-element.highlight-blue {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: #0ea5e9;
+  color: #0ea5e9;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+}
+
+.bp-node-element.highlight-pink {
+  background: rgba(236, 72, 153, 0.1);
+  border-color: #ec4899;
+  color: #ec4899;
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+}
+
+.bp-connector-line.highlight-active {
+  background: #0ea5e9;
+}
+
+.blueprint-footer {
+  border-top: 1px solid #1e293b;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.5;
+}
