@@ -147,370 +147,370 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-    // Interactive Ikshana Tabs & Global Tooltip
-    // ==========================================
-    const initIkshanaInteractive = () => {
-        // 1. Tab Switching Logic
-        const tabBtns = document.querySelectorAll('.ikshana-tabs-nav .tab-btn:not(.explore-tab)');
-        const tabPanes = document.querySelectorAll('.ikshana-tabs-content .tab-pane');
+// Interactive Ikshana Tabs & Global Tooltip
+// ==========================================
+const initIkshanaInteractive = () => {
+    // 1. Tab Switching Logic
+    const tabBtns = document.querySelectorAll('.ikshana-tabs-nav .tab-btn:not(.explore-tab)');
+    const tabPanes = document.querySelectorAll('.ikshana-tabs-content .tab-pane');
 
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Remove active from all
-                tabBtns.forEach(b => b.classList.remove('active'));
-                tabPanes.forEach(p => p.classList.remove('active'));
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active from all
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabPanes.forEach(p => p.classList.remove('active'));
 
-                // Add active to clicked
-                btn.classList.add('active');
-                const targetId = btn.getAttribute('data-target');
-                document.getElementById(targetId).classList.add('active');
-            });
+            // Add active to clicked
+            btn.classList.add('active');
+            const targetId = btn.getAttribute('data-target');
+            document.getElementById(targetId).classList.add('active');
         });
+    });
 
-        // 2. Global Tooltip Logic (Works on Heatmap AND Dashboard bars)
-        const interactiveTriggers = document.querySelectorAll('.interactive-trigger');
-        const tooltip = document.getElementById('global-tooltip');
-        const wrapper = document.querySelector('.ikshana-tabs-content'); // Tooltip bounds
-        
-        if (!interactiveTriggers.length || !tooltip || !wrapper) return;
+    // 2. Global Tooltip Logic (Works on Heatmap AND Dashboard bars)
+    const interactiveTriggers = document.querySelectorAll('.interactive-trigger');
+    const tooltip = document.getElementById('global-tooltip');
+    const wrapper = document.querySelector('.ikshana-tabs-content'); // Tooltip bounds
 
-        const ttAsset = document.getElementById('tt-asset');
-        const ttTime = document.getElementById('tt-time');
-        const ttVal = document.getElementById('tt-val');
-        const ttStatus = document.getElementById('tt-status');
+    if (!interactiveTriggers.length || !tooltip || !wrapper) return;
 
-        interactiveTriggers.forEach(trigger => {
-            const val = parseInt(trigger.getAttribute('data-val'));
-            
-            // Only apply background colors to heatmap cells, not the dashboard bars
-            if (trigger.classList.contains('hm-cell')) {
-                if (val >= 90) trigger.classList.add('hm-excellent');
-                else if (val >= 80) trigger.classList.add('hm-good');
-                else if (val >= 60) trigger.classList.add('hm-warning');
-                else if (val >= 40) trigger.classList.add('hm-poor');
-                else trigger.classList.add('hm-critical');
+    const ttAsset = document.getElementById('tt-asset');
+    const ttTime = document.getElementById('tt-time');
+    const ttVal = document.getElementById('tt-val');
+    const ttStatus = document.getElementById('tt-status');
+
+    interactiveTriggers.forEach(trigger => {
+        const val = parseInt(trigger.getAttribute('data-val'));
+
+        // Only apply background colors to heatmap cells, not the dashboard bars
+        if (trigger.classList.contains('hm-cell')) {
+            if (val >= 90) trigger.classList.add('hm-excellent');
+            else if (val >= 80) trigger.classList.add('hm-good');
+            else if (val >= 60) trigger.classList.add('hm-warning');
+            else if (val >= 40) trigger.classList.add('hm-poor');
+            else trigger.classList.add('hm-critical');
+        }
+
+        // Hover Interactions
+        trigger.addEventListener('mouseenter', () => {
+            const asset = trigger.getAttribute('data-asset');
+            const time = trigger.getAttribute('data-time');
+
+            ttAsset.textContent = asset;
+            ttTime.textContent = time;
+            ttVal.textContent = val + (trigger.classList.contains('hm-cell') ? '%' : ' Units');
+
+            ttStatus.className = 'tt-status-indicator';
+            if (val >= 80) {
+                ttStatus.textContent = 'Operating Normally';
+                ttStatus.classList.add('tt-status-good');
+            } else if (val >= 60) {
+                ttStatus.textContent = 'Degraded Performance';
+                ttStatus.classList.add('tt-status-warn');
+            } else {
+                ttStatus.textContent = 'Critical Fault';
+                ttStatus.classList.add('tt-status-bad');
             }
 
-            // Hover Interactions
-            trigger.addEventListener('mouseenter', () => {
-                const asset = trigger.getAttribute('data-asset');
-                const time = trigger.getAttribute('data-time');
-                
-                ttAsset.textContent = asset;
-                ttTime.textContent = time;
-                ttVal.textContent = val + (trigger.classList.contains('hm-cell') ? '%' : ' Units');
-
-                ttStatus.className = 'tt-status-indicator'; 
-                if (val >= 80) {
-                    ttStatus.textContent = 'Operating Normally';
-                    ttStatus.classList.add('tt-status-good');
-                } else if (val >= 60) {
-                    ttStatus.textContent = 'Degraded Performance';
-                    ttStatus.classList.add('tt-status-warn');
-                } else {
-                    ttStatus.textContent = 'Critical Fault';
-                    ttStatus.classList.add('tt-status-bad');
-                }
-
-                tooltip.classList.add('show');
-            });
-
-            trigger.addEventListener('mousemove', (e) => {
-                const rect = wrapper.getBoundingClientRect();
-                let x = e.clientX - rect.left + 15; 
-                let y = e.clientY - rect.top + 15;
-
-                if (x + 200 > rect.width) x = e.clientX - rect.left - 215; 
-
-                tooltip.style.left = `${x}px`;
-                tooltip.style.top = `${y}px`;
-            });
-
-            trigger.addEventListener('mouseleave', () => {
-                tooltip.classList.remove('show');
-            });
+            tooltip.classList.add('show');
         });
-        
-        wrapper.addEventListener('mouseleave', () => {
+
+        trigger.addEventListener('mousemove', (e) => {
+            const rect = wrapper.getBoundingClientRect();
+            let x = e.clientX - rect.left + 15;
+            let y = e.clientY - rect.top + 15;
+
+            if (x + 200 > rect.width) x = e.clientX - rect.left - 215;
+
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y}px`;
+        });
+
+        trigger.addEventListener('mouseleave', () => {
             tooltip.classList.remove('show');
         });
-    };
+    });
 
-    initIkshanaInteractive();
+    wrapper.addEventListener('mouseleave', () => {
+        tooltip.classList.remove('show');
+    });
+};
 
-    // ==========================================
-    // Rishi Chatbot Interaction Logic
-    // ==========================================
-    const initRishiBot = () => {
-        const addBtn = document.getElementById('rishi-add-btn');
-        const contextMenu = document.getElementById('rishi-context-menu');
-        const chatInput = document.getElementById('rishi-chat-input');
-        const presetBtns = document.querySelectorAll('.r-preset-btn');
-        const homeScreen = document.getElementById('rishi-home-screen');
-        const chatScreen = document.getElementById('rishi-chat-screen');
-        const chatHistory = document.getElementById('r-chat-history');
+initIkshanaInteractive();
 
-        if (!addBtn || !chatInput) return;
+// ==========================================
+// Rishi Chatbot Interaction Logic
+// ==========================================
+const initRishiBot = () => {
+    const addBtn = document.getElementById('rishi-add-btn');
+    const contextMenu = document.getElementById('rishi-context-menu');
+    const chatInput = document.getElementById('rishi-chat-input');
+    const presetBtns = document.querySelectorAll('.r-preset-btn');
+    const homeScreen = document.getElementById('rishi-home-screen');
+    const chatScreen = document.getElementById('rishi-chat-screen');
+    const chatHistory = document.getElementById('r-chat-history');
 
-        // Toggle Context Menu
-        addBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            contextMenu.classList.toggle('show');
-        });
+    if (!addBtn || !chatInput) return;
 
-        // Close context menu on outside click
-        document.addEventListener('click', (e) => {
-            if (!addBtn.contains(e.target) && !contextMenu.contains(e.target)) {
-                contextMenu.classList.remove('show');
-            }
-        });
+    // Toggle Context Menu
+    addBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        contextMenu.classList.toggle('show');
+    });
 
-        // Handle Chat Submission
-        const submitQuery = (text) => {
-            if (!text.trim()) return;
+    // Close context menu on outside click
+    document.addEventListener('click', (e) => {
+        if (!addBtn.contains(e.target) && !contextMenu.contains(e.target)) {
+            contextMenu.classList.remove('show');
+        }
+    });
 
-            // Hide Home, Show Chat
-            homeScreen.style.display = 'none';
-            chatScreen.style.display = 'flex';
+    // Handle Chat Submission
+    const submitQuery = (text) => {
+        if (!text.trim()) return;
 
-            // Add User Bubble
-            const userBubble = document.createElement('div');
-            userBubble.className = 'r-bubble user';
-            userBubble.textContent = text;
-            chatHistory.appendChild(userBubble);
+        // Hide Home, Show Chat
+        homeScreen.style.display = 'none';
+        chatScreen.style.display = 'flex';
 
-            // Clear Input
-            chatInput.value = '';
+        // Add User Bubble
+        const userBubble = document.createElement('div');
+        userBubble.className = 'r-bubble user';
+        userBubble.textContent = text;
+        chatHistory.appendChild(userBubble);
 
-            // Simulate AI Thinking/Response delay
-            setTimeout(() => {
-                const aiBubble = document.createElement('div');
-                aiBubble.className = 'r-bubble ai';
-                aiBubble.innerHTML = `
+        // Clear Input
+        chatInput.value = '';
+
+        // Simulate AI Thinking/Response delay
+        setTimeout(() => {
+            const aiBubble = document.createElement('div');
+            aiBubble.className = 'r-bubble ai';
+            aiBubble.innerHTML = `
                     <div class="ai-title">
                         <img src="./assets/images/rishi-product-logo.png" alt="Rishi logo">
                     </div>
                     <p>That is a great question. Rishi requires an active integration with your factory data pipeline to generate live analytics and workflows.</p>
                     <a href="#" class="r-waitlist-btn">Join waitlist for a 14-day free trial</a>
                 `;
-                chatHistory.appendChild(aiBubble);
-                
-                // Scroll to bottom
-                chatScreen.scrollTop = chatScreen.scrollHeight;
-            }, 600); // 600ms delay feels natural
-        };
+            chatHistory.appendChild(aiBubble);
 
-        // Listen for "Enter" key in input
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') submitQuery(chatInput.value);
-        });
-
-        // Listen for Preset Button clicks
-        presetBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                submitQuery(btn.textContent);
-            });
-        });
+            // Scroll to bottom
+            chatScreen.scrollTop = chatScreen.scrollHeight;
+        }, 600); // 600ms delay feels natural
     };
 
-    initRishiBot();
+    // Listen for "Enter" key in input
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') submitQuery(chatInput.value);
+    });
 
-    // ==========================================
-    // Staggered Testimonials Logic (React Replica)
-    // ==========================================
-    const initStaggerTestimonials = () => {
-        const track = document.getElementById('stagger-track');
-        const prevBtn = document.getElementById('stagger-prev');
-        const nextBtn = document.getElementById('stagger-next');
-
-        if (!track || !prevBtn || !nextBtn) return;
-
-        // Data array from your React component
-        const testimonialsData = [
-            { id: 0, testimonial: "My favorite solution in the market. We work 5x faster with Linecraft.ai.", by: "Alex, CEO at TechCorp", imgSrc: "https://i.pravatar.cc/150?img=1" },
-            { id: 1, testimonial: "I'm confident my data is safe with Linecraft.ai. I can't say that about other providers.", by: "Dan, CTO at SecureNet", imgSrc: "https://i.pravatar.cc/150?img=2" },
-            { id: 2, testimonial: "I know it's cliche, but we were lost before we found Linecraft.ai. Can't thank you guys enough!", by: "Stephanie, COO at InnovateCo", imgSrc: "https://i.pravatar.cc/150?img=3" },
-            { id: 3, testimonial: "Linecraft.ai's products make planning for the future seamless. Can't recommend them enough!", by: "Marie, CFO at FuturePlanning", imgSrc: "https://i.pravatar.cc/150?img=4" },
-            { id: 4, testimonial: "If I could give 11 stars, I'd give 12.", by: "Andre, Head of Design at CreativeSolutions", imgSrc: "https://i.pravatar.cc/150?img=5" },
-            { id: 5, testimonial: "SO SO SO HAPPY WE FOUND YOU GUYS!!!! I'd bet you've saved me 100 hours so far.", by: "Jeremy, Product Manager at TimeWise", imgSrc: "https://i.pravatar.cc/150?img=6" },
-            { id: 6, testimonial: "Took some convincing, but now that we're on Linecraft.ai, we're never going back.", by: "Pam, Marketing Director at BrandBuilders", imgSrc: "https://i.pravatar.cc/150?img=7" },
-            { id: 7, testimonial: "I would be lost without Linecraft.ai's in-depth analytics. The ROI is EASILY 100X for us.", by: "Daniel, Data Scientist at AnalyticsPro", imgSrc: "https://i.pravatar.cc/150?img=8" },
-            { id: 8, testimonial: "It's just the best. Period.", by: "Fernando, UX Designer at UserFirst", imgSrc: "https://i.pravatar.cc/150?img=9" },
-            { id: 9, testimonial: "I switched 5 years ago and never looked back.", by: "Andy, DevOps Engineer at CloudMasters", imgSrc: "https://i.pravatar.cc/150?img=10" },
-            { id: 10, testimonial: "I've been searching for a solution like Linecraft.ai for YEARS. So glad I finally found one!", by: "Pete, Sales Director at RevenueRockets", imgSrc: "https://i.pravatar.cc/150?img=11" },
-            { id: 11, testimonial: "It's so simple and intuitive, we got the team up to speed in 10 minutes.", by: "Marina, HR Manager at TalentForge", imgSrc: "https://i.pravatar.cc/150?img=12" },
-            { id: 12, testimonial: "Linecraft.ai's customer support is unparalleled. They're always there when we need them.", by: "Olivia, Customer Success Manager at ClientCare", imgSrc: "https://i.pravatar.cc/150?img=13" },
-            { id: 13, testimonial: "The efficiency gains we've seen since implementing Linecraft.ai are off the charts!", by: "Raj, Operations Manager at StreamlineSolutions", imgSrc: "https://i.pravatar.cc/150?img=14" },
-            { id: 14, testimonial: "Linecraft.ai has revolutionized how we handle our workflow. It's a game-changer!", by: "Lila, Workflow Specialist at ProcessPro", imgSrc: "https://i.pravatar.cc/150?img=15" },
-            { id: 15, testimonial: "The scalability of Linecraft.ai's solution is impressive. It grows with our business seamlessly.", by: "Trevor, Scaling Officer at GrowthGurus", imgSrc: "https://i.pravatar.cc/150?img=16" },
-            { id: 16, testimonial: "I appreciate how Linecraft.ai continually innovates. They're always one step ahead.", by: "Naomi, Innovation Lead at FutureTech", imgSrc: "https://i.pravatar.cc/150?img=17" },
-            { id: 17, testimonial: "The ROI we've seen with Linecraft.ai is incredible. It's paid for itself many times over.", by: "Victor, Finance Analyst at ProfitPeak", imgSrc: "https://i.pravatar.cc/150?img=18" },
-            { id: 18, testimonial: "Linecraft.ai's platform is so robust, yet easy to use. It's the perfect balance.", by: "Yuki, Tech Lead at BalancedTech", imgSrc: "https://i.pravatar.cc/150?img=19" },
-            { id: 19, testimonial: "We've tried many solutions, but Linecraft.ai stands out in terms of reliability and performance.", by: "Zoe, Performance Manager at ReliableSystems", imgSrc: "https://i.pravatar.cc/150?img=20" }
-        ];
-
-        let cardSize = window.innerWidth >= 640 ? 365 : 290;
-        
-        // Handle Resize
-        window.addEventListener("resize", () => {
-            cardSize = window.innerWidth >= 640 ? 365 : 290;
-            updateDOM();
+    // Listen for Preset Button clicks
+    presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            submitQuery(btn.textContent);
         });
+    });
+};
 
-        // Create DOM nodes ONCE to allow CSS transitions to animate them
-        const domNodes = testimonialsData.map(item => {
-            const card = document.createElement('div');
-            card.innerHTML = `
+initRishiBot();
+
+// ==========================================
+// Staggered Testimonials Logic (React Replica)
+// ==========================================
+const initStaggerTestimonials = () => {
+    const track = document.getElementById('stagger-track');
+    const prevBtn = document.getElementById('stagger-prev');
+    const nextBtn = document.getElementById('stagger-next');
+
+    if (!track || !prevBtn || !nextBtn) return;
+
+    // Data array from your React component
+    const testimonialsData = [
+        { id: 0, testimonial: "My favorite solution in the market. We work 5x faster with Linecraft.ai.", by: "Alex, CEO at TechCorp", imgSrc: "https://i.pravatar.cc/150?img=1" },
+        { id: 1, testimonial: "I'm confident my data is safe with Linecraft.ai. I can't say that about other providers.", by: "Dan, CTO at SecureNet", imgSrc: "https://i.pravatar.cc/150?img=2" },
+        { id: 2, testimonial: "I know it's cliche, but we were lost before we found Linecraft.ai. Can't thank you guys enough!", by: "Stephanie, COO at InnovateCo", imgSrc: "https://i.pravatar.cc/150?img=3" },
+        { id: 3, testimonial: "Linecraft.ai's products make planning for the future seamless. Can't recommend them enough!", by: "Marie, CFO at FuturePlanning", imgSrc: "https://i.pravatar.cc/150?img=4" },
+        { id: 4, testimonial: "If I could give 11 stars, I'd give 12.", by: "Andre, Head of Design at CreativeSolutions", imgSrc: "https://i.pravatar.cc/150?img=5" },
+        { id: 5, testimonial: "SO SO SO HAPPY WE FOUND YOU GUYS!!!! I'd bet you've saved me 100 hours so far.", by: "Jeremy, Product Manager at TimeWise", imgSrc: "https://i.pravatar.cc/150?img=6" },
+        { id: 6, testimonial: "Took some convincing, but now that we're on Linecraft.ai, we're never going back.", by: "Pam, Marketing Director at BrandBuilders", imgSrc: "https://i.pravatar.cc/150?img=7" },
+        { id: 7, testimonial: "I would be lost without Linecraft.ai's in-depth analytics. The ROI is EASILY 100X for us.", by: "Daniel, Data Scientist at AnalyticsPro", imgSrc: "https://i.pravatar.cc/150?img=8" },
+        { id: 8, testimonial: "It's just the best. Period.", by: "Fernando, UX Designer at UserFirst", imgSrc: "https://i.pravatar.cc/150?img=9" },
+        { id: 9, testimonial: "I switched 5 years ago and never looked back.", by: "Andy, DevOps Engineer at CloudMasters", imgSrc: "https://i.pravatar.cc/150?img=10" },
+        { id: 10, testimonial: "I've been searching for a solution like Linecraft.ai for YEARS. So glad I finally found one!", by: "Pete, Sales Director at RevenueRockets", imgSrc: "https://i.pravatar.cc/150?img=11" },
+        { id: 11, testimonial: "It's so simple and intuitive, we got the team up to speed in 10 minutes.", by: "Marina, HR Manager at TalentForge", imgSrc: "https://i.pravatar.cc/150?img=12" },
+        { id: 12, testimonial: "Linecraft.ai's customer support is unparalleled. They're always there when we need them.", by: "Olivia, Customer Success Manager at ClientCare", imgSrc: "https://i.pravatar.cc/150?img=13" },
+        { id: 13, testimonial: "The efficiency gains we've seen since implementing Linecraft.ai are off the charts!", by: "Raj, Operations Manager at StreamlineSolutions", imgSrc: "https://i.pravatar.cc/150?img=14" },
+        { id: 14, testimonial: "Linecraft.ai has revolutionized how we handle our workflow. It's a game-changer!", by: "Lila, Workflow Specialist at ProcessPro", imgSrc: "https://i.pravatar.cc/150?img=15" },
+        { id: 15, testimonial: "The scalability of Linecraft.ai's solution is impressive. It grows with our business seamlessly.", by: "Trevor, Scaling Officer at GrowthGurus", imgSrc: "https://i.pravatar.cc/150?img=16" },
+        { id: 16, testimonial: "I appreciate how Linecraft.ai continually innovates. They're always one step ahead.", by: "Naomi, Innovation Lead at FutureTech", imgSrc: "https://i.pravatar.cc/150?img=17" },
+        { id: 17, testimonial: "The ROI we've seen with Linecraft.ai is incredible. It's paid for itself many times over.", by: "Victor, Finance Analyst at ProfitPeak", imgSrc: "https://i.pravatar.cc/150?img=18" },
+        { id: 18, testimonial: "Linecraft.ai's platform is so robust, yet easy to use. It's the perfect balance.", by: "Yuki, Tech Lead at BalancedTech", imgSrc: "https://i.pravatar.cc/150?img=19" },
+        { id: 19, testimonial: "We've tried many solutions, but Linecraft.ai stands out in terms of reliability and performance.", by: "Zoe, Performance Manager at ReliableSystems", imgSrc: "https://i.pravatar.cc/150?img=20" }
+    ];
+
+    let cardSize = window.innerWidth >= 640 ? 365 : 290;
+
+    // Handle Resize
+    window.addEventListener("resize", () => {
+        cardSize = window.innerWidth >= 640 ? 365 : 290;
+        updateDOM();
+    });
+
+    // Create DOM nodes ONCE to allow CSS transitions to animate them
+    const domNodes = testimonialsData.map(item => {
+        const card = document.createElement('div');
+        card.innerHTML = `
                 <span class="stagger-corner-line"></span>
                 <img src="${item.imgSrc}" alt="${item.by.split(',')[0]}" class="stagger-avatar">
                 <h3 class="stagger-quote">"${item.testimonial}"</h3>
                 <p class="stagger-author">- ${item.by.replace('Linecraft.ai', 'Linecraft')}</p>
             `;
-            track.appendChild(card);
-            return { id: item.id, el: card };
-        });
+        track.appendChild(card);
+        return { id: item.id, el: card };
+    });
 
-        // State array to manage order
-        let order = testimonialsData.map(t => t.id);
+    // State array to manage order
+    let order = testimonialsData.map(t => t.id);
 
-        const handleMove = (steps) => {
-            if (steps > 0) {
-                // Shift items from front to back
-                for (let i = 0; i < steps; i++) {
-                    order.push(order.shift());
-                }
-            } else {
-                // Shift items from back to front
-                for (let i = 0; i < Math.abs(steps); i++) {
-                    order.unshift(order.pop());
-                }
+    const handleMove = (steps) => {
+        if (steps > 0) {
+            // Shift items from front to back
+            for (let i = 0; i < steps; i++) {
+                order.push(order.shift());
             }
-            updateDOM();
-        };
-
-        const updateDOM = () => {
-            const len = order.length;
-            
-            order.forEach((id, index) => {
-                // The exact React position math
-                const position = len % 2 !== 0 
-                    ? index - (len - 1) / 2 
-                    : index - len / 2;
-                
-                const isCenter = position === 0;
-                
-                // Find the DOM node matching this ID
-                const node = domNodes.find(n => n.id === id);
-                const card = node.el;
-
-                // Update classes
-                card.className = `stagger-card ${isCenter ? 'is-center' : 'is-side'}`;
-
-                // Update precise inline transforms
-                const translateX = (cardSize / 1.5) * position;
-                const translateY = isCenter ? -65 : (position % 2 !== 0 ? 15 : -15);
-                const rotate = isCenter ? 0 : (position % 2 !== 0 ? 2.5 : -2.5);
-
-                card.style.width = `${cardSize}px`;
-                card.style.height = `${cardSize}px`;
-                card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg)`;
-                
-                // Attach click listener based on CURRENT position
-                card.onclick = () => {
-                    if(position !== 0) handleMove(position);
-                };
-            });
-        };
-
-        // Attach Button Listeners
-        prevBtn.onclick = () => handleMove(-1);
-        nextBtn.onclick = () => handleMove(1);
-
-        // Initial Render
+        } else {
+            // Shift items from back to front
+            for (let i = 0; i < Math.abs(steps); i++) {
+                order.unshift(order.pop());
+            }
+        }
         updateDOM();
     };
 
-    // Initialize
-    initStaggerTestimonials();
+    const updateDOM = () => {
+        const len = order.length;
 
-    const initTeamSpotlight = () => {
-        const rosterItems = document.querySelectorAll('.roster-item');
-        const spotImg = document.getElementById('spotlight-img');
-        const spotName = document.getElementById('spotlight-name');
-        const spotRole = document.getElementById('spotlight-role');
-        const spotQuote = document.getElementById('spotlight-quote');
+        order.forEach((id, index) => {
+            // The exact React position math
+            const position = len % 2 !== 0
+                ? index - (len - 1) / 2
+                : index - len / 2;
 
-        if (!rosterItems.length || !spotImg) return;
+            const isCenter = position === 0;
 
-        // Preload images for buttery smooth transitions
-        rosterItems.forEach(item => {
-            const img = new Image();
-            img.src = item.getAttribute('data-img');
+            // Find the DOM node matching this ID
+            const node = domNodes.find(n => n.id === id);
+            const card = node.el;
+
+            // Update classes
+            card.className = `stagger-card ${isCenter ? 'is-center' : 'is-side'}`;
+
+            // Update precise inline transforms
+            const translateX = (cardSize / 1.5) * position;
+            const translateY = isCenter ? -65 : (position % 2 !== 0 ? 15 : -15);
+            const rotate = isCenter ? 0 : (position % 2 !== 0 ? 2.5 : -2.5);
+
+            card.style.width = `${cardSize}px`;
+            card.style.height = `${cardSize}px`;
+            card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg)`;
+
+            // Attach click listener based on CURRENT position
+            card.onclick = () => {
+                if (position !== 0) handleMove(position);
+            };
         });
+    };
 
-        rosterItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                // Remove active class from all, add to current
-                rosterItems.forEach(i => i.classList.remove('active'));
-                item.classList.add('active');
+    // Attach Button Listeners
+    prevBtn.onclick = () => handleMove(-1);
+    nextBtn.onclick = () => handleMove(1);
 
-                // Extract data
-                const imgSrc = item.getAttribute('data-img');
-                const name = item.getAttribute('data-name');
-                const role = item.getAttribute('data-role');
-                const quote = item.getAttribute('data-quote');
+    // Initial Render
+    updateDOM();
+};
 
-                // Prevent triggering animation if hovering the same person
-                if(spotName.textContent === name) return;
+// Initialize
+initStaggerTestimonials();
 
-                // Trigger smooth crossfade & scale out
-                spotImg.classList.add('fade-transition');
-                
-                // Wait for the fade out to finish (matches CSS transition time)
-                setTimeout(() => {
-                    spotImg.src = imgSrc;
-                    spotName.textContent = name;
-                    spotRole.textContent = role;
-                    spotQuote.textContent = `"${quote}"`;
-                    
-                    // Fade back in & scale down
-                    spotImg.classList.remove('fade-transition');
-                }, 200); 
-            });
+const initTeamSpotlight = () => {
+    const rosterItems = document.querySelectorAll('.roster-item');
+    const spotImg = document.getElementById('spotlight-img');
+    const spotName = document.getElementById('spotlight-name');
+    const spotRole = document.getElementById('spotlight-role');
+    const spotQuote = document.getElementById('spotlight-quote');
+
+    if (!rosterItems.length || !spotImg) return;
+
+    // Preload images for buttery smooth transitions
+    rosterItems.forEach(item => {
+        const img = new Image();
+        img.src = item.getAttribute('data-img');
+    });
+
+    rosterItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            // Remove active class from all, add to current
+            rosterItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+
+            // Extract data
+            const imgSrc = item.getAttribute('data-img');
+            const name = item.getAttribute('data-name');
+            const role = item.getAttribute('data-role');
+            const quote = item.getAttribute('data-quote');
+
+            // Prevent triggering animation if hovering the same person
+            if (spotName.textContent === name) return;
+
+            // Trigger smooth crossfade & scale out
+            spotImg.classList.add('fade-transition');
+
+            // Wait for the fade out to finish (matches CSS transition time)
+            setTimeout(() => {
+                spotImg.src = imgSrc;
+                spotName.textContent = name;
+                spotRole.textContent = role;
+                spotQuote.textContent = `"${quote}"`;
+
+                // Fade back in & scale down
+                spotImg.classList.remove('fade-transition');
+            }, 200);
         });
+    });
 
-        // --- NEW CODE: Set the initial state on page load ---
-        const firstActiveItem = document.querySelector('.roster-item.active') || rosterItems[0];
-        if (firstActiveItem) {
-            spotImg.src = firstActiveItem.getAttribute('data-img');
-            spotName.textContent = firstActiveItem.getAttribute('data-name');
-            spotRole.textContent = firstActiveItem.getAttribute('data-role');
-            spotQuote.textContent = `"${firstActiveItem.getAttribute('data-quote')}"`;
+    // --- NEW CODE: Set the initial state on page load ---
+    const firstActiveItem = document.querySelector('.roster-item.active') || rosterItems[0];
+    if (firstActiveItem) {
+        spotImg.src = firstActiveItem.getAttribute('data-img');
+        spotName.textContent = firstActiveItem.getAttribute('data-name');
+        spotRole.textContent = firstActiveItem.getAttribute('data-role');
+        spotQuote.textContent = `"${firstActiveItem.getAttribute('data-quote')}"`;
+    }
+};
+
+initTeamSpotlight();
+
+const initCultureMarquee = () => {
+    const rows = document.querySelectorAll('.culture-row');
+
+    if (!rows.length) return;
+
+    rows.forEach(row => {
+        const track = row.querySelector('.culture-track');
+        if (track) {
+            // Clone the entire track and append it right next to the original
+            const clone = track.cloneNode(true);
+            row.appendChild(clone);
         }
-    };
+    });
+};
 
-    initTeamSpotlight();
+initCultureMarquee();
 
-    const initCultureMarquee = () => {
-        const rows = document.querySelectorAll('.culture-row');
-        
-        if (!rows.length) return;
-
-        rows.forEach(row => {
-            const track = row.querySelector('.culture-track');
-            if (track) {
-                // Clone the entire track and append it right next to the original
-                const clone = track.cloneNode(true);
-                row.appendChild(clone);
-            }
-        });
-    };
-
-    initCultureMarquee();
-
-    // Blog filtering
+// Blog filtering
+const initBlogFilters = () => {
     const initBlogFilters = () => {
-        const initBlogFilters = () => {
         // Find both blog and case study elements
         const filterBtns = document.querySelectorAll('.b-filter-btn, .cs-filter-btn');
         const blogCards = document.querySelectorAll('.b-card, .cs-card');
@@ -552,58 +552,210 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     };
-    }
-    initBlogFilters();
+}
+initBlogFilters();
 
-    // article reading progress
-    const initProgressBar = () => {
-        const progressBar = document.getElementById('reading-progress');
-        
-        if (!progressBar) return;
+// article reading progress
+const initProgressBar = () => {
+    const progressBar = document.getElementById('reading-progress');
 
-        window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            progressBar.style.width = scrolled + "%";
-        });
+    if (!progressBar) return;
+
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        progressBar.style.width = scrolled + "%";
+    });
+};
+
+
+initProgressBar();
+
+// ==========================================
+// Module Explorer Scroll Spy
+// ==========================================
+const initModuleSpy = () => {
+    const modules = document.querySelectorAll('.module-card');
+    const navLinks = document.querySelectorAll('.me-link');
+
+    if (!modules.length || !navLinks.length || window.innerWidth < 1024) return;
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '-30% 0px -30% 0px',
+        threshold: 0
     };
 
+    const moduleObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                const activeId = entry.target.getAttribute('id');
+                const activeLink = document.querySelector(`.me-link[href="#${activeId}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        });
+    }, observerOptions);
 
-    initProgressBar();
+    modules.forEach(mod => moduleObserver.observe(mod));
+};
 
-    // ==========================================
-    // Module Explorer Scroll Spy
-    // ==========================================
-    const initModuleSpy = () => {
-        const modules = document.querySelectorAll('.module-card');
-        const navLinks = document.querySelectorAll('.me-link');
+// ==========================================
+// Interactive Module: Dashboard Replica
+// ==========================================
+const initInteractiveDashboard = () => {
+    const wrapper = document.getElementById('interactive-dashboard');
+    if (!wrapper) return;
 
-        if (!modules.length || !navLinks.length || window.innerWidth < 1024) return;
+    const tabs = wrapper.querySelectorAll('.idash-tab');
+    const createBtn = document.getElementById('idash-create-graph');
+    const chart1 = document.getElementById('idash-chart-1');
+    const chart2 = document.getElementById('idash-chart-2');
+    const mainView = document.getElementById('view-realtime'); // To check if we should animate
 
-        const observerOptions = {
-            root: null,
-            rootMargin: '-20% 0px -60% 0px', // Triggers when the module hits the upper-middle of screen
-            threshold: 0
-        };
+    // Tab Logic
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.idash-view').forEach(v => v.classList.remove('active'));
 
-        const moduleObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Remove active from all links
-                    navLinks.forEach(link => link.classList.remove('active'));
-                    
-                    // Add active to the corresponding link
-                    const activeId = entry.target.getAttribute('id');
-                    const activeLink = document.querySelector(`.me-link[href="#${activeId}"]`);
-                    if (activeLink) {
-                        activeLink.classList.add('active');
-                    }
+            tab.classList.add('active');
+
+            if (index === 0) document.getElementById('view-template').classList.add('active');
+            else if (index === 1) document.getElementById('view-realtime').classList.add('active');
+            else if (index === 2) document.getElementById('view-analysis').classList.add('active');
+        });
+    });
+
+    // Mock Create Graph Logic
+    createBtn.addEventListener('click', () => {
+        const originalText = createBtn.textContent;
+        createBtn.textContent = "Opening Builder...";
+        createBtn.style.opacity = '0.7';
+        setTimeout(() => {
+            createBtn.textContent = originalText;
+            createBtn.style.opacity = '1';
+        }, 1000);
+    });
+
+    // CSS Chart Builder Function
+    const renderChart = (container, labels, isComplex) => {
+        if (!container.hasChildNodes()) {
+            // First render: create elements
+            labels.forEach(label => {
+                const group = document.createElement('div');
+                group.className = 'id-bar-group';
+                const h1 = Math.floor(Math.random() * 50) + 30;
+                const h2 = Math.floor(Math.random() * 20) + 5;
+                const h3 = isComplex ? Math.floor(Math.random() * 15) + 5 : 0;
+
+                group.innerHTML = `
+                        ${isComplex ? `<div class="id-stack bg-gold" style="height: ${h3}%;"></div>` : ''}
+                        <div class="id-stack bg-pink" style="height: ${h2}%;"></div>
+                        <div class="id-stack bg-cyan" style="height: ${h1}%;"></div>
+                        <span class="id-label">${label}</span>
+                    `;
+                container.appendChild(group);
+            });
+        } else {
+            // Subsequent renders: just update heights for smooth CSS transition
+            const groups = container.querySelectorAll('.id-bar-group');
+            groups.forEach(group => {
+                const stacks = group.querySelectorAll('.id-stack');
+                const h1 = Math.floor(Math.random() * 50) + 30;
+                const h2 = Math.floor(Math.random() * 20) + 5;
+
+                if (isComplex && stacks.length === 3) {
+                    const h3 = Math.floor(Math.random() * 15) + 5;
+                    stacks[0].style.height = `${h3}%`;
+                    stacks[1].style.height = `${h2}%`;
+                    stacks[2].style.height = `${h1}%`;
+                } else if (!isComplex && stacks.length === 2) {
+                    stacks[0].style.height = `${h2}%`;
+                    stacks[1].style.height = `${h1}%`;
                 }
             });
-        }, observerOptions);
-
-        modules.forEach(mod => moduleObserver.observe(mod));
+        }
     };
 
+    const opsLabels = ['OP10', 'OP20', 'OP30', 'OP40', 'OP50', 'OP60', 'OP70', 'OP80', 'OP90', 'OP100', 'OP120', 'OP135', 'OP140'];
+    const dateLabels = ['20 July', '21 July', '22 July', '23 July', '24 July', '25 July', '26 July'];
+
+    // Initial Render
+    renderChart(chart1, opsLabels, true);
+    renderChart(chart2, dateLabels, false);
+
+    // Simulate "Real Time" updates
+    setInterval(() => {
+        if (mainView.classList.contains('active')) {
+            renderChart(chart1, opsLabels, true);
+            renderChart(chart2, dateLabels, false);
+        }
+    }, 3500);
+};
+
+// Initialize after DOM load
+document.addEventListener('DOMContentLoaded', () => {
     initModuleSpy();
+    initInteractiveDashboard();
+});
+
+// ==========================================
+// Interactive Module: Machine Monitoring Replica
+// ==========================================
+const initInteractiveMachine = () => {
+    const wrapper = document.getElementById('interactive-machine');
+    if (!wrapper) return;
+
+    const overviewView = document.getElementById('imac-overview');
+    const detailsView = document.getElementById('imac-details');
+    const drillBtns = document.querySelectorAll('.imac-drill-btn');
+    const backBtn = document.getElementById('imac-back-btn');
+    const detailTitle = document.getElementById('imac-detail-title');
+
+    const tableBtn = document.getElementById('imac-btn-table');
+    const graphBtn = document.getElementById('imac-btn-graph');
+    const subTable = document.getElementById('imac-sub-table');
+    const subGraph = document.getElementById('imac-sub-graph');
+
+    // 1. Drill Down Logic (Overview -> Details)
+    drillBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            // Get machine name from button attribute
+            const machineName = e.currentTarget.getAttribute('data-machine');
+            detailTitle.textContent = machineName;
+
+            // Switch Views
+            overviewView.classList.remove('active');
+            detailsView.classList.add('active');
+        });
+    });
+
+    // 2. Back Logic (Details -> Overview)
+    backBtn.addEventListener('click', () => {
+        detailsView.classList.remove('active');
+        overviewView.classList.add('active');
+    });
+
+    // 3. Subview Toggles (Table vs Graph)
+    tableBtn.addEventListener('click', () => {
+        graphBtn.classList.remove('active');
+        tableBtn.classList.add('active');
+        subGraph.classList.remove('active');
+        subTable.classList.add('active');
+    });
+
+    graphBtn.addEventListener('click', () => {
+        tableBtn.classList.remove('active');
+        graphBtn.classList.add('active');
+        subTable.classList.remove('active');
+        subGraph.classList.add('active');
+    });
+};
+
+// Ensure it initializes
+document.addEventListener('DOMContentLoaded', () => {
+    // ... existing initializers ...
+    initInteractiveMachine();
+});
