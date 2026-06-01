@@ -57,6 +57,7 @@
 
         <button class="desktop-cta">Schedule Demo</button>
     </nav>
+    <!-- Product Hero S (Light Theme) -->
     <header class="prod-hero-section">
         <div class="prod-container reveal-up">
             <h1 class="hero-title">Ikshana, The nervous system of your factory.</h1>
@@ -70,11 +71,13 @@
             </div>
         </div>
 
+        <!-- Hero UI Mockup -->
         <div class="prod-hero-mockup reveal-up" style="transition-delay: 200ms;">
             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80"
                 alt="Ikshana Dashboard Overview">
         </div>
     </header>
+    <!-- Product Hero E -->
     <section class="module-explorer-section">
         <div class="prod-container">
 
@@ -104,7 +107,7 @@
 
                     <div class="module-card reveal-up" id="mod-dashboard">
                         <div class="mc-icon"><img src="./assets/images/dashboard.png" alt="Icon"></div>
-                        <h3 class="mc-title">Command Center Dashboards</h3>
+                        <h3 class="mc-title">Customizable & Templatized dashboards</h3>
                         <p class="mc-desc">View your line metrics and KPIs in a single glance. Customize views for
                             operators, plant managers, and executives so everyone sees the data that matters most to
                             their targets.</p>
@@ -118,200 +121,87 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Custom KPI widget builder</li>
                         </ul>
+                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-dashboard">
 
-                        <div class="mc-interactive-wrapper" id="interactive-dashboard">
-                            <div class="idash-container">
-                                <div class="idash-tabs">
-                                    <button class="idash-tab">Template Dashboard</button>
-                                    <button class="idash-tab active">Real Time Dashboard</button>
-                                    <button class="idash-tab">Analysis Dashboard</button>
+                            <div class="sc-toolbar">
+                                <div class="sc-title">
+                                    <span class="live-indicator"><span class="pulse-dot"></span> Live Stream</span>
+                                    <h3>Linecraft.ai dashboard</h3>
                                 </div>
-
-                                <div class="idash-toolbar">
-                                    <button class="idash-filter-btn">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
-                                            <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
-                                        </svg> Filters
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6"
-                                            stroke-width="2">
-                                            <circle cx="12" cy="12" r="10" />
-                                            <path d="M12 8v8M8 12h8" />
-                                        </svg>
-                                    </button>
-                                    <button class="idash-create-btn" id="idash-create-graph">Create Graph</button>
-                                </div>
-
-                                <div class="idash-content-wrapper">
-
-                                    <div class="idash-view active" id="view-realtime">
-                                        <div class="idash-grid">
-                                            <div class="idash-card">
-                                                <div class="idash-card-header">
-                                                    <div class="idash-card-title"><strong>JPH Trend</strong>, Today
-                                                    </div>
-                                                    <span class="idash-badge">Live</span>
-                                                </div>
-                                                <div class="idash-legend">
-                                                    <span>
-                                                        <div class="leg-box bg-cyan"></div> Average JPH
-                                                    </span>
-                                                    <span>
-                                                        <div class="leg-box bg-pink"></div> Avail. Loss
-                                                    </span>
-                                                    <span>
-                                                        <div class="leg-box bg-gold"></div> Perf. Loss
-                                                    </span>
-                                                </div>
-                                                <div class="idash-chart-area" id="idash-chart-1"></div>
-                                            </div>
-
-                                            <div class="idash-card">
-                                                <div class="idash-card-header">
-                                                    <div class="idash-card-title"><strong>JPH Time Series</strong>, 7
-                                                        Days</div>
-                                                    <span class="idash-badge">Live</span>
-                                                </div>
-                                                <div class="idash-legend">
-                                                    <span>
-                                                        <div class="leg-box bg-cyan"></div> Average JPH
-                                                    </span>
-                                                    <span>
-                                                        <div class="leg-box bg-pink"></div> Avail. Loss
-                                                    </span>
-                                                </div>
-                                                <div class="idash-chart-area" id="idash-chart-2"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="idash-view" id="view-template">
-                                        <h4 class="idash-section-title">Pre-built Dashboard Templates</h4>
-                                        <div class="idash-template-carousel">
-
-                                            <div class="idash-template-card">
-                                                <div class="idash-t-preview">
-                                                    <svg viewBox="0 0 100 40" class="mini-svg">
-                                                        <polyline points="0,30 20,25 40,28 60,15 80,20 100,10"
-                                                            fill="none" stroke="#3b82f6" stroke-width="2"
-                                                            stroke-linejoin="round" />
-                                                        <polyline points="0,35 20,32 40,35 60,28 80,30 100,20"
-                                                            fill="none" stroke="#db6ccc" stroke-width="2"
-                                                            stroke-linejoin="round" />
-                                                        <line x1="0" y1="20" x2="100" y2="20" stroke="#10b981"
-                                                            stroke-width="1" stroke-dasharray="2,2" />
-                                                    </svg>
-                                                </div>
-                                                <div class="idash-t-info">
-                                                    <h5>OEE Master View</h5>
-                                                    <p>Standard availability, performance, and quality rollup.</p>
-                                                    <button class="idash-btn-outline">Apply Template</button>
-                                                </div>
-                                            </div>
-
-                                            <div class="idash-template-card">
-                                                <div class="idash-t-preview">
-                                                    <div class="mini-bar-chart">
-                                                        <div class="mini-bar bg-cyan" style="height: 60%"></div>
-                                                        <div class="mini-bar bg-cyan" style="height: 85%"></div>
-                                                        <div class="mini-bar bg-pink" style="height: 40%"></div>
-                                                        <div class="mini-bar bg-cyan" style="height: 95%"></div>
-                                                        <div class="mini-bar bg-gold" style="height: 50%"></div>
-                                                        <div class="mini-bar bg-cyan" style="height: 70%"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="idash-t-info">
-                                                    <h5>Shift Handoff</h5>
-                                                    <p>Loss categorization and bottleneck analysis for managers.</p>
-                                                    <button class="idash-btn-outline">Apply Template</button>
-                                                </div>
-                                            </div>
-
-                                            <div class="idash-template-card">
-                                                <div class="idash-t-preview">
-                                                    <div class="mini-doughnut-wrapper">
-                                                        <div class="mini-doughnut"></div>
-                                                        <div class="mini-doughnut-legend">
-                                                            <div class="m-leg bg-cyan"></div>
-                                                            <div class="m-leg bg-pink"></div>
-                                                            <div class="m-leg bg-gold"></div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="idash-t-info">
-                                                    <h5>Quality Control</h5>
-                                                    <p>Scrap rate tracking mapped against specific part IDs.</p>
-                                                    <button class="idash-btn-outline">Apply Template</button>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="idash-view" id="view-analysis">
-                                        <div class="idash-grid">
-                                            <div class="idash-card">
-                                                <div class="idash-card-header">
-                                                    <div class="idash-card-title"><strong>Downtime Root Cause</strong>
-                                                    </div>
-                                                    <span class="idash-badge">Saved Report</span>
-                                                </div>
-                                                <div class="idash-doughnut-container">
-                                                    <div class="idash-doughnut">
-                                                        <div class="idash-doughnut-hole">Total<br>12.4h</div>
-                                                    </div>
-                                                    <div class="idash-legend-vertical">
-                                                        <span>
-                                                            <div class="leg-box bg-pink"></div> Setup & Adj (45%)
-                                                        </span>
-                                                        <span>
-                                                            <div class="leg-box bg-cyan"></div> Equip. Fail (30%)
-                                                        </span>
-                                                        <span>
-                                                            <div class="leg-box bg-gold"></div> Idle Time (25%)
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="idash-card">
-                                                <div class="idash-card-header">
-                                                    <div class="idash-card-title"><strong>Cycle Time Variance</strong>
-                                                    </div>
-                                                    <span class="idash-badge">Saved Report</span>
-                                                </div>
-                                                <div class="idash-line-chart-container">
-                                                    <svg viewBox="0 0 100 50" class="idash-line-svg">
-                                                        <line x1="0" y1="10" x2="100" y2="10" stroke="#e2e8f0"
-                                                            stroke-width="0.5" />
-                                                        <line x1="0" y1="25" x2="100" y2="25" stroke="#e2e8f0"
-                                                            stroke-width="0.5" />
-                                                        <line x1="0" y1="40" x2="100" y2="40" stroke="#e2e8f0"
-                                                            stroke-width="0.5" />
-                                                        <polyline points="0,40 20,35 40,15 60,20 80,5 100,25"
-                                                            fill="none" stroke="#3b82f6" stroke-width="2"
-                                                            stroke-linejoin="round" />
-                                                        <line x1="0" y1="20" x2="100" y2="20" stroke="#10b981"
-                                                            stroke-width="1" stroke-dasharray="2,2" />
-                                                    </svg>
-                                                    <div class="idash-line-labels">
-                                                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
+                                <div class="sc-actions">
+                                    <button class="btn-outline" id="dash-reset">Reset</button>
+                                    <button class="btn-solid bg-red-btn" id="dash-anomaly">Simulate Anomaly</button>
                                 </div>
                             </div>
+
+                            <div class="sc-main">
+
+                                <div class="sc-alert hidden" id="dash-alert">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                        <line x1="12" y1="9" x2="12" y2="13" />
+                                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                                    </svg>
+                                    <strong>Critical Drop Detected:</strong> STN_0150 has triggered a major JPH Loss
+                                    anomaly. OEE dropping below 85% target.
+                                </div>
+
+                                <div class="sc-card">
+                                    <div class="sc-card-head">
+                                        <h4>Live OEE Trend</h4>
+                                        <div class="sc-legend">
+                                            <span>
+                                                <div class="leg-line bg-blue"></div> OEE %
+                                            </span>
+                                            <span>
+                                                <div class="leg-line bg-green dashed"></div> Target (85%)
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="sc-chart-container oee-container">
+                                        <div class="target-line" style="bottom: 85%;"></div>
+                                        <div class="scroll-window">
+                                            <svg viewBox="0 0 1000 100" class="oee-svg" preserveAspectRatio="none"
+                                                id="oee-svg">
+                                                <polyline points="" fill="none" stroke="#6c4fe1" stroke-width="3"
+                                                    stroke-linejoin="round" id="oee-line" />
+                                            </svg>
+                                        </div>
+                                        <div class="sc-y-axis"><span>100%</span><span>50%</span><span>0%</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="sc-grid-2">
+                                    <div class="sc-card">
+                                        <div class="sc-card-head">
+                                            <h4>JPH Loss Tracker</h4>
+                                            <div class="sc-legend">
+                                                <span>
+                                                    <div class="leg-box bg-cyan"></div> Avg JPH
+                                                </span>
+                                                <span>
+                                                    <div class="leg-box bg-pink"></div> Loss
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="sc-chart-container bar-container">
+                                            <div class="bar-grid" id="jph-grid">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="sc-card align-center">
+                                        <h4>Shift
+                                            Good Parts</h4>
+                                        <div class="big-counter" id="good-parts-counter">1,248</div>
+                                        <div class="counter-target">Target: 1,500</div>
+                                    </div>
+                                </div>
+
+                            </div>
                         </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-machine">
@@ -330,248 +220,41 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Live state heatmaps</li>
                         </ul>
-                        <div class="mc-interactive-wrapper" id="interactive-machine">
-                            <div class="imac-container">
+                        <!-- Machine Monitoring Showcase (Native HTML/CSS/JS) S -->
+                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-machine">
 
-                                <div class="imac-view active" id="imac-overview">
-                                    <div class="imac-header">
-                                        <div class="imac-tabs">
-                                            <button class="imac-tab active">Realtime Dashboard</button>
-                                            <button class="imac-tab">Heatmap <svg width="12" height="12"
-                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="2">
-                                                    <path d="M7 17l9.2-9.2M17 17V7H7" />
-                                                </svg></button>
-                                        </div>
-                                    </div>
-                                    <div class="imac-filters">
-                                        <span class="imac-pill active">All Machines (96)</span>
-                                        <span class="imac-pill">Available (43)</span>
-                                        <span class="imac-pill">Down (53)</span>
-                                        <span class="imac-info-text"><svg width="14" height="14" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="2">
-                                                <circle cx="12" cy="12" r="10" />
-                                                <line x1="12" y1="16" x2="12" y2="12" />
-                                                <line x1="12" y1="8" x2="12.01" y2="8" />
-                                            </svg> Utilization and Availability are computed from the start of the
-                                            shift.</span>
-                                    </div>
-
-                                    <div class="imac-grid">
-                                        <div class="imac-card">
-                                            <div class="imac-badge bg-green">Available</div>
-                                            <div class="imac-card-title">OP100_Battery_Case_New_240V_Assembly</div>
-                                            <div class="imac-card-stats">
-                                                <span>Utilization: <strong>70%</strong></span>
-                                                <span>Availability: <strong>70%</strong></span>
-                                            </div>
-                                            <button class="imac-drill-btn"
-                                                data-machine="OP100_Battery_Case_New_240V_Assembly">View last 7 days
-                                                details <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg></button>
-                                        </div>
-                                        <div class="imac-card">
-                                            <div class="imac-badge bg-red">Down</div>
-                                            <div class="imac-card-title">OP200_Solar_Panel_300W_Assembly</div>
-                                            <div class="imac-card-stats">
-                                                <span>Utilization: <strong>50%</strong></span>
-                                                <span>Availability: <strong>60%</strong></span>
-                                            </div>
-                                            <button class="imac-drill-btn"
-                                                data-machine="OP200_Solar_Panel_300W_Assembly">View last 7 days details
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg></button>
-                                        </div>
-                                        <div class="imac-card">
-                                            <div class="imac-badge bg-green">Available</div>
-                                            <div class="imac-card-title">OP300_Wind_Turbine_1500W_Assembly</div>
-                                            <div class="imac-card-stats">
-                                                <span>Utilization: <strong>80%</strong></span>
-                                                <span>Availability: <strong>90%</strong></span>
-                                            </div>
-                                            <button class="imac-drill-btn"
-                                                data-machine="OP300_Wind_Turbine_1500W_Assembly">View last 7 days
-                                                details <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg></button>
-                                        </div>
-                                        <div class="imac-card">
-                                            <div class="imac-badge bg-red">Down</div>
-                                            <div class="imac-card-title">OP400_Hybrid_Inverter_5KW_Assembly</div>
-                                            <div class="imac-card-stats">
-                                                <span>Utilization: <strong>65%</strong></span>
-                                                <span>Availability: <strong>75%</strong></span>
-                                            </div>
-                                            <button class="imac-drill-btn"
-                                                data-machine="OP400_Hybrid_Inverter_5KW_Assembly">View last 7 days
-                                                details <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg></button>
-                                        </div>
-                                    </div>
+                            <!-- Control Bar -->
+                            <div class="sc-toolbar">
+                                <div class="sc-title">
+                                    <span class="live-indicator"><span class="pulse-dot"></span> Live Sync: 100ms</span>
+                                    <h3>Plant Floor Overview</h3>
                                 </div>
-
-                                <div class="imac-view" id="imac-details">
-                                    <div class="imac-detail-header">
-                                        <button class="imac-back-btn" id="imac-back-btn"><svg width="16" height="16"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                <path d="M15 18l-6-6 6-6" />
-                                            </svg> Back to Overview</button>
-                                        <div class="imac-detail-title" id="imac-detail-title">
-                                            OP100_Battery_Case_New_240V_Assembly</div>
-                                    </div>
-
-                                    <div class="imac-detail-controls">
-                                        <div class="imac-tabs">
-                                            <button class="imac-tab">Overview</button>
-                                            <button class="imac-tab active">Parameters</button>
-                                        </div>
-                                        <div class="imac-view-toggles">
-                                            <button class="imac-toggle active" id="imac-btn-table">Table View</button>
-                                            <button class="imac-toggle" id="imac-btn-graph">Graph View</button>
-                                        </div>
-                                    </div>
-
-                                    <div class="imac-subview active" id="imac-sub-table">
-                                        <div class="imac-table-wrapper">
-                                            <table class="imac-table">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="sticky-col">Parameter</th>
-                                                        <th>Min.</th>
-                                                        <th>Max.</th>
-                                                        <th>Avg.</th>
-                                                        <th>28 Feb</th>
-                                                        <th>29 Feb</th>
-                                                        <th>01 Mar</th>
-                                                        <th>02 Mar</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="sticky-col">Parts Lost</td>
-                                                        <td>10</td>
-                                                        <td>20</td>
-                                                        <td>16.8</td>
-                                                        <td>20</td>
-                                                        <td>17</td>
-                                                        <td>15</td>
-                                                        <td>14</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="sticky-col">OEE</td>
-                                                        <td>40.8%</td>
-                                                        <td>83.8%</td>
-                                                        <td>68.3%</td>
-                                                        <td>56.3%</td>
-                                                        <td>83.8%</td>
-                                                        <td>81.6%</td>
-                                                        <td>67.5%</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="sticky-col">JPH</td>
-                                                        <td>40.8</td>
-                                                        <td>83.8</td>
-                                                        <td>68.3</td>
-                                                        <td>56.3</td>
-                                                        <td>83.8</td>
-                                                        <td>81.6</td>
-                                                        <td>67.5</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="sticky-col">Availability</td>
-                                                        <td>51.2%</td>
-                                                        <td>82.3%</td>
-                                                        <td>71.2%</td>
-                                                        <td class="text-blue">82.3%</td>
-                                                        <td class="text-blue">64.7%</td>
-                                                        <td class="text-blue">51.3%</td>
-                                                        <td class="text-blue">55.8%</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="sticky-col">Uptime Duration</td>
-                                                        <td>00:45:34</td>
-                                                        <td>00:45:34</td>
-                                                        <td>00:45:34</td>
-                                                        <td>00:45:34</td>
-                                                        <td>00:45:34</td>
-                                                        <td>00:45:34</td>
-                                                        <td>00:45:34</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="sticky-col">Downtime Occurrences</td>
-                                                        <td>32</td>
-                                                        <td>65</td>
-                                                        <td>48</td>
-                                                        <td>32</td>
-                                                        <td>65</td>
-                                                        <td>33</td>
-                                                        <td>45</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-
-                                    <div class="imac-subview" id="imac-sub-graph">
-                                        <div class="imac-graph-header">
-                                            <div class="igh-stat"><span>OEE</span><strong>76% <small
-                                                        class="text-green">↑ 6%</small></strong></div>
-                                            <div class="igh-stat"><span>Availability</span><strong>76% <small
-                                                        class="text-green">↑ 6%</small></strong></div>
-                                            <div class="igh-stat"><span>Utilization</span><strong>76% <small
-                                                        class="text-green">↑ 6%</small></strong></div>
-                                            <div class="igh-stat"><span>Quality</span><strong>76% <small
-                                                        class="text-green">↑ 6%</small></strong></div>
-                                        </div>
-                                        <div class="idash-legend" style="margin-top: 1rem;">
-                                            <span>
-                                                <div class="leg-box bg-cyan"></div> OEE
-                                            </span>
-                                            <span>
-                                                <div class="leg-box bg-pink"></div> Availability
-                                            </span>
-                                            <span>
-                                                <div class="leg-box bg-gold"></div> Self Performance
-                                            </span>
-                                        </div>
-                                        <div class="imac-svg-container">
-                                            <svg viewBox="0 0 100 50" class="imac-svg">
-                                                <line x1="0" y1="10" x2="100" y2="10" stroke="#e2e8f0"
-                                                    stroke-width="0.5" />
-                                                <line x1="0" y1="25" x2="100" y2="25" stroke="#e2e8f0"
-                                                    stroke-width="0.5" />
-                                                <line x1="0" y1="40" x2="100" y2="40" stroke="#e2e8f0"
-                                                    stroke-width="0.5" />
-                                                <polyline points="0,15 25,20 50,18 75,30 100,10" fill="none"
-                                                    stroke="#00bfff" stroke-width="1.5" stroke-linejoin="round" />
-                                                <polyline points="0,25 25,30 50,28 75,40 100,25" fill="none"
-                                                    stroke="#ff1493" stroke-width="1.5" stroke-linejoin="round" />
-                                                <polyline points="0,35 25,34 50,33 75,32 100,34" fill="none"
-                                                    stroke="#ccca2c" stroke-width="1.5" stroke-linejoin="round" />
-                                            </svg>
-                                            <div class="imac-svg-labels">
-                                                <span>28
-                                                    Feb</span><span>01:00</span><span>02:00</span><span>03:00</span><span>04:00</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
+                                <div class="sc-actions">
+                                    <button class="btn-outline" id="mac-reset">Reset Line</button>
+                                    <button class="btn-solid bg-red-btn" id="mac-fault">Trigger Fault
+                                        Simulation</button>
                                 </div>
                             </div>
+
+                            <!-- Showcase Content -->
+                            <div class="sc-main" style="background: #f1f5f9; padding-top: 1rem;">
+
+                                <!-- Dynamic Filter Pills -->
+                                <div class="mac-filter-row">
+                                    <div class="mac-pill active" id="pill-all">All Machines (12)</div>
+                                    <div class="mac-pill text-green" id="pill-avail">Available (12)</div>
+                                    <div class="mac-pill text-red" id="pill-down">Down (0)</div>
+                                    <div class="mac-pill text-gray">Idle (0)</div>
+                                </div>
+
+                                <!-- The Live Grid -->
+                                <div class="mac-live-grid" id="mac-live-grid">
+                                    <!-- Cards injected via JS to keep HTML clean -->
+                                </div>
+
+                            </div>
                         </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
+                        <!-- Machine Monitoring Showcase E -->
                     </div>
 
                     <div class="module-card reveal-up" id="mod-production">
@@ -589,16 +272,90 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Target vs. Actual pacing</li>
                         </ul>
-                        <div class="mc-visual">
-                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
-                                alt="Production UI">
+                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-production">
+
+                            <div class="sc-toolbar">
+                                <div class="sc-title">
+                                    <span class="live-indicator" style="background:#dcfce7; color:#166534;"><span
+                                            class="pulse-dot"
+                                            style="background:#16a34a; animation-name:pulse-green;"></span> Shift
+                                        Active</span>
+                                    <h3>Shift Pacing Simulator</h3>
+                                </div>
+                                <div class="sc-actions">
+                                    <button class="btn-outline" id="prod-reset">Start Shift</button>
+                                    <button class="btn-solid" id="prod-fast-forward">Fast Forward 2H</button>
+                                </div>
+                            </div>
+
+                            <div class="sc-main">
+
+                                <div class="prod-shift-tracker">
+                                    <div class="shift-time-labels">
+                                        <span id="shift-start">07:00</span>
+                                        <strong id="shift-current">07:00</strong>
+                                        <span id="shift-end">15:00</span>
+                                    </div>
+                                    <div class="shift-bar-bg">
+                                        <div class="shift-bar-fill" id="shift-progress" style="width: 0%;"></div>
+                                        <div class="hour-marker" style="left: 12.5%;"></div>
+                                        <div class="hour-marker" style="left: 25%;"></div>
+                                        <div class="hour-marker" style="left: 37.5%;"></div>
+                                        <div class="hour-marker" style="left: 50%;"></div>
+                                        <div class="hour-marker" style="left: 62.5%;"></div>
+                                        <div class="hour-marker" style="left: 75%;"></div>
+                                        <div class="hour-marker" style="left: 87.5%;"></div>
+                                    </div>
+                                    <div class="shift-status-text" id="shift-status-msg">Shift just started. Target:
+                                        3,200 parts.</div>
+                                </div>
+
+                                <div class="prod-kpi-row">
+                                    <div class="prod-kpi-card">
+                                        <span>Current Output</span>
+                                        <strong id="kpi-output">0</strong>
+                                    </div>
+                                    <div class="prod-kpi-card">
+                                        <span>Target Pacing</span>
+                                        <strong id="kpi-pacing">0</strong>
+                                    </div>
+                                    <div class="prod-kpi-card">
+                                        <span>Projected Final</span>
+                                        <strong id="kpi-projected" class="text-blue">--</strong>
+                                    </div>
+                                    <div class="prod-kpi-card">
+                                        <span>Scrap Rate</span>
+                                        <strong id="kpi-scrap">0.0%</strong>
+                                    </div>
+                                </div>
+
+                                <div class="sc-card">
+                                    <div class="sc-card-head">
+                                        <h4>Production Breakup</h4>
+                                        <div class="sc-legend">
+                                            <span>
+                                                <div class="leg-box bg-blue"></div> Good Parts
+                                            </span>
+                                            <span>
+                                                <div class="leg-box bg-pink"></div> Scrap
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="prod-breakup-area">
+                                        <div class="breakup-track">
+                                            <div class="breakup-good" id="bar-good" style="width: 0%;"></div>
+                                            <div class="breakup-bad" id="bar-bad" style="width: 0%;"></div>
+                                        </div>
+                                        <div class="breakup-labels">
+                                            <span id="lbl-good">0 Good</span>
+                                            <span id="lbl-bad">0 Bad</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
                         </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-bottleneck">
@@ -617,16 +374,57 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> CapEx ROI projection</li>
                         </ul>
-                        <div class="mc-visual">
-                            <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=800&q=80"
-                                alt="Bottleneck UI">
+                        <div class="mc-interactive-wrapper showcase-layout" id="showcase-bottleneck">
+
+                            <div class="sc-toolbar">
+                                <div class="sc-title">
+                                    <span class="live-indicator"><span class="pulse-dot"></span> Optimization
+                                        Mode</span>
+                                    <h3>Line Constraint Explorer</h3>
+                                </div>
+                                <div class="sc-actions">
+                                    <button class="btn-outline" id="bot-reset">Clear Line</button>
+                                    <button class="btn-solid bg-red-btn" id="bot-trigger">Trigger Station
+                                        Failure</button>
+                                </div>
+                            </div>
+
+                            <div class="sc-main" style="display: flex; gap: 2rem;">
+                                <div class="bot-topology">
+                                    <div class="bot-node active" id="node-0">STN_010 <small>Auto</small></div>
+                                    <div class="bot-edge"></div>
+                                    <div class="bot-node active" id="node-1">STN_020 <small>Pre-Asy</small></div>
+                                    <div class="bot-edge"></div>
+                                    <div class="bot-node active" id="node-2">STN_030 <small>Clamp</small></div>
+                                    <div class="bot-edge"></div>
+                                    <div class="bot-node active pulse-red" id="node-3">STN_040 <small>Weld</small></div>
+                                    <div class="bot-edge"></div>
+                                    <div class="bot-node starv" id="node-4">STN_050 <small>Test</small></div>
+                                </div>
+
+                                <div class="bot-details">
+                                    <div class="bot-insight-card" id="bot-insight">
+                                        <h4 id="bot-focus-title">STN_040 Weld Station</h4>
+                                        <div class="bot-grid">
+                                            <div class="bot-metric"><span>JPH Loss</span><strong>14.2</strong></div>
+                                            <div class="bot-metric"><span>Impact</span><strong
+                                                    class="text-pink">12.4%</strong></div>
+                                        </div>
+                                        <p id="bot-desc">Critical constraint detected. Upstream blockage causing 42m of
+                                            idle time at STN_050.</p>
+                                    </div>
+                                    <div class="bot-timeline">
+                                        <div class="bot-time-marker">10:00</div>
+                                        <div class="bot-track">
+                                            <div class="bot-interval bg-green" style="width: 40%"></div>
+                                            <div class="bot-interval bg-pink" style="width: 20%"></div>
+                                            <div class="bot-interval bg-gold" style="width: 40%"></div>
+                                        </div>
+                                        <div class="bot-time-marker">14:00</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-critical">
@@ -645,16 +443,7 @@
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Multi-channel alerting</li>
                         </ul>
-                        <div class="mc-visual">
-                            <img src="https://images.unsplash.com/photo-1614064641936-3899d9b71afb?w=800&q=80"
-                                alt="Critical UI">
-                        </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
+                        
                     </div>
 
                     <div class="module-card reveal-up" id="mod-loss">
@@ -677,12 +466,6 @@
                             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
                                 alt="Loss UI">
                         </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-part">
@@ -705,12 +488,6 @@
                             <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80"
                                 alt="Part UI">
                         </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
                     </div>
 
                     <div class="module-card reveal-up" id="mod-config" style="margin-bottom: 0;">
@@ -733,19 +510,13 @@
                             <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80"
                                 alt="Config UI">
                         </div>
-                        <a href="https://linecraft.gitbook.io/knowledgebase" class="mc-read-more" target="_blank">
-                            Read more in docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
                     </div>
 
                 </div>
             </div>
         </div>
     </section>
-    <script src="script.js"></script>
+    <script src="./script.js"></script>
 </body>
 
 </html>

@@ -759,3 +759,399 @@ document.addEventListener('DOMContentLoaded', () => {
     // ... existing initializers ...
     initInteractiveMachine();
 });
+
+// ==========================================
+// Showcase Module: Dashboard (Live Stream)
+// ==========================================
+const initShowcaseDashboard = () => {
+    const wrapper = document.getElementById('showcase-dashboard');
+    if (!wrapper) return;
+
+    const oeeLine = document.getElementById('oee-line');
+    const svgContainer = document.getElementById('oee-svg');
+    const jphGrid = document.getElementById('jph-grid');
+    const alertBanner = document.getElementById('dash-alert');
+    const counterEl = document.getElementById('good-parts-counter');
+
+    const btnAnomaly = document.getElementById('dash-anomaly');
+    const btnReset = document.getElementById('dash-reset');
+
+    let isAnomaly = false;
+    let oeeData = [];
+    let goodParts = 1248;
+    const maxPoints = 40; // Number of points to keep in memory
+
+    // --- 1. Setup Initial Data ---
+    // Fill initial array with "normal" OEE values (around 90%)
+    for (let i = 0; i < maxPoints; i++) {
+        oeeData.push(90 + (Math.random() * 6 - 3));
+    }
+
+    // Setup JPH Stations (10 bars)
+    const stations = ['STN_010', 'STN_020', 'STN_030', 'STN_040', 'STN_050', 'STN_060', 'STN_070', 'STN_080', 'STN_090', 'STN_100'];
+    stations.forEach((stn, i) => {
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.innerHTML = `
+                <div class="bar-stack bg-pink" id="loss-${i}" style="height: 5%;"></div>
+                <div class="bar-stack bg-cyan" id="jph-${i}" style="height: 80%;"></div>
+                <span>${stn}</span>
+            `;
+        jphGrid.appendChild(col);
+    });
+
+    // --- 2. The Render Loop ---
+    const render = () => {
+        // A. Update OEE Line
+        // Generate next point
+        let nextVal = isAnomaly ? (40 + Math.random() * 10) : (90 + (Math.random() * 6 - 3));
+        oeeData.push(nextVal);
+        oeeData.shift(); // Remove oldest
+
+        // Map data to SVG coordinates (Y is inverted in SVG)
+        // Y mapping: 100% = 0px, 0% = 100px.
+        const pointStr = oeeData.map((val, idx) => {
+            const x = (idx / (maxPoints - 1)) * 1000; // Stretch across 1000px viewbox
+            const y = 100 - val;
+            return `${x},${y}`;
+        }).join(' ');
+
+        oeeLine.setAttribute('points', pointStr);
+
+        // Create the scrolling effect by sliding the SVG left, then snapping it back instantly
+        svgContainer.style.transition = 'transform 1.5s linear';
+        svgContainer.style.transform = `translateX(-${1000 / (maxPoints - 1)}px)`;
+
+        setTimeout(() => {
+            svgContainer.style.transition = 'none';
+            svgContainer.style.transform = 'translateX(0)';
+        }, 1450);
+
+        // B. Update JPH Bars
+        stations.forEach((_, i) => {
+            const jph = document.getElementById(`jph-${i}`);
+            const loss = document.getElementById(`loss-${i}`);
+
+            if (isAnomaly && i === 4) { // STN_050 is the anomaly
+                jph.style.height = '30%';
+                loss.style.height = '60%'; // Massive loss
+            } else {
+                jph.style.height = `${75 + Math.random() * 10}%`;
+                loss.style.height = `${2 + Math.random() * 5}%`;
+            }
+        });
+
+        // C. Tick Counter
+        if (!isAnomaly) {
+            goodParts += Math.floor(Math.random() * 3);
+            counterEl.textContent = goodParts.toLocaleString();
+        }
+    };
+
+    // --- 3. Controls ---
+    btnAnomaly.addEventListener('click', () => {
+        isAnomaly = true;
+        alertBanner.classList.remove('hidden');
+    });
+
+    btnReset.addEventListener('click', () => {
+        isAnomaly = false;
+        alertBanner.classList.add('hidden');
+        // Smoothly reset OEE to normal
+        oeeData[oeeData.length - 1] = 90;
+    });
+
+    // Start Loop
+    render(); // Initial draw
+    setInterval(render, 1500); // Breathe every 1.5s
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    initShowcaseDashboard();
+});
+
+// ==========================================
+// Showcase Module: Machine Monitoring
+// ==========================================
+const initShowcaseMachine = () => {
+    const wrapper = document.getElementById('showcase-machine');
+    if (!wrapper) return;
+
+    const grid = document.getElementById('mac-live-grid');
+    const btnFault = document.getElementById('mac-fault');
+    const btnReset = document.getElementById('mac-reset');
+
+    const pillAvail = document.getElementById('pill-avail');
+    const pillDown = document.getElementById('pill-down');
+
+    // Factory Setup
+    const machines = [
+        'STN_0010_Base', 'STN_0020_Weld', 'STN_0030_Inspect', 'STN_0040_Assembly',
+        'STN_0050_Clamp', 'STN_0060_Rivet'
+    ];
+
+    let isFaultActive = false;
+
+    // Render Grid
+    grid.innerHTML = machines.map((name, i) => `
+            <div class="mac-card-sc" id="mac-card-${i}">
+                <div class="mac-status-bar"></div>
+                <div class="mac-sc-head">
+                    <h4>${name}</h4>
+                    <div class="mac-dot"></div>
+                </div>
+                <div class="mac-sc-metrics">
+                    <div class="m-stat"><span>Utilization</span><strong id="util-${i}">98.2%</strong></div>
+                    <div class="m-stat"><span>Availability</span><strong id="avail-${i}">100%</strong></div>
+                </div>
+                <div class="mac-sc-foot">View telemetry <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+            </div>
+        `).join('');
+
+    // Live Breathing Effect
+    setInterval(() => {
+        machines.forEach((_, i) => {
+            const utilEl = document.getElementById(`util-${i}`);
+            const availEl = document.getElementById(`avail-${i}`);
+
+            // If it's the faulted machine, keep numbers low and erratic
+            if (isFaultActive && (i === 4 || i === 7)) {
+                utilEl.textContent = (Math.random() * 15).toFixed(1) + '%';
+                availEl.textContent = (40 + Math.random() * 10).toFixed(1) + '%';
+            } else {
+                // Normal breathing
+                utilEl.textContent = (95 + Math.random() * 4).toFixed(1) + '%';
+                if (Math.random() > 0.8) availEl.textContent = (98 + Math.random() * 2).toFixed(1) + '%';
+            }
+        });
+    }, 2000);
+
+    // Interactions
+    btnFault.addEventListener('click', () => {
+        isFaultActive = true;
+
+        // Fault machines 4 and 7
+        document.getElementById('mac-card-4').classList.add('is-down');
+        document.getElementById('mac-card-7').classList.add('is-down');
+
+        // Update Pills to show immediate awareness
+        pillAvail.textContent = 'Available (10)';
+        pillDown.textContent = 'Down (2)';
+        pillDown.classList.add('alert-mode');
+
+        // Change button state
+        btnFault.textContent = 'Fault Active!';
+        btnFault.style.opacity = '0.5';
+    });
+
+    btnReset.addEventListener('click', () => {
+        isFaultActive = false;
+
+        // Reset UI
+        document.getElementById('mac-card-4').classList.remove('is-down');
+        document.getElementById('mac-card-7').classList.remove('is-down');
+
+        pillAvail.textContent = 'Available (12)';
+        pillDown.textContent = 'Down (0)';
+        pillDown.classList.remove('alert-mode');
+
+        btnFault.textContent = 'Trigger Fault Simulation';
+        btnFault.style.opacity = '1';
+
+        // Snap numbers back to normal instantly
+        document.getElementById('util-4').textContent = '99.1%';
+        document.getElementById('util-7').textContent = '98.5%';
+        document.getElementById('avail-4').textContent = '100%';
+        document.getElementById('avail-7').textContent = '100%';
+    });
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    // ... existing initializers ...
+    initShowcaseMachine();
+});
+
+// ==========================================
+// Showcase Module: Production Overview
+// ==========================================
+const initShowcaseProduction = () => {
+    const wrapper = document.getElementById('showcase-production');
+    if (!wrapper) return;
+
+    const btnReset = document.getElementById('prod-reset');
+    const btnFF = document.getElementById('prod-fast-forward');
+
+    // DOM Elements
+    const shiftFill = document.getElementById('shift-progress');
+    const shiftCurrent = document.getElementById('shift-current');
+    const statusMsg = document.getElementById('shift-status-msg');
+
+    const kOutput = document.getElementById('kpi-output');
+    const kPacing = document.getElementById('kpi-pacing');
+    const kProjected = document.getElementById('kpi-projected');
+    const kScrap = document.getElementById('kpi-scrap');
+
+    const barGood = document.getElementById('bar-good');
+    const barBad = document.getElementById('bar-bad');
+    const lblGood = document.getElementById('lbl-good');
+    const lblBad = document.getElementById('lbl-bad');
+
+    // Shift Configuration (8 Hours: 07:00 to 15:00)
+    const shiftTarget = 3200;
+    const totalMinutes = 8 * 60;
+    const targetPerMin = shiftTarget / totalMinutes; // ~6.66
+
+    // State variables
+    let isRunning = false;
+    let elapsedMins = 0;
+    let actualOutput = 0;
+    let scrapCount = 0;
+    let simInterval;
+
+    const formatTime = (mins) => {
+        const h = Math.floor(mins / 60) + 7; // Start at 7 AM
+        const m = Math.floor(mins % 60);
+        return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+    };
+
+    const updateUI = () => {
+        // 1. Timeline
+        const progressPct = (elapsedMins / totalMinutes) * 100;
+        shiftFill.style.width = `${progressPct}%`;
+        shiftCurrent.style.left = `${progressPct}%`;
+        shiftCurrent.textContent = formatTime(elapsedMins);
+
+        // 2. Calculations
+        const expectedOutput = Math.floor(elapsedMins * targetPerMin);
+        const goodParts = actualOutput - scrapCount;
+        const scrapRate = actualOutput > 0 ? (scrapCount / actualOutput) * 100 : 0;
+
+        // Projection based on current pacing
+        const currentPacePerMin = elapsedMins > 0 ? (actualOutput / elapsedMins) : targetPerMin;
+        const projectedTotal = Math.floor(currentPacePerMin * totalMinutes);
+
+        // 3. Update Text
+        kOutput.textContent = actualOutput.toLocaleString();
+        kPacing.textContent = expectedOutput.toLocaleString();
+        kProjected.textContent = projectedTotal.toLocaleString();
+        kScrap.textContent = scrapRate.toFixed(1) + '%';
+
+        lblGood.textContent = `${goodParts.toLocaleString()} Good`;
+        lblBad.textContent = `${scrapCount.toLocaleString()} Bad`;
+
+        // 4. Update Bars (Relative percentages)
+        if (actualOutput > 0) {
+            barGood.style.width = `${(goodParts / actualOutput) * 100}%`;
+            barBad.style.width = `${(scrapCount / actualOutput) * 100}%`;
+        }
+
+        // 5. Contextual Styling
+        if (projectedTotal < shiftTarget) {
+            kProjected.className = 'text-red';
+            statusMsg.innerHTML = `Running behind target pacing. Projected shortfall: <strong class="text-red">${shiftTarget - projectedTotal} parts</strong>.`;
+        } else {
+            kProjected.className = 'text-green';
+            statusMsg.innerHTML = `Pacing well. Projected to hit target with a surplus of <strong class="text-green">${projectedTotal - shiftTarget} parts</strong>.`;
+        }
+    };
+
+    const tick = (minsToAdvance = 1, forceScrap = false) => {
+        if (elapsedMins >= totalMinutes) {
+            clearInterval(simInterval);
+            isRunning = false;
+            btnReset.textContent = 'Restart Shift';
+            statusMsg.textContent = 'Shift Complete.';
+            return;
+        }
+
+        elapsedMins += minsToAdvance;
+        if (elapsedMins > totalMinutes) elapsedMins = totalMinutes;
+
+        // Base simulation: Output is generally close to target, slight variance
+        const variance = 0.95 + (Math.random() * 0.1); // 95% to 105% of target
+        let addedParts = Math.floor((minsToAdvance * targetPerMin) * variance);
+
+        // If forcing a scrap event (during fast forward)
+        if (forceScrap) {
+            addedParts = Math.floor((minsToAdvance * targetPerMin) * 0.8); // Major slowdown
+            scrapCount += Math.floor(addedParts * 0.15); // 15% scrap rate for this period
+        } else {
+            // Normal scrap rate ~1-2%
+            scrapCount += Math.floor(addedParts * (0.01 + Math.random() * 0.01));
+        }
+
+        actualOutput += addedParts;
+        updateUI();
+    };
+
+    // --- Interactions ---
+    btnReset.addEventListener('click', () => {
+        clearInterval(simInterval);
+        elapsedMins = 0;
+        actualOutput = 0;
+        scrapCount = 0;
+        isRunning = true;
+        btnReset.textContent = 'Restart Shift';
+
+        // Initial tick
+        tick(1);
+
+        // Run normal simulation (1 min = 200ms)
+        simInterval = setInterval(() => tick(1), 200);
+    });
+
+    btnFF.addEventListener('click', () => {
+        if (!isRunning) return;
+        // Instantly advance 120 minutes (2 hours) and force a bad run
+        tick(120, true);
+    });
+
+    // Initialize display
+    updateUI();
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    // ... existing initializers ...
+    initShowcaseProduction();
+});
+
+// ==========================================
+// Showcase Module: Bottleneck Explorer
+// ==========================================
+const initShowcaseBottleneck = () => {
+    const wrapper = document.getElementById('showcase-bottleneck');
+    if (!wrapper) return;
+
+    const btnTrigger = document.getElementById('bot-trigger');
+    const btnReset = document.getElementById('bot-reset');
+
+    const node3 = document.getElementById('node-3'); // STN_040
+    const node4 = document.getElementById('node-4'); // STN_050
+    const desc = document.getElementById('bot-desc');
+
+    btnTrigger.addEventListener('click', () => {
+        node3.classList.add('pulse-red');
+        node4.classList.add('starv');
+        desc.textContent = "CRITICAL: STN_040 Failure. STN_050 is now starved for parts. 0 production output.";
+        btnTrigger.style.opacity = '0.5';
+    });
+
+    btnReset.addEventListener('click', () => {
+        node3.classList.remove('pulse-red');
+        node4.classList.remove('starv');
+        desc.textContent = "Flow normalized. All stations operating within variance.";
+        btnTrigger.style.opacity = '1';
+    });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initShowcaseBottleneck();
+});
+
+// ==========================================
+// Showcase Module: Critical Machines
+// ==========================================
+
