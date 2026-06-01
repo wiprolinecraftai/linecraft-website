@@ -571,3 +571,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     initProgressBar();
+
+    // ==========================================
+    // Module Explorer Scroll Spy
+    // ==========================================
+    const initModuleSpy = () => {
+        const modules = document.querySelectorAll('.module-card');
+        const navLinks = document.querySelectorAll('.me-link');
+
+        if (!modules.length || !navLinks.length || window.innerWidth < 1024) return;
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -60% 0px', // Triggers when the module hits the upper-middle of screen
+            threshold: 0
+        };
+
+        const moduleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Remove active from all links
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    
+                    // Add active to the corresponding link
+                    const activeId = entry.target.getAttribute('id');
+                    const activeLink = document.querySelector(`.me-link[href="#${activeId}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        modules.forEach(mod => moduleObserver.observe(mod));
+    };
+
+    initModuleSpy();

@@ -3369,3 +3369,234 @@ body {
   flex-direction: column;
   gap: 1.5rem;
 }
+
+/* ==========================================================
+   Ikshana Product Page (Light Theme & Fixed Sticky)
+   ========================================================== */
+
+.prod-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- Bright Product Hero --- */
+.prod-hero-section {
+  padding: 8rem 0 0 0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); /* Soft airy gradient */
+}
+
+.prod-badge {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #db6ccc;
+  background: rgba(219, 108, 204, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 99px;
+  margin-bottom: 2rem;
+}
+
+.prod-hero-section .hero-title {
+  color: var(--primary-text);
+  margin-top: 0;
+  max-width: 900px;
+}
+
+.prod-hero-section .hero-subtitle {
+  color: var(--secondary-text);
+  max-width: 700px;
+  margin-bottom: 3rem;
+}
+
+.prod-hero-actions { 
+  display: flex; 
+  gap: 1.5rem; 
+  margin-bottom: 5rem; 
+  justify-content: center;
+}
+
+.prod-hero-mockup {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  transform: translateY(20px);
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -15px 40px rgba(0,0,0,0.08); /* Softer shadow */
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+}
+
+.prod-hero-mockup img { width: 100%; height: auto; display: block; }
+
+/* --- Module Explorer Section --- */
+.module-explorer-section {
+  padding: 8rem 0;
+  background: #ffffff;
+}
+
+.me-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.me-header h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 1rem;
+}
+
+.me-header p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.1rem;
+  color: var(--secondary-text);
+}
+
+/* The Grid Layout */
+.me-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: start; /* Crucial for sticky behavior */
+}
+
+@media (min-width: 1024px) {
+  .me-layout {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+/* FIX: Sticky Navigation Sidebar */
+.me-sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .me-sidebar {
+    display: block;
+    position: sticky;
+    top: 8rem; /* Sticks slightly below navbar */
+    height: max-content; /* Required for sticky inside grid */
+  }
+}
+
+.me-nav-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-left: 2px solid #f1f5f9;
+}
+
+.me-link {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  display: block;
+  transition: all 0.2s;
+  border-left: 2px solid transparent;
+  margin-left: -2px; 
+}
+
+.me-link:hover { color: var(--primary-text); }
+.me-link.active {
+  color: #050040; /* Dark blue for active state instead of pink for a sleeker look */
+  border-left-color: #050040;
+}
+
+/* Right Scrolling Content (Sleeker Cards) */
+.me-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.module-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9; /* Softer border */
+  border-radius: 20px; /* Rounder, friendlier corners */
+  padding: 3.5rem;
+  margin-bottom: 5rem;
+  scroll-margin-top: 8rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02), 0 10px 15px -3px rgba(0,0,0,0.03); /* Layered, subtle shadow */
+}
+
+.mc-icon {
+  width: 56px;
+  height: 56px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.mc-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.mc-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 1rem;
+}
+
+.mc-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.1rem;
+  color: var(--secondary-text);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.mc-features {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.mc-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+.mc-visual {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 15px 30px -10px rgba(0,0,0,0.08);
+}
+
+.mc-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
