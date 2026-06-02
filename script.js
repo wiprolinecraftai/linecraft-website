@@ -862,3 +862,81 @@ const initBlueprintWorkflow = () => {
 document.addEventListener('DOMContentLoaded', () => {
     initBlueprintWorkflow();
 });
+
+// ==========================================
+// Redesigned Matrix Solutions Driver
+// ==========================================
+const initSolutionsMatrix = () => {
+    const deckItems = document.querySelectorAll('.sol-deck-item');
+    const matrixGrid = document.getElementById('matrix-grid-content');
+    const paneTitle = document.getElementById('matrix-pane-title');
+    const footerTag = document.getElementById('matrix-footer-tag');
+
+    if (!deckItems.length || !matrixGrid) return;
+
+    const matrixData = {
+        auto: {
+            title: "AUTOMOTIVE_LINE_MAP",
+            tagText: "High-Frequency Cycle Regression Active",
+            tagClass: "tag-pacing",
+            boxes: [
+                { label: "Pacing Variance", val: "-4.2 JPH", color: "text-blue", alert: false },
+                { label: "Target Cycle Time", val: "42.5s", color: "", alert: false },
+                { label: "Clamp Stoppages", val: "12/hr", color: "text-pink", alert: true },
+                { label: "OEE Direct Impact", val: "+6.4%", color: "text-green", alert: false }
+            ]
+        },
+        fmcg: {
+            title: "FMCG_PACKAGING_STREAMS",
+            tagText: "Changeover Takt Optimization Running",
+            tagClass: "tag-fmcg",
+            boxes: [
+                { label: "MTTR Delta", val: "-14 min", color: "text-green", alert: false },
+                { label: "Filler Feed Variance", val: "88.2%", color: "", alert: false },
+                { label: "Micro-Fault Spikes", val: "24 Alert Lines", color: "text-pink", alert: true },
+                { label: "Tuning Recs", val: "4 Active", color: "text-blue", alert: false }
+            ]
+        },
+        metals: {
+            title: "CONTINUOUS_YIELD_MONITOR",
+            tagText: "Thermal Constraint Verification Guard Active",
+            tagClass: "tag-metals",
+            boxes: [
+                { label: "Thermal Drift", val: "0.2°C Dev", color: "", alert: false },
+                { label: "Flow Continuity Index", val: "99.8%", color: "text-green", alert: false },
+                { label: "Scrap Waste Count", val: "0.4%", color: "", alert: false },
+                { label: "Asset Lifetime Yield", val: "4.2x CapEx", color: "text-blue", alert: false }
+            ]
+        }
+    };
+
+    deckItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            deckItems.forEach(i => i.classList.remove('active'));
+
+            const activeDeck = e.currentTarget;
+            activeDeck.classList.add('active');
+
+            const sector = activeDeck.getAttribute('data-sector');
+            const data = matrixData[sector];
+
+            if (data) {
+                paneTitle.textContent = data.title;
+                footerTag.textContent = data.tagText;
+                footerTag.className = data.tagClass;
+
+                // Rebuild the data dashboard frame
+                matrixGrid.innerHTML = data.boxes.map(box => `
+                        <div class="matrix-box ${box.alert ? 'alert-box' : ''}">
+                            <span>${box.label}</span>
+                            <strong class="${box.color}">${box.val}</strong>
+                        </div>
+                    `).join('');
+            }
+        });
+    });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initSolutionsMatrix();
+});

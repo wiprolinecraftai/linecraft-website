@@ -3943,7 +3943,7 @@ body {
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 
-#bp-footer-text{
+#bp-footer-text {
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 
@@ -4058,4 +4058,208 @@ body {
   font-size: 0.8rem;
   color: #64748b;
   line-height: 1.5;
+}
+
+/* ==========================================================
+   Redesigned Enterprise Solutions Matrix
+   ========================================================== */
+.solutions-grid-section {
+  padding: 8rem 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.sol-matrix-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-top: 4rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .sol-matrix-wrapper {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+/* Left Selection Deck */
+.sol-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sol-deck-item {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sol-deck-item:hover {
+  border-color: #cbd5e1;
+  transform: translateX(4px);
+}
+
+.sol-deck-item.active {
+  border-color: #0ea5e9;
+  box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.08);
+}
+
+.sol-deck-indicator {
+  width: 4px;
+  height: calc(100% - 3rem);
+  background: transparent;
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  border-radius: 0 4px 4px 0;
+  transition: background 0.3s;
+}
+
+.sol-deck-item.active .sol-deck-indicator {
+  background: #0ea5e9;
+}
+
+.sol-deck-info h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.4rem 0;
+}
+
+.sol-deck-info p {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Right Premium Application Screen Emulation */
+.sol-screen-card {
+  background: white;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-top-bar {
+  background: whitesmoke;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+}
+
+.screen-title {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #1d1d1d;
+  letter-spacing: 1px;
+}
+
+.screen-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.screen-dots span {
+  width: 6px;
+  height: 6px;
+  background: #334155;
+  border-radius: 50%;
+}
+
+.screen-body {
+  padding: 2rem;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  animation: matrixPulse 0.4s ease;
+}
+
+.matrix-box {
+  background: whitesmoke;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.matrix-box.alert-box {
+  border-color: rgba(236, 72, 153, 0.4);
+  background: rgba(236, 72, 153, 0.05);
+}
+
+.matrix-box span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1d1d1d;
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+}
+
+.matrix-box strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1d1d1d;
+}
+
+.screen-footer {
+  background: whitesmoke;
+  padding: 1rem 2rem;
+  border-top: 1px solid #334155;
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label-muted {
+  color: #1d1d1d;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+#matrix-footer-tag {
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.tag-pacing {
+  background: rgba(14, 165, 233, 0.1);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #087aaf;
+}
+
+.tag-fmcg {
+  background: rgba(236, 72, 153, 0.1);
+  color: #c02b75;
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+}
+
+.tag-metals {
+  background: rgba(16, 185, 129, 0.1);
+  color: #0a7853;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
