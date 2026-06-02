@@ -3865,7 +3865,6 @@ body {
 }
 
 .hiw-step-row.active {
-  border-color: #b49e7b;
   background: #ffffff;
   box-shadow: 0 20px 30px -10px rgba(14, 165, 233, 0.08);
 }
@@ -3886,7 +3885,7 @@ body {
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
-  color: #0ea5e9;
+  color: #1d1d1d;
   transition: color 0.3s;
   line-height: 1;
 }
@@ -3925,12 +3924,11 @@ body {
 }
 
 .hiw-blueprint-card {
-  background: whitesmoke;
+  background: white;
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  color: #f8fafc;
-  border: 1px solid #1e293b;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
 }
@@ -3952,11 +3950,11 @@ body {
 .bp-status {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: whitesmoke;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #1e293b;
+  background: #1d1d1d;
   padding: 0.6rem 1.2rem;
   border-radius: 40px;
   font-family: "Plus Jakarta Sans", sans-serif;
@@ -3985,10 +3983,10 @@ body {
 }
 
 .bp-step-indicator {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0ea5e9;
-  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1d1d1d;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 /* Canvas Display */
@@ -4015,7 +4013,7 @@ body {
   border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: whitesmoke;
   width: 180px;
   text-align: center;
   transition: all 0.4s ease;
@@ -4036,10 +4034,10 @@ body {
 
 /* Morphing State Modifications via JS classes */
 .bp-node-element.highlight-blue {
-  background: rgba(14, 165, 233, 0.1);
-  border-color: #0ea5e9;
-  color: #0ea5e9;
-  box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+  background: rgba(26, 168, 8, 0.1);
+  border-color: #3c8604;
+  color: #1b7404;
+  box-shadow: 0 0 20px rgba(76, 233, 14, 0.2);
 }
 
 .bp-node-element.highlight-pink {
