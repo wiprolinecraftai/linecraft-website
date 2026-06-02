@@ -4263,3 +4263,225 @@ body {
   color: #0a7853;
   font-family: "Plus Jakarta Sans", sans-serif;
 }
+
+/* ==========================================================
+   ROI Financial Projection Module
+   ========================================================== */
+.roi-calculator-section {
+  padding: 8rem 0;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.roi-model-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  margin-top: 4rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .roi-model-layout {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+/* Controls (Sliders) */
+.roi-control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.roi-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.roi-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.roi-slider-header label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.roi-slider-value {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1d1d1d;
+  background: whitesmoke;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+}
+
+/* Custom Range Input Styling */
+.roi-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 5px;
+  outline: none;
+}
+
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0f172a;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s ease;
+}
+
+.roi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #0ea5e9;
+}
+
+.roi-slider-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.roi-calc-note {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.5;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Display Card Styling */
+.roi-result-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.2);
+  color: #f8fafc;
+}
+
+.roi-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 1.25rem;
+  font-size: 1rem;
+  color: #8c9cb3;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+
+.roi-metrics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.roi-metric-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.roi-metric-block h5 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #8c9cb3;
+  letter-spacing: 0.5px;
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.roi-metric-block strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.text-gray-dim {
+  color: #cbd5e1;
+}
+
+.text-green {
+  color: #10b981;
+}
+
+.block-sub-text {
+  margin-top: .25rem;
+  font-size: 0.75rem;
+  color: #8c9cb3;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.roi-metric-block.highlighted-pacing {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #1e293b;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 4px solid #10b981;
+}
+
+.roi-result-footer {
+  border-top: 1px solid #1e293b;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  gap: 1rem;
+}
+
+.roi-payback-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.roi-payback-stat span {
+  font-size: 0.85rem;
+  color: #8c9cb3;
+  font-weight: 700;
+}
+
+.roi-payback-stat strong {
+  font-size: 1.1rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.roi-btn{
+  padding: 0.5rem;
+  color: #1d1d1d;
+  font-weight: 500;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+}

@@ -522,6 +522,187 @@
     </section>
     <!-- Redesigned Solutions Section E -->
 
+    <!-- ROI Calculator Section S -->
+    <section class="roi-calculator-section">
+        <div class="prod-container">
+
+            <div class="me-header reveal-up">
+                <h2>Quantify Your Efficiency Capital</h2>
+                <p>Move the parameters below to model your facility's baseline constraints and uncover the hidden
+                    revenue trapped on your factory floor.</p>
+            </div>
+
+            <div class="roi-model-layout">
+                <!-- Left Side: Interactive Sliders -->
+                <div class="roi-control-panel">
+
+                    <!-- Slider 1: Annual Plant Revenue -->
+                    <div class="roi-slider-group">
+                        <div class="roi-slider-header">
+                            <label for="input-revenue">Annual Plant Revenue</label>
+                            <span class="roi-slider-value" id="val-revenue">$25M</span>
+                        </div>
+                        <input type="range" id="input-revenue" min="5" max="200" value="25" step="5" class="roi-slider">
+                        <div class="roi-slider-bounds"><span>$5M</span><span>$200M+</span></div>
+                    </div>
+
+                    <!-- Slider 2: Current Baseline OEE -->
+                    <div class="roi-slider-group">
+                        <div class="roi-slider-header">
+                            <label for="input-oee">Current Baseline OEE</label>
+                            <span class="roi-slider-value" id="val-oee">65%</span>
+                        </div>
+                        <input type="range" id="input-oee" min="40" max="90" value="65" step="1" class="roi-slider">
+                        <div class="roi-slider-bounds"><span>40% (Unoptimized)</span><span>90% (World Class)</span>
+                        </div>
+                    </div>
+
+                    <div class="roi-calc-note">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="16" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12.01" y2="8" />
+                        </svg>
+                        Projections assume a conservative conservative baseline OEE improvement of +5.5% within 90 days
+                        of deployment.
+                    </div>
+                </div>
+
+                <!-- Right Side: Financial Impact Display Card -->
+                <div class="roi-impact-display">
+                    <div class="roi-result-card">
+                        <div class="roi-result-header">
+                            <span>Financial Impact Forecast</span>
+                        </div>
+
+                        <div class="roi-metrics-grid">
+                            <div class="roi-metric-block">
+                                <h5>Estimated Trapped Revenue</h5>
+                                <strong class="text-gray-dim" id="calc-loss">$2.1M</strong>
+                                <span class="block-sub-text">Lost to micro-faults & bottlenecks annually</span>
+                            </div>
+
+                            <div class="roi-metric-block highlighted-pacing">
+                                <h5>Projected Annual Recovery</h5>
+                                <strong class="text-green" id="calc-recovery">$481,250</strong>
+                                <span class="block-sub-text" style="font-size: 0.85rem; font-weight: 700;">With Ikshana
+                                    optimization platform</span>
+                            </div>
+                        </div>
+
+                        <div class="roi-result-footer">
+                            <div class="roi-payback-stat">
+                                <span>Typical Payback Period:</span>
+                                <strong id="calc-payback">4.2 Months</strong>
+                            </div>
+                            <button class="roi-btn">Request Full Financial
+                                Validation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ROI Calculator Section E -->
+
+    <!-- Footer S -->
+    <footer class="footer-section" id="footer">
+
+        <div class="footer-cta-wrapper reveal-up">
+            <div class="footer-cta-content">
+                <h2 class="footer-cta-title">Ready to uncover your hidden capacity?</h2>
+                <p class="footer-cta-desc">Join industry leaders using Linecraft to push the boundaries of manufacturing
+                    intelligence.</p>
+                <div class="footer-cta-buttons">
+                    <button class="primary-cta footer-primary-btn">Schedule Demo</button>
+                    <button class="secondary-cta footer-secondary-btn">
+                        <a href="https://linecraft.gitbook.io/knowledgebase"><span>Explore knowledgebase</span></a>
+                    </button>
+                </div>
+            </div>
+            <div class="footer-glow"></div>
+        </div>
+
+        <div class="footer-main">
+            <div class="footer-grid">
+
+                <div class="footer-brand-col">
+                    <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+                    <p class="footer-tagline">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="LinkedIn" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723 10.054 10.054 0 01-3.127 1.184 4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links-wrapper">
+
+                    <div class="footer-link-col">
+                        <h4>Products</h4>
+                        <ul>
+                            <li><a href="#">Ikshana</a></li>
+                            <li><a href="#">Rishi AI</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-link-col">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="#">Commissioning & Setup</a></li>
+                            <li><a href="#">Daily Operations</a></li>
+                            <li><a href="#">Continuous Improvement</a></li>
+                            <li><a href="#">Enterprise Scaling</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-link-col">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Case Studies</a></li>
+                            <li><a href="https://linecraft.gitbook.io/knowledgebase">Knowledgebase</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Documentation</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-link-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Contact Sales</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wirpo Linecraft AI. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Disclaimer</a>
+                    <a href="#">OMBUDS Policy</a>
+                    <a href="#">COBC Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer E -->
+
     <script src="./script.js"></script>
 </body>
 

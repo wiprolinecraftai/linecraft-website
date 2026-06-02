@@ -940,3 +940,55 @@ const initSolutionsMatrix = () => {
 document.addEventListener('DOMContentLoaded', () => {
     initSolutionsMatrix();
 });
+
+// ==========================================
+// Interactive Module: ROI Calculator Model
+// ==========================================
+const initRoiCalculator = () => {
+    const sliderRevenue = document.getElementById('input-revenue');
+    const sliderOee = document.getElementById('input-oee');
+
+    const displayRevenue = document.getElementById('val-revenue');
+    const displayOee = document.getElementById('val-oee');
+
+    const calcLoss = document.getElementById('calc-loss');
+    const calcRecovery = document.getElementById('calc-recovery');
+    const calcPayback = document.getElementById('calc-payback');
+
+    if (!sliderRevenue || !sliderOee) return;
+
+    const recalculateROI = () => {
+        const revenue = parseInt(sliderRevenue.value, 10) * 1000000; // Multiply to true base millions
+        const baselineOee = parseInt(sliderOee.value, 10) / 100;
+
+        // Mathematical Logic:
+        // 1. Estimate uncaptured revenue potential based on OEE deficit from theoretical max (95%)
+        const uncapturedPotential = revenue * (0.95 - baselineOee) * 0.25; // Weighted structural loss factor
+
+        // 2. Conservative platform optimization target (+5.5% efficiency capture)
+        const projectedRecovery = revenue * 0.055 * (1 - baselineOee + 0.1);
+
+        // 3. Dynamic payback period slider scaling (Lower OEE = faster deployment value recovery)
+        const paybackMonths = Math.max(2.4, (baselineOee * 7.5)).toFixed(1);
+
+        // Update Input Row Indicators
+        displayRevenue.textContent = `$${sliderRevenue.value}M`;
+        displayOee.textContent = `${sliderOee.value}%`;
+
+        // Format numbers to clean local strings cleanly
+        calcLoss.textContent = `$${Math.round(uncapturedPotential).toLocaleString()}`;
+        calcRecovery.textContent = `$${Math.round(projectedRecovery).toLocaleString()}`;
+        calcPayback.textContent = `${paybackMonths} Months`;
+    };
+
+    // Standard slider input event bindings
+    sliderRevenue.addEventListener('input', recalculateROI);
+    sliderOee.addEventListener('input', recalculateROI);
+
+    // Run initial configuration computation loop
+    recalculateROI();
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initRoiCalculator();
+});
