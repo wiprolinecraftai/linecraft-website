@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Tier-1 Supplier | Linecraft AI</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <nav class="navbar solid-nav">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img class="logo" src="../assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+            </a>
+        </div>
+        <div class="back-to-blog">
+            <a href="../case-studies.html">&larr; Back to Case Studies</a>
+        </div>
+        <button class="desktop-cta">Schedule Demo</button>
+    </nav>
+    <header class="csd-hero-section">
+        <div class="csd-hero-bg">
+            <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1600&q=80" alt="Factory Floor">
+            <div class="csd-hero-overlay"></div>
+        </div>
+        
+        <div class="csd-hero-content reveal-up">
+            <img src="../assets/images/ford.png" alt="Client Logo" class="csd-client-logo">
+            <h1 class="csd-title">How a Tier-1 Supplier Unlocked 14% More Capacity Without New Equipment</h1>
+            <p class="csd-subtitle">Using Ikshana's high-frequency polling to eliminate micro-stoppages.</p>
+        </div>
+    </header>
+    <main class="csd-body-section">
+        <div class="csd-layout-grid">
+            
+            <aside class="csd-sidebar reveal-up" style="transition-delay: 100ms;">
+                <div class="csd-sticky-panel">
+                    
+                    <div class="csd-panel-block">
+                        <h4>Industry</h4>
+                        <p>Automotive Manufacturing</p>
+                    </div>
+
+                    <div class="csd-panel-block">
+                        <h4>The Challenge</h4>
+                        <p>Line producing 400 parts/hour was missing targets by 15% with no clear root cause identified by legacy SCADA.</p>
+                    </div>
+
+                    <div class="csd-panel-block">
+                        <h4>Solutions Used</h4>
+                        <ul class="csd-tags">
+                            <li>Ikshana Edge</li>
+                            <li>Real-time Heatmaps</li>
+                            <li>Loss Management</li>
+                        </ul>
+                    </div>
+
+                    <div class="csd-panel-block csd-results-block">
+                        <h4>Key Results</h4>
+                        <div class="csf-metric">
+                            <span class="csf-metric-val">+14%</span>
+                            <span class="csf-metric-lbl">OEE Improvement</span>
+                        </div>
+                        <div class="csf-metric">
+                            <span class="csf-metric-val">-45%</span>
+                            <span class="csf-metric-lbl">Unplanned Downtime</span>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <article class="a-content reveal-up" style="transition-delay: 200ms;">
+                
+                <h2>The Challenge</h2>
+                <p>The client operates a state-of-the-art assembly line designed to output 400 precision components per hour. However, over a 6-month period, average output hovered around 340 parts.</p>
+                <p>Their existing SCADA system logged major faults—like a robot arm failure taking 10 minutes to fix—but these major events only accounted for a fraction of the missing capacity. Management was facing a multi-million dollar decision: buy a duplicate machine cell, or find the "ghost" downtime.</p>
+
+                <h2>The Linecraft Approach</h2>
+                <p>We deployed the Ikshana Edge Gateway directly to their PLCs, bypassing the legacy SCADA network entirely. Within hours, we were polling 2,500 critical tags at 500ms intervals.</p>
+                
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Analysis dashboard" class="a-inline-img">
+                <span class="a-img-caption">Sub-second polling revealed thousands of untracked delays.</span>
+
+                <h2>The Discovery</h2>
+                <p>The high-frequency data immediately revealed the culprit: <strong>Micro-stoppages</strong>. Specifically, a pneumatic clamp at Station 4 was taking 1.2 seconds longer to release than programmed. Because the delay was under the 5-second threshold of their old system, it was never logged as a fault.</p>
+                <p>However, this 1.2-second delay occurring 400 times an hour equated to 8 minutes of lost production time every single hour—or nearly an entire shift lost over the course of a week.</p>
+
+                <blockquote class="a-quote">
+                    "We were completely blind to these micro-stoppages. Linecraft didn't just give us a dashboard; they gave us a magnifying glass for our production line."
+                    <span style="display:block; font-size:1rem; margin-top:1rem; font-weight:500; font-style:normal;">- Plant Director</span>
+                </blockquote>
+
+                <h2>The Results</h2>
+                <p>Armed with precise data, the maintenance team replaced a failing $50 pneumatic valve. Instantly, Station 4 returned to its programmed cycle time.</p>
+                <p>By identifying and resolving a dozen similar micro-stoppages across the line using Ikshana's Heatmap and Loss Management modules, the client increased their OEE by 14% within 30 days, completely avoiding the need for capital expenditure on new equipment.</p>
+
+                <div class="a-cta-box">
+                    <h3>Ready for results like these?</h3>
+                    <p>Stop guessing where your capacity is hiding. Let our intelligence engine find it for you.</p>
+                    <button class="primary-cta">Schedule Demo</button>
+                </div>
+
+            </article>
+
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

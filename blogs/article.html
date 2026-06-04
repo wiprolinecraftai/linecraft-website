@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecting Sub-Second Polling | Linecraft AI</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <div class="reading-progress-container">
+        <div class="reading-progress-bar" id="reading-progress"></div>
+    </div>
+
+    <nav class="navbar solid-nav">
+        <div class="logo-container">
+            <a href="index.html">
+                <img class="logo" src="../assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+            </a>
+        </div>
+
+        <div class="back-to-blog">
+            <a href="../blog.html">&larr; Back to Blog</a>
+        </div>
+
+        <button class="desktop-cta">Schedule Demo</button>
+    </nav>
+    <header class="article-header">
+        <div class="article-container">
+            <div class="a-meta reveal-up">
+                <span class="a-category">Engineering</span>
+                <span class="meta-dot">&bull;</span>
+                <span>May 15, 2026</span>
+                <span class="meta-dot">&bull;</span>
+                <span>8 min read</span>
+            </div>
+            <h1 class="a-title reveal-up" style="transition-delay: 100ms;">Architecting Sub-Second Polling: How Ikshana
+                Handles 1B+ Data Points Daily</h1>
+
+            <div class="a-author-block reveal-up" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80" alt="David Chen"
+                    class="a-author-avatar">
+                <div class="a-author-info">
+                    <span class="a-author-name">David Chen</span>
+                    <span class="a-author-role">Machine Learning Lead</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="article-hero-img-container reveal-up" style="transition-delay: 300ms;">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80"
+            alt="Engineering architecture" class="a-hero-img">
+    </div>
+
+    <main class="article-body-section">
+        <div class="article-layout-grid">
+
+            <aside class="a-toc-sidebar hidden-mobile">
+                <div class="a-toc-sticky">
+                    <h4 class="a-toc-title">In this article</h4>
+                    <ul class="a-toc-list">
+                        <li><a href="#section-1" class="toc-link active">The Polling Problem</a></li>
+                        <li><a href="#section-2" class="toc-link">Rethinking the Edge Gateway</a></li>
+                        <li><a href="#section-3" class="toc-link">Semantic Data Mapping</a></li>
+                        <li><a href="#section-4" class="toc-link">Results & Latency Metrics</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <article class="a-content">
+                <p class="a-lead">When we set out to build the Ikshana ecosystem, we knew that standard IIoT polling
+                    rates—typically capturing data every 5 to 10 seconds—wouldn't be enough. Micro-stoppages, which
+                    account for up to 30% of lost OEE in modern manufacturing, happen in milliseconds.</p>
+
+                <h2 id="section-1">The Polling Problem</h2>
+                <p>Traditional PLCs (Programmable Logic Controllers) were not designed to be modern web servers. If you
+                    ask a legacy Siemens or Rockwell PLC for a thousand tags every 500 milliseconds using standard
+                    protocols, you run a very real risk of crashing the machine's primary logic loop.</p>
+                <p>We needed a way to extract high-frequency data without impacting production safety. Our initial
+                    prototypes using standard OPC UA protocols introduced unacceptable latency jumps when scaled beyond
+                    50 connected assets.</p>
+
+                <blockquote class="a-quote">
+                    "If you can't see the stoppage, you can't train an AI to prevent it. High-frequency polling isn't a
+                    luxury; it's a prerequisite for agentic automation."
+                </blockquote>
+
+                <h2 id="section-2">Rethinking the Edge Gateway</h2>
+                <p>The solution wasn't to push harder from the cloud, but to get smarter at the edge. We engineered a
+                    proprietary edge-compute module that sits physically adjacent to the production line.</p>
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="Server rack"
+                    class="a-inline-img">
+                <span class="a-img-caption">Fig 1. Early prototype of the Ikshana edge gateway running in our Pune
+                    lab.</span>
+
+                <p>This module maintains a persistent, low-level connection to the PLCs. Instead of asking for data
+                    blindly, it subscribes only to state changes. If a tag's value hasn't shifted, no data is sent to
+                    the cloud, reducing bandwidth consumption by 85%.</p>
+
+                <h2 id="section-3">Semantic Data Mapping</h2>
+                <p>However, getting the data fast is only half the battle. The other half is understanding what the data
+                    means. In a typical factory, Machine A might label its temperature tag as `TEMP_01`, while Machine B
+                    labels it `Extruder_Heat_Z`.</p>
+
+                <div class="a-code-block">
+                    <pre><code>// Legacy mapping
+                    if (tag.name === "TEMP_01" || tag.name === "Extruder_Heat_Z") {
+                        analyzeTemperature(tag.value);
+                    }
+                    
+                    // Ikshana Semantic Mapping
+                    const semanticModel = mapAssetToOntology(incomingTag);
+                    engine.process(semanticModel);</code></pre>
+                </div>
+
+                <p>We implemented a graph-based semantic mapping engine that normalizes these tags instantly at the edge
+                    before they ever hit the cloud dashboard. This means when a plant manager looks at the Ikshana
+                    heatmap, they are comparing apples to apples across entirely different machine architectures.</p>
+
+                <h2 id="section-4">Results & Latency Metrics</h2>
+                <p>With the new edge architecture deployed, we are currently tracking over 1 billion data points daily
+                    across our global installations. Average end-to-end latency (from a physical sensor triggering to a
+                    UI update on a dashboard in a different country) is consistently measuring under 800ms.</p>
+
+                <div class="a-cta-box">
+                    <h3>Want to see sub-second polling in action?</h3>
+                    <p>Schedule a technical deep dive with our engineering team.</p>
+                    <button class="primary-cta">Book a demo</button>
+                </div>
+            </article>
+
+        </div>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>
