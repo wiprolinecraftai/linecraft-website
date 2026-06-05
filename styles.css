@@ -55,11 +55,38 @@ a {
   justify-content: space-between;
   padding: 1rem;
   width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px); 
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(229, 229, 229, 0.1));
+  border-bottom: 0.5px solid rgba(226, 226, 226, 0.652);
 }
-
 .nav-title {
   font-size: 1.2rem;
   font-family: 'font-family: "Playfair Display", serif;';
+}
+
+.nav-title-container{
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dropdown-data-container{
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.dropdown-text-container{
+  display: flex;
+  flex-direction: column;
+}
+
+.ikshana-icon, .rishi-icon{
+  width: 28px;
 }
 
 @media (min-width: 768px) {
@@ -89,7 +116,7 @@ a {
 }
 
 .logo-container {
-  width: 12%;
+  width: 14%;
 }
 
 .logo {
@@ -202,11 +229,11 @@ a {
   /* slate-900 */
 }
 
+
 .dropdown-desc {
   font-size: 0.8rem;
   color: #64748b;
   font-family: "Plus Jakarta", sans-serif;
-  /* slate-500 */
 }
 
 .mt-2 {
