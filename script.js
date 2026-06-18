@@ -327,26 +327,15 @@ const initStaggerTestimonials = () => {
 
     // Data array from your React component
     const testimonialsData = [
-        { id: 0, testimonial: "My favorite solution in the market. We work 5x faster with Linecraft.ai.", by: "Alex, CEO at TechCorp", imgSrc: "https://i.pravatar.cc/150?img=1" },
-        { id: 1, testimonial: "I'm confident my data is safe with Linecraft.ai. I can't say that about other providers.", by: "Dan, CTO at SecureNet", imgSrc: "https://i.pravatar.cc/150?img=2" },
-        { id: 2, testimonial: "I know it's cliche, but we were lost before we found Linecraft.ai. Can't thank you guys enough!", by: "Stephanie, COO at InnovateCo", imgSrc: "https://i.pravatar.cc/150?img=3" },
-        { id: 3, testimonial: "Linecraft.ai's products make planning for the future seamless. Can't recommend them enough!", by: "Marie, CFO at FuturePlanning", imgSrc: "https://i.pravatar.cc/150?img=4" },
-        { id: 4, testimonial: "If I could give 11 stars, I'd give 12.", by: "Andre, Head of Design at CreativeSolutions", imgSrc: "https://i.pravatar.cc/150?img=5" },
-        { id: 5, testimonial: "SO SO SO HAPPY WE FOUND YOU GUYS!!!! I'd bet you've saved me 100 hours so far.", by: "Jeremy, Product Manager at TimeWise", imgSrc: "https://i.pravatar.cc/150?img=6" },
-        { id: 6, testimonial: "Took some convincing, but now that we're on Linecraft.ai, we're never going back.", by: "Pam, Marketing Director at BrandBuilders", imgSrc: "https://i.pravatar.cc/150?img=7" },
-        { id: 7, testimonial: "I would be lost without Linecraft.ai's in-depth analytics. The ROI is EASILY 100X for us.", by: "Daniel, Data Scientist at AnalyticsPro", imgSrc: "https://i.pravatar.cc/150?img=8" },
-        { id: 8, testimonial: "It's just the best. Period.", by: "Fernando, UX Designer at UserFirst", imgSrc: "https://i.pravatar.cc/150?img=9" },
-        { id: 9, testimonial: "I switched 5 years ago and never looked back.", by: "Andy, DevOps Engineer at CloudMasters", imgSrc: "https://i.pravatar.cc/150?img=10" },
-        { id: 10, testimonial: "I've been searching for a solution like Linecraft.ai for YEARS. So glad I finally found one!", by: "Pete, Sales Director at RevenueRockets", imgSrc: "https://i.pravatar.cc/150?img=11" },
-        { id: 11, testimonial: "It's so simple and intuitive, we got the team up to speed in 10 minutes.", by: "Marina, HR Manager at TalentForge", imgSrc: "https://i.pravatar.cc/150?img=12" },
-        { id: 12, testimonial: "Linecraft.ai's customer support is unparalleled. They're always there when we need them.", by: "Olivia, Customer Success Manager at ClientCare", imgSrc: "https://i.pravatar.cc/150?img=13" },
-        { id: 13, testimonial: "The efficiency gains we've seen since implementing Linecraft.ai are off the charts!", by: "Raj, Operations Manager at StreamlineSolutions", imgSrc: "https://i.pravatar.cc/150?img=14" },
-        { id: 14, testimonial: "Linecraft.ai has revolutionized how we handle our workflow. It's a game-changer!", by: "Lila, Workflow Specialist at ProcessPro", imgSrc: "https://i.pravatar.cc/150?img=15" },
-        { id: 15, testimonial: "The scalability of Linecraft.ai's solution is impressive. It grows with our business seamlessly.", by: "Trevor, Scaling Officer at GrowthGurus", imgSrc: "https://i.pravatar.cc/150?img=16" },
-        { id: 16, testimonial: "I appreciate how Linecraft.ai continually innovates. They're always one step ahead.", by: "Naomi, Innovation Lead at FutureTech", imgSrc: "https://i.pravatar.cc/150?img=17" },
-        { id: 17, testimonial: "The ROI we've seen with Linecraft.ai is incredible. It's paid for itself many times over.", by: "Victor, Finance Analyst at ProfitPeak", imgSrc: "https://i.pravatar.cc/150?img=18" },
-        { id: 18, testimonial: "Linecraft.ai's platform is so robust, yet easy to use. It's the perfect balance.", by: "Yuki, Tech Lead at BalancedTech", imgSrc: "https://i.pravatar.cc/150?img=19" },
-        { id: 19, testimonial: "We've tried many solutions, but Linecraft.ai stands out in terms of reliability and performance.", by: "Zoe, Performance Manager at ReliableSystems", imgSrc: "https://i.pravatar.cc/150?img=20" }
+        { id: 0, testimonial: "Linecraft has proven to be a valuable digital companion in our journey toward faster line commissioning, data-driven decision-making and more predictable production.", by: "Sandeep Patki, Head Designate, Control Software at Wipro PARI", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 1, testimonial: "The Linecraft solution proves highly pertinent and powerful. Their reports boast exceptional clarity and ergonomics, further enhancing its value.", by:"Continuous Improvement Manager, PSA Groupe", imgSrc: "https://cdn.prod.website-files.com/6667f48b2cd0ba5f5cdd53f3/66c469d1f96a9a847efa43f2_Group%207984%20(2).avif" },
+        { id: 2, testimonial: "Before Linecraft, identifying cycle time losses and pinpointing inefficiencies required manually collecting PLC logs, robot counters and operator feedback.", by:"Sandeep Patki, Head Designate, Control Software at Wipro PARI", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 3, testimonial: "We swiftly achieved our target cycle time for the automatic stations with Linecraft AI", by:"Continuous Improvement Manager, PSA Groupe", imgSrc: "https://cdn.prod.website-files.com/6667f48b2cd0ba5f5cdd53f3/66c469d1f96a9a847efa43f2_Group%207984%20(2).avif" },
+        { id: 4, testimonial: "With Linecraft, automation suppliers and line builders now have real-time visibility into cycle time deviations, machine-level inefficiencies and fault patterns.", by:"Sandeep Patki, Head Designate, Control Software at Wipro PARI", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 5, testimonial: "Linecraft's unified insight enables our teams to pinpoint and resolve complex issues significantly faster, resulting in a notable reduction in equipment proving time.", by:"Continuous Improvement Manager, PSA Groupe", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 6, testimonial: "Within a matter of days, we reduced bottleneck stations' TAKT time by 2 seconds, reaching our 17-second goal", by:"Continuous Improvement Manager, PSA Groupe", imgSrc: "https://cdn.prod.website-files.com/6667f48b2cd0ba5f5cdd53f3/66c469d1f96a9a847efa43f2_Group%207984%20(2).avif"},
+        { id: 7, testimonial: "Linecraft also plays a significant role in accelerating line readiness and production ramp-up.", by:"Continuous Improvement Manager, PSA Groupe", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 8, testimonial: "Linecraft provides actionable insights that help onsite teams validate expected performance, stabilize the process and confidently scale to planned production volumes.", by:"Continuous Improvement Manager, PSA Groupe", imgSrc: "./assets/images/sandeep-patki.png" }
     ];
 
     let cardSize = window.innerWidth >= 640 ? 365 : 290;
