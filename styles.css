@@ -116,7 +116,8 @@ a {
 }
 
 .logo-container {
-  width: 14%;
+  width: 6%;
+  padding: 0;
 }
 
 .logo {
@@ -2458,7 +2459,6 @@ a {
   color: #94a3b8;
   transition: color 0.2s ease, transform 0.2s ease;
 }
-
 
 .social-link:hover {
   color: var(--primary-text);
