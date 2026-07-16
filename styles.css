@@ -2921,6 +2921,16 @@ body {
   background: #fafafa;
 }
 
+.article-img{
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.article-img-text{
+  font-style: italic;
+  font-size: 0.8rem;
+}
+
 .article-container {
   max-width: 800px;
   /* Narrower width for optimal reading */
