@@ -1341,3 +1341,48 @@ const initRishiRagEngine = () => {
 document.addEventListener('DOMContentLoaded', () => {
     initRishiRagEngine();
 });
+
+// ==========================================
+// Article TOC Scroll Spy (Active Link Highlighting)
+// ==========================================
+const initArticleTocScrollSpy = () => {
+    const tocLinks = document.querySelectorAll('.a-toc-list .toc-link');
+    const sections = document.querySelectorAll('[id^="section-"], #author-bio');
+
+    if (!tocLinks.length || !sections.length) return;
+
+    const updateActiveTocLink = () => {
+        let currentSection = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.getBoundingClientRect().top;
+            
+            // If section is in the upper portion of the viewport, mark it as current
+            if (sectionTop <= window.innerHeight / 3) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+
+        // Remove active class from all links
+        tocLinks.forEach(link => link.classList.remove('active'));
+
+        // Add active class to the link matching the current section
+        if (currentSection) {
+            const activeLink = document.querySelector(`.a-toc-list a[href="#${currentSection}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+    };
+
+    // Update on scroll
+    window.addEventListener('scroll', updateActiveTocLink);
+
+    // Initial call to set active state on page load
+    updateActiveTocLink();
+};
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+    initArticleTocScrollSpy();
+});
