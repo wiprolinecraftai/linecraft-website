@@ -241,6 +241,9 @@ initIkshanaInteractive();
 // ==========================================
 // Rishi Chatbot Interaction Logic
 // ==========================================
+// ==========================================
+// Rishi AI Core Chatbot Interaction Engine
+// ==========================================
 const initRishiBot = () => {
     const addBtn = document.getElementById('rishi-add-btn');
     const contextMenu = document.getElementById('rishi-context-menu');
@@ -250,70 +253,163 @@ const initRishiBot = () => {
     const chatScreen = document.getElementById('rishi-chat-screen');
     const chatHistory = document.getElementById('r-chat-history');
 
-    if (!addBtn || !chatInput) return;
+    if (!chatInput || !chatHistory) return;
 
-    // Toggle Context Menu
-    addBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        contextMenu.classList.toggle('show');
-    });
+    // Toggle Context Menu Option Dropdown
+    if (addBtn && contextMenu) {
+        addBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            contextMenu.classList.toggle('show');
+        });
 
-    // Close context menu on outside click
-    document.addEventListener('click', (e) => {
-        if (!addBtn.contains(e.target) && !contextMenu.contains(e.target)) {
-            contextMenu.classList.remove('show');
+        document.addEventListener('click', (e) => {
+            if (!addBtn.contains(e.target) && !contextMenu.contains(e.target)) {
+                contextMenu.classList.remove('show');
+            }
+        });
+    }
+
+    // High-Fidelity Factory Data Responses Matrix for all 9 Presets
+    const rishiAiDataMatrix = {
+        // --- Availability Category ---
+        "availability rca": {
+            processing: "Querying historical machine logs and tracking availability anomalies...",
+            answer: "Availability Root Cause Analysis indicates that line downtime over the past 24 hours was heavily driven by **STN_0030 (Fastening)**, which suffered a cyclic pneumatic seal pressure loss causing 42 minutes of cumulative downtime. This triggered upstream blockages at STN_0020 and starved downstream operations for an additional 18 minutes."
+        },
+        "availability trend": {
+            processing: "Aggregating shift logs and rendering the line availability profile...",
+            answer: "The line availability trend is currently rendering. Baseline line availability is holding steady at **91.5%**, showing a temporary drop down to **84.0%** during Thursday's Shift 2. This drop correlates exactly with an un-scheduled tool-head swap sequence executed at STN_0050."
+        },
+        "top 3 faults": {
+            processing: "Running a Pareto sorting loop on recent asset alarm registers...",
+            answer: "Here are the top 3 faults with the highest accumulated downtime across your line:<br><br>1. **Fault L2-402 (STN_0020):** E-Stop Interlock Loop Disconnect — *24 mins total downtime*.<br>2. **Fault L1-108 (STN_0050):** Low Hydraulic Fluid Level Warning — *18 mins total downtime*.<br>3. **Fault L2-711 (STN_0080):** Servo Indexer Overcurrent Trip — *14 mins total downtime*."
+        },
+        
+        // --- Performance Category ---
+        "performance rca": {
+            processing: "Evaluating sub-second PLC cycle timers to map performance degradation...",
+            answer: "Performance Root Cause Analysis has isolated a sub-second cycle time stretch at **STN_0040**. The station's Takt time expanded from its nominal engineering benchmark of 42.5s up to **46.2s** during high-volume production blocks. This was traced to a slight mechanical misalignment on the proximity switch array."
+        },
+        "generate daywise heatmap": {
+            processing: "Compiling cell matrix tracking data parameters into an hourly efficiency layout...",
+            answer: "The daywise cycle execution matrix has been compiled successfully. Performance drops are concentrated around **STN_0050** during late-night shift changeover intervals (between 23:30 and 00:30), pointing to a calibration calibration bottleneck rather than a direct equipment failure mode."
+        },
+        "highest cycles": {
+            processing: "Parsing index counters across all line stations...",
+            answer: "The top 3 assets recording the highest completed operational cycles for the current period are:<br><br>1. **STN_0010 (Receiving Feed):** 4,210 verified cycles.<br>2. **STN_0030 (Fastening Base):** 4,188 verified cycles.<br>3. **STN_0070 (Vision Inspection):** 4,180 verified cycles."
+        },
+        
+        // --- Quality Category ---
+        "quality rca": {
+            processing: "Extracting parameter stamps and cross-referencing reject limits...",
+            answer: "Quality Root Cause Analysis indicates that recent line scrap rate variance was concentrated at **STN_0050 (Torque Assembly)** during Part Type B changeover cycles. The dynamic final torque limit repeatedly drifted by **+2.4 degrees** out of nominal tolerance limits, triggering structural automated test rejections."
+        },
+        "quality bar graph": {
+            processing: "Aggregating first-time quality pass counts across all cells...",
+            answer: "The First-Time Quality (FTQ) yield metrics are compiled. The global line yield average is stable at **97.8%**. **STN_0050** remains the outlier trailing line parameters at an isolated **91.2% FTQ**, while all other stations are operating above a 99.1% pass rate baseline."
+        },
+        "bad parts": {
+            processing: "Analyzing automatic sorting bins and vision rejection statistics...",
+            answer: "The top 3 assets driving reject counts and defective parts during the current shift are:<br><br>1. **STN_0050 (Torque Assembly):** 42 reject instances *(Thread slip anomalies)*.<br>2. **STN_0020 (Weld Cell):** 14 reject instances *(Porosity variance thresholds)*.<br>3. **STN_0060 (Press Unit):** 6 reject instances *(Dimensional tolerance errors)*."
         }
-    });
+    };
 
-    // Handle Chat Submission
-    const submitQuery = (text) => {
+    const submitRishiQuery = (text) => {
         if (!text.trim()) return;
 
-        // Hide Home, Show Chat
+        // Hide home greeting canvas, swap display state over to chat history log
         homeScreen.style.display = 'none';
         chatScreen.style.display = 'flex';
 
-        // Add User Bubble
+        // 1. Append User Input Message Bubble
         const userBubble = document.createElement('div');
         userBubble.className = 'r-bubble user';
         userBubble.textContent = text;
         chatHistory.appendChild(userBubble);
 
-        // Clear Input
         chatInput.value = '';
 
-        // Simulate AI Thinking/Response delay
+        // 2. Classify incoming text string parameters
+        const cleanText = text.toLowerCase();
+        let matchedPayload = null;
+
+        // Route strings cleanly based on internal terminology keywords matches
+        if (cleanText.includes('availability rca')) matchedPayload = rishiAiDataMatrix["availability rca"];
+        else if (cleanText.includes('availability trend')) matchedPayload = rishiAiDataMatrix["availability trend"];
+        else if (cleanText.includes('top 3 faults')) matchedPayload = rishiAiDataMatrix["top 3 faults"];
+        else if (cleanText.includes('performance rca')) matchedPayload = rishiAiDataMatrix["performance rca"];
+        else if (cleanText.includes('heatmap')) matchedPayload = rishiAiDataMatrix["generate daywise heatmap"];
+        else if (cleanText.includes('highest cycles')) matchedPayload = rishiAiDataMatrix["highest cycles"];
+        else if (cleanText.includes('quality rca')) matchedPayload = rishiAiDataMatrix["quality rca"];
+        else if (cleanText.includes('quality bar')) matchedPayload = rishiAiDataMatrix["quality bar graph"];
+        else if (cleanText.includes('bad parts')) matchedPayload = rishiAiDataMatrix["bad parts"];
+
+        // 3. Append simulated telemetry retrieval state node
+        const processingBubble = document.createElement('div');
+        processingBubble.className = 'r-bubble ai';
+        processingBubble.style.opacity = '0.7';
+        
+        const loadingMessage = matchedPayload 
+            ? matchedPayload.processing 
+            : `Connecting to factory data registers to extract metrics for: "${text}"...`;
+
+        processingBubble.innerHTML = `
+            <div style="color: #8b5cf6; font-family: monospace; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="animation: scrollLeft 1s linear infinite"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line></svg>
+                ${loadingMessage}
+            </div>
+        `;
+        chatHistory.appendChild(processingBubble);
+        chatScreen.scrollTop = chatScreen.scrollHeight;
+
+        // 4. Deliver response block to screen canvas container
         setTimeout(() => {
-            const aiBubble = document.createElement('div');
-            aiBubble.className = 'r-bubble ai';
-            aiBubble.innerHTML = `
+            processingBubble.remove();
+
+            const responseBubble = document.createElement('div');
+            responseBubble.className = 'r-bubble ai';
+
+            if (matchedPayload) {
+                // Return matching detailed analytical response
+                responseBubble.innerHTML = `
                     <div class="ai-title">
                         <img src="./assets/images/rishi-product-logo.png" alt="Rishi logo">
                     </div>
-                    <p>That is a great question. Rishi requires an active integration with your factory data pipeline to generate live analytics and workflows.</p>
-                    <a href="#" class="r-waitlist-btn">Join waitlist for a 14-day free trial</a>
+                    <p>${matchedPayload.answer}</p>
                 `;
-            chatHistory.appendChild(aiBubble);
+            } else {
+                // Standard enterprise safe fallback for custom questions
+                responseBubble.innerHTML = `
+                    <div class="ai-title">
+                        <img src="./assets/images/rishi-product-logo.png" alt="Rishi logo">
+                    </div>
+                    <p>I see your custom question regarding line efficiency parameters. To pull real-time metrics for this specific operational query, Rishi AI requires an active live edge-gateway connection to your facility's PLCs.</p>
+                    <a href="mailto:swaruph@linecraft.ai" class="r-waitlist-btn">Consult an Expert to Connect Your Line</a>
+                `;
+            }
 
-            // Scroll to bottom
+            chatHistory.appendChild(responseBubble);
             chatScreen.scrollTop = chatScreen.scrollHeight;
-        }, 600); // 600ms delay feels natural
+        }, 1100);
     };
 
-    // Listen for "Enter" key in input
+    // Bind event action triggers
     chatInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') submitQuery(chatInput.value);
+        if (e.key === 'Enter') submitRishiQuery(chatInput.value);
     });
 
-    // Listen for Preset Button clicks
     presetBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            submitQuery(btn.textContent);
+            submitRishiQuery(btn.textContent);
         });
     });
 };
 
-initRishiBot();
+// Ensure init execution matches general layout setup structures
+document.addEventListener('DOMContentLoaded', () => {
+    initRishiBot();
+});
+
 
 // ==========================================
 // Staggered Testimonials Logic (React Replica)
@@ -327,26 +423,15 @@ const initStaggerTestimonials = () => {
 
     // Data array from your React component
     const testimonialsData = [
-        { id: 0, testimonial: "My favorite solution in the market. We work 5x faster with Linecraft.ai.", by: "Alex, CEO at TechCorp", imgSrc: "https://i.pravatar.cc/150?img=1" },
-        { id: 1, testimonial: "I'm confident my data is safe with Linecraft.ai. I can't say that about other providers.", by: "Dan, CTO at SecureNet", imgSrc: "https://i.pravatar.cc/150?img=2" },
-        { id: 2, testimonial: "I know it's cliche, but we were lost before we found Linecraft.ai. Can't thank you guys enough!", by: "Stephanie, COO at InnovateCo", imgSrc: "https://i.pravatar.cc/150?img=3" },
-        { id: 3, testimonial: "Linecraft.ai's products make planning for the future seamless. Can't recommend them enough!", by: "Marie, CFO at FuturePlanning", imgSrc: "https://i.pravatar.cc/150?img=4" },
-        { id: 4, testimonial: "If I could give 11 stars, I'd give 12.", by: "Andre, Head of Design at CreativeSolutions", imgSrc: "https://i.pravatar.cc/150?img=5" },
-        { id: 5, testimonial: "SO SO SO HAPPY WE FOUND YOU GUYS!!!! I'd bet you've saved me 100 hours so far.", by: "Jeremy, Product Manager at TimeWise", imgSrc: "https://i.pravatar.cc/150?img=6" },
-        { id: 6, testimonial: "Took some convincing, but now that we're on Linecraft.ai, we're never going back.", by: "Pam, Marketing Director at BrandBuilders", imgSrc: "https://i.pravatar.cc/150?img=7" },
-        { id: 7, testimonial: "I would be lost without Linecraft.ai's in-depth analytics. The ROI is EASILY 100X for us.", by: "Daniel, Data Scientist at AnalyticsPro", imgSrc: "https://i.pravatar.cc/150?img=8" },
-        { id: 8, testimonial: "It's just the best. Period.", by: "Fernando, UX Designer at UserFirst", imgSrc: "https://i.pravatar.cc/150?img=9" },
-        { id: 9, testimonial: "I switched 5 years ago and never looked back.", by: "Andy, DevOps Engineer at CloudMasters", imgSrc: "https://i.pravatar.cc/150?img=10" },
-        { id: 10, testimonial: "I've been searching for a solution like Linecraft.ai for YEARS. So glad I finally found one!", by: "Pete, Sales Director at RevenueRockets", imgSrc: "https://i.pravatar.cc/150?img=11" },
-        { id: 11, testimonial: "It's so simple and intuitive, we got the team up to speed in 10 minutes.", by: "Marina, HR Manager at TalentForge", imgSrc: "https://i.pravatar.cc/150?img=12" },
-        { id: 12, testimonial: "Linecraft.ai's customer support is unparalleled. They're always there when we need them.", by: "Olivia, Customer Success Manager at ClientCare", imgSrc: "https://i.pravatar.cc/150?img=13" },
-        { id: 13, testimonial: "The efficiency gains we've seen since implementing Linecraft.ai are off the charts!", by: "Raj, Operations Manager at StreamlineSolutions", imgSrc: "https://i.pravatar.cc/150?img=14" },
-        { id: 14, testimonial: "Linecraft.ai has revolutionized how we handle our workflow. It's a game-changer!", by: "Lila, Workflow Specialist at ProcessPro", imgSrc: "https://i.pravatar.cc/150?img=15" },
-        { id: 15, testimonial: "The scalability of Linecraft.ai's solution is impressive. It grows with our business seamlessly.", by: "Trevor, Scaling Officer at GrowthGurus", imgSrc: "https://i.pravatar.cc/150?img=16" },
-        { id: 16, testimonial: "I appreciate how Linecraft.ai continually innovates. They're always one step ahead.", by: "Naomi, Innovation Lead at FutureTech", imgSrc: "https://i.pravatar.cc/150?img=17" },
-        { id: 17, testimonial: "The ROI we've seen with Linecraft.ai is incredible. It's paid for itself many times over.", by: "Victor, Finance Analyst at ProfitPeak", imgSrc: "https://i.pravatar.cc/150?img=18" },
-        { id: 18, testimonial: "Linecraft.ai's platform is so robust, yet easy to use. It's the perfect balance.", by: "Yuki, Tech Lead at BalancedTech", imgSrc: "https://i.pravatar.cc/150?img=19" },
-        { id: 19, testimonial: "We've tried many solutions, but Linecraft.ai stands out in terms of reliability and performance.", by: "Zoe, Performance Manager at ReliableSystems", imgSrc: "https://i.pravatar.cc/150?img=20" }
+        { id: 0, testimonial: "Linecraft has proven to be a valuable digital companion in our journey toward faster line commissioning, data-driven decision-making and more predictable production.", by: "Sandeep Patki, Head Designate, Control Software at Wipro PARI", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 1, testimonial: "The Linecraft solution proves highly pertinent and powerful. Their reports boast exceptional clarity and ergonomics, further enhancing its value.", by: "Continuous Improvement Manager, PSA Groupe", imgSrc: "https://cdn.prod.website-files.com/6667f48b2cd0ba5f5cdd53f3/66c469d1f96a9a847efa43f2_Group%207984%20(2).avif" },
+        { id: 2, testimonial: "Before Linecraft, identifying cycle time losses and pinpointing inefficiencies required manually collecting PLC logs, robot counters and operator feedback.", by: "Sandeep Patki, Head Designate, Control Software at Wipro PARI", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 3, testimonial: "We swiftly achieved our target cycle time for the automatic stations with Linecraft AI", by: "Continuous Improvement Manager, PSA Groupe", imgSrc: "https://cdn.prod.website-files.com/6667f48b2cd0ba5f5cdd53f3/66c469d1f96a9a847efa43f2_Group%207984%20(2).avif" },
+        { id: 4, testimonial: "With Linecraft, automation suppliers and line builders now have real-time visibility into cycle time deviations, machine-level inefficiencies and fault patterns.", by: "Sandeep Patki, Head Designate, Control Software at Wipro PARI", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 5, testimonial: "Linecraft's unified insight enables our teams to pinpoint and resolve complex issues significantly faster, resulting in a notable reduction in equipment proving time.", by: "Continuous Improvement Manager, PSA Groupe", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 6, testimonial: "Within a matter of days, we reduced bottleneck stations' TAKT time by 2 seconds, reaching our 17-second goal", by: "Continuous Improvement Manager, PSA Groupe", imgSrc: "https://cdn.prod.website-files.com/6667f48b2cd0ba5f5cdd53f3/66c469d1f96a9a847efa43f2_Group%207984%20(2).avif" },
+        { id: 7, testimonial: "Linecraft also plays a significant role in accelerating line readiness and production ramp-up.", by: "Continuous Improvement Manager, PSA Groupe", imgSrc: "./assets/images/sandeep-patki.png" },
+        { id: 8, testimonial: "Linecraft provides actionable insights that help onsite teams validate expected performance, stabilize the process and confidently scale to planned production volumes.", by: "Continuous Improvement Manager, PSA Groupe", imgSrc: "./assets/images/sandeep-patki.png" }
     ];
 
     let cardSize = window.innerWidth >= 640 ? 365 : 290;
@@ -362,7 +447,6 @@ const initStaggerTestimonials = () => {
         const card = document.createElement('div');
         card.innerHTML = `
                 <span class="stagger-corner-line"></span>
-                <img src="${item.imgSrc}" alt="${item.by.split(',')[0]}" class="stagger-avatar">
                 <h3 class="stagger-quote">"${item.testimonial}"</h3>
                 <p class="stagger-author">- ${item.by.replace('Linecraft.ai', 'Linecraft')}</p>
             `;
@@ -941,54 +1025,319 @@ document.addEventListener('DOMContentLoaded', () => {
     initSolutionsMatrix();
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    initRoiCalculator();
+});
+
 // ==========================================
-// Interactive Module: ROI Calculator Model
+// Macro Product Tabs (Home Page)
 // ==========================================
-const initRoiCalculator = () => {
-    const sliderRevenue = document.getElementById('input-revenue');
-    const sliderOee = document.getElementById('input-oee');
+const initMainProductTabs = () => {
+    const tabBtns = document.querySelectorAll('.p-tab-btn');
+    const tabPanes = document.querySelectorAll('.p-tab-pane');
 
-    const displayRevenue = document.getElementById('val-revenue');
-    const displayOee = document.getElementById('val-oee');
+    if (!tabBtns.length || !tabPanes.length) return;
 
-    const calcLoss = document.getElementById('calc-loss');
-    const calcRecovery = document.getElementById('calc-recovery');
-    const calcPayback = document.getElementById('calc-payback');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active classes
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabPanes.forEach(p => p.classList.remove('active'));
 
-    if (!sliderRevenue || !sliderOee) return;
+            // Add active to clicked button
+            btn.classList.add('active');
 
-    const recalculateROI = () => {
-        const revenue = parseInt(sliderRevenue.value, 10) * 1000000; // Multiply to true base millions
-        const baselineOee = parseInt(sliderOee.value, 10) / 100;
+            // Find matching pane and activate
+            const targetId = btn.getAttribute('data-target');
+            const targetPane = document.getElementById(targetId);
 
-        // Mathematical Logic:
-        // 1. Estimate uncaptured revenue potential based on OEE deficit from theoretical max (95%)
-        const uncapturedPotential = revenue * (0.95 - baselineOee) * 0.25; // Weighted structural loss factor
-
-        // 2. Conservative platform optimization target (+5.5% efficiency capture)
-        const projectedRecovery = revenue * 0.055 * (1 - baselineOee + 0.1);
-
-        // 3. Dynamic payback period slider scaling (Lower OEE = faster deployment value recovery)
-        const paybackMonths = Math.max(2.4, (baselineOee * 7.5)).toFixed(1);
-
-        // Update Input Row Indicators
-        displayRevenue.textContent = `$${sliderRevenue.value}M`;
-        displayOee.textContent = `${sliderOee.value}%`;
-
-        // Format numbers to clean local strings cleanly
-        calcLoss.textContent = `$${Math.round(uncapturedPotential).toLocaleString()}`;
-        calcRecovery.textContent = `$${Math.round(projectedRecovery).toLocaleString()}`;
-        calcPayback.textContent = `${paybackMonths} Months`;
-    };
-
-    // Standard slider input event bindings
-    sliderRevenue.addEventListener('input', recalculateROI);
-    sliderOee.addEventListener('input', recalculateROI);
-
-    // Run initial configuration computation loop
-    recalculateROI();
+            if (targetPane) {
+                targetPane.classList.add('active');
+            }
+        });
+    });
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    initRoiCalculator();
+    initMainProductTabs();
+});
+
+// ==========================================
+// Ikshana High-Fidelity Processing Dashboard Runtime
+// ==========================================
+const initIkshanaLiveEngine = () => {
+    // Left Metrics Elements
+    const elementFulfillment = document.getElementById('live-fulfillment');
+    const elementFulfillmentTrend = document.getElementById('live-fulfillment-trend');
+    const elementThroughput = document.getElementById('live-throughput');
+    const elementAccuracy = document.getElementById('live-accuracy');
+    const elementDockCycle = document.getElementById('live-dockcycle');
+    const sparkbars = document.querySelectorAll('#live-sparkbars span');
+
+    // Right Analytics Elements
+    const gaugeElement = document.getElementById('live-gauge-element');
+    const gaugeText = document.getElementById('live-gauge-text');
+    const lostOrdersText = document.getElementById('live-lost-orders');
+    const delayedOrdersText = document.getElementById('live-delayed-orders');
+    const onTrackOrdersText = document.getElementById('live-ontrack-orders');
+    const distributionBar = document.getElementById('live-distribution-bar');
+    const distVal1 = document.getElementById('dist-val-1');
+    const distVal2 = document.getElementById('dist-val-2');
+    const distVal3 = document.getElementById('dist-val-3');
+
+    // Timeline Barcode & Header indicator
+    const barcodeStream = document.getElementById('barcode-stream');
+    const syncIndicator = document.getElementById('live-sync-indicator');
+
+    if (!elementFulfillment || !barcodeStream) return;
+
+    let baseThroughput = 18450;
+    let baseLostOrders = 2184;
+    let baseDelayedOrders = 3672;
+    let baseOnTrackOrders = 35438;
+    let secondsSinceSync = 0;
+
+    // A. Rebuild the color spectrum visualization bar inside the container frame
+    const refreshTimelineStrip = () => {
+        const structuralSlices = ['#06b6d4', '#06b6d4', '#f43f5e', '#0ea5e9', '#f97316', '#e2e8f0'];
+        let streamCollection = '';
+        for (let i = 0; i < 60; i++) {
+            const hexColor = structuralSlices[Math.floor(Math.random() * structuralSlices.length)];
+            const spanWeight = Math.floor(Math.random() * 3) + 1;
+            streamCollection += `<span style="flex: ${spanWeight}; background: ${hexColor}; height: 100%; border-right: 1px solid rgba(255,255,255,0.2)"></span>`;
+        }
+        barcodeStream.innerHTML = streamCollection;
+    };
+
+    // B. Main telemetry engine calculator loop execution step
+    const performLiveTelemeterStep = () => {
+        secondsSinceSync = 0;
+        syncIndicator.textContent = "Last Sync: Just Now";
+
+        // 1. Roll metrics float variance (Fulfillment range 95.8% - 96.9%)
+        const randomFulfillment = (95.8 + Math.random() * 1.1).toFixed(1);
+        elementFulfillment.textContent = `${randomFulfillment}%`;
+        elementFulfillmentTrend.textContent = Math.random() > 0.4 ? "▲ 2.9%" : "▲ 2.5%";
+
+        // 2. Increment throughput metrics logically
+        baseThroughput += Math.floor(Math.random() * 4) + 1;
+        elementThroughput.textContent = baseThroughput.toLocaleString();
+
+        // 3. Roll minor variations to auxiliary stats
+        elementAccuracy.textContent = (98.9 + Math.random() * 0.3).toFixed(1) + "%";
+        const randomMinutes = Math.floor(Math.random() * 8) + 10;
+        elementDockCycle.textContent = `2h ${randomMinutes}m`;
+
+        // 4. Transform Spark charts heights randomly
+        sparkbars.forEach(bar => {
+            bar.style.height = `${Math.floor(Math.random() * 70) + 25}%`;
+        });
+
+        // 5. Mutate node system connection weights duration indicators
+        document.getElementById('duration-01-02').textContent = `00:18:${Math.floor(Math.random() * 40) + 10}`;
+        document.getElementById('duration-02-03').textContent = `00:12:${Math.floor(Math.random() * 30) + 15}`;
+        document.getElementById('duration-03-04').textContent = `00:24:${Math.floor(Math.random() * 50) + 10}`;
+        document.getElementById('duration-07-08').textContent = `00:11:${Math.floor(Math.random() * 25) + 20}`;
+
+        // 6. Mutate machine state blocks dynamically (Altering node classes safely)
+        const node11 = document.getElementById('node-11');
+        if (Math.random() > 0.5) {
+            node11.className = "node-block status-delay";
+        } else {
+            node11.className = "node-block status-normal";
+        }
+
+        // 7. Calculate Right Gauge positions and impacts
+        const coreImpactFactor = -11.0 - (Math.random() * 3.5);
+        gaugeText.textContent = `${coreImpactFactor.toFixed(1)}%`;
+
+        // Gauge angle translation (maps data metrics logically to visual rotation arcs)
+        const targetRotationAngle = Math.abs(coreImpactFactor) * 5.5;
+        gaugeElement.style.setProperty('--gauge-rotation', `${targetRotationAngle}deg`);
+
+        // Step update global totals
+        baseLostOrders += Math.random() > 0.7 ? 1 : 0;
+        baseDelayedOrders += Math.random() > 0.5 ? 1 : 0;
+        baseOnTrackOrders += Math.floor(Math.random() * 3) + 1;
+
+        lostOrdersText.textContent = baseLostOrders.toLocaleString();
+        delayedOrdersText.textContent = baseDelayedOrders.toLocaleString();
+        onTrackOrdersText.textContent = baseOnTrackOrders.toLocaleString();
+
+        // 8. Rebalance Stack distribution proportions variables
+        const putawayPct = Math.floor(Math.random() * 6) + 28; // 28-34
+        const pickingPct = Math.floor(Math.random() * 4) + 26;  // 26-30
+        const loadingPct = Math.floor(Math.random() * 4) + 16;  // 16-20
+        const balancePct = 100 - (putawayPct + pickingPct + loadingPct);
+
+        distVal1.textContent = `${putawayPct}%`;
+        distVal2.textContent = `${pickingPct}%`;
+        distVal3.textContent = `${loadingPct}%`;
+
+        const childSlices = distributionBar.querySelectorAll('span');
+        if (childSlices.length === 4) {
+            childSlices[0].style.width = `${putawayPct}%`;
+            childSlices[1].style.width = `${pickingPct}%`;
+            childSlices[2].style.width = `${loadingPct}%`;
+            childSlices[3].style.width = `${balancePct}%`;
+        }
+
+        // Refresh pipeline barcode blocks visual
+        refreshTimelineStrip();
+    };
+
+    // Initialize layout elements
+    refreshTimelineStrip();
+    performLiveTelemeterStep();
+
+    // Secondary micro-timer loop tracking timeline indicator age strings
+    setInterval(() => {
+        secondsSinceSync++;
+        syncIndicator.textContent = `Last Sync: ${secondsSinceSync}s ago`;
+    }, 1000);
+
+    // Primary loop engine cycle activation link execution loops
+    setInterval(performLiveTelemeterStep, 2000);
+};
+
+// Bind to general initialization loops
+document.addEventListener('DOMContentLoaded', () => {
+    initIkshanaLiveEngine();
+});
+
+// ==========================================
+// Rishi Industrial RAG Retrieval Pipeline Simulation
+// ==========================================
+const initRishiRagEngine = () => {
+    const inputMain = document.getElementById('rag-chat-input');
+    const inputFloating = document.getElementById('rag-floating-input');
+    const submitTrigger = document.getElementById('rag-submit-trigger');
+    const samplePills = document.querySelectorAll('.rag-sample-pill');
+
+    const homeScreen = document.getElementById('rag-home-screen');
+    const chatScreen = document.getElementById('rag-chat-screen');
+    const chatHistory = document.getElementById('rag-chat-history');
+
+    if (!inputMain || !chatHistory) return;
+
+    // Factual RAG data response dictionary matrix mapped to EXACT preset keys
+    const groundedKnowledgeBase = {
+        "torque": {
+            processing: "Scanning vector layers inside O&M-Manual-Spindle.pdf...",
+            answer: "According to Section 4.12 (Spindle Maintenance), the primary spindle main cylinder locknut requires an exact installation seating torque value of <strong>245 Nm (±10 Nm)</strong>. Thread lubrication grade ISO-VG-32 must be lightly applied prior to executing tool validation sequences.",
+            source: "O&M-Manual-Spindle.pdf • Page 142"
+        },
+        "pneumatic": {
+            processing: "Parsing multi-layer structural geometries inside Pneumatic-Schematic-Line3.dwg...",
+            answer: "The pneumatic thresholds documented on Layer 3 of the schematic index show an operating pressure range constraint of <strong>5.8 Bar to 6.4 Bar</strong> for Station 4 cells. System pressure drops below 5.5 Bar will cause standard PLC cycle faults.",
+            source: "Pneumatic-Schematic-Line3.dwg • Node-Layer 3"
+        },
+        "safety": {
+            processing: "Cross-referencing parameters inside SOP-Changeover-v2.docx...",
+            answer: "If tool verification validation errors trigger during midnight calibration phases, safety protocols dictate an immediate line hard-halt. Operators must manually reference structural alignment alignment indicators in Step 3b before shifting back to Auto lines.",
+            source: "SOP-Changeover-v2.docx • Section 7"
+        }
+    };
+
+    const processRagQuery = (queryText) => {
+        if (!queryText.trim()) return;
+
+        // Hide landing canvas view, activate chat layout viewport
+        homeScreen.style.display = 'none';
+        chatScreen.style.display = 'flex';
+
+        // 1. Append User Bubble element
+        const userBubble = document.createElement('div');
+        userBubble.className = 'r-bubble user';
+        userBubble.textContent = queryText;
+        chatHistory.appendChild(userBubble);
+
+        // Clear entry variables strings
+        inputMain.value = '';
+        inputFloating.value = '';
+
+        // 2. Strict Router Logic: Differentiate exact presets from arbitrary entries
+        const normalizedText = queryText.toLowerCase();
+        let matchedData = null;
+
+        if (normalizedText.includes('torque') || normalizedText.includes('locknut')) {
+            matchedData = groundedKnowledgeBase.torque;
+        } else if (normalizedText.includes('pneumatic') || normalizedText.includes('pressure') || normalizedText.includes('dwg')) {
+            matchedData = groundedKnowledgeBase.pneumatic;
+        } else if (normalizedText.includes('safety') || normalizedText.includes('changeover')) {
+            matchedData = groundedKnowledgeBase.safety;
+        }
+
+        // 3. Append temporary vector embedding lookup animation loop
+        const processingBubble = document.createElement('div');
+        processingBubble.className = 'r-bubble ai';
+        processingBubble.style.opacity = '0.7';
+
+        const loadingMessage = matchedData
+            ? matchedData.processing
+            : `Generating embeddings and searching cross-document vectors for: "${queryText}"...`;
+
+        processingBubble.innerHTML = `
+            <div class="rag-processing-msg">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="animation: scrollLeft 1s linear infinite"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line></svg>
+                ${loadingMessage}
+            </div>
+        `;
+        chatHistory.appendChild(processingBubble);
+        chatScreen.scrollTop = chatScreen.scrollHeight;
+
+        // 4. Resolve the query path cleanly
+        setTimeout(() => {
+            processingBubble.remove();
+
+            const responseBubble = document.createElement('div');
+            responseBubble.className = 'r-bubble ai';
+
+            if (matchedData) {
+                // Return explicit grounded document answer
+                responseBubble.innerHTML = `
+                    <div class="ai-title">
+                        <img src="./assets/images/rishi-product-logo.png" alt="Rishi logo">
+                    </div>
+                    <p>${matchedData.answer}</p>
+                    <span class="rag-citation-badge" title="Grounded reference verification source file location link">${matchedData.source}</span>
+                `;
+            } else {
+                // Return clean, realistic enterprise fallback error for custom typing scenarios
+                responseBubble.innerHTML = `
+                    <div class="ai-title">
+                        <img src="./assets/images/rishi-product-logo.png" alt="Rishi logo">
+                    </div>
+                    <p>I recognized your custom query regarding this asset, but to extract those parameters, Rishi requires an active data stream or document directory synchronization connection.</p>
+                    <a href="mailto:swaruph@linecraft.ai" class="r-waitlist-btn">Connect with us to get started</a>
+                `;
+            }
+
+            chatHistory.appendChild(responseBubble);
+            chatScreen.scrollTop = chatScreen.scrollHeight;
+        }, 1300); // 1.3s delay makes vector-scanning feel highly analytical and deep
+    };
+
+    // Form submission action triggers
+    submitTrigger.addEventListener('click', () => processRagQuery(inputMain.value));
+
+    inputMain.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') processRagQuery(inputMain.value);
+    });
+
+    inputFloating.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') processRagQuery(inputFloating.value);
+    });
+
+    // Sample question pill selection handlers
+    samplePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            processRagQuery(pill.textContent);
+        });
+    });
+};
+
+// Bind execution flow logic safely to global engine lifecycle
+document.addEventListener('DOMContentLoaded', () => {
+    initRishiRagEngine();
 });
