@@ -230,6 +230,83 @@
                     and work on them selectively, this process can become manageable.
                 </p>
 
+                <h2>What causes the "Transient Bottlenecks"?</h2>
+                
+                <p>There are various use cases in practice, which although might happen in 5-10% of the cases of cycles on each asset, their cumulative impact in the line performance can be devastating. Only a few common examples are captured below:</p>
+
+                <div style="display: grid; gap: 2rem; margin: 2rem 0;">
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: #db6ccc; margin-bottom: 0.75rem;">01 &mdash; Effect of cycle time variance</h3>
+                        <p>90% of cycles are happening within cycle time - even faster than cycle time, but 10% of the cycles take slightly longer due to some cycle time elements – like manual actions, readjustment of the part position, part cleaning/verification tasks, replacing defecting part, etc. In this case, the average cycle time may be within the required cycle time, but the 10% cycles which exceeded the cycle time led to other assets being blocked and starved for the exceeded time – creating a multiplicative slowdown effect on the production.</p>
+                    </div>
+
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: #db6ccc; margin-bottom: 0.75rem;">02 &mdash; Effect of acyclic operational requirements</h3>
+                        <p>Some periodic operational requirements periodically (like bin/trolley exchange, calibration verification, tool change, SPC, PM tasks like machine and chip cleaning) cause higher time repeatedly after a few cycles. The machine itself might have its production rate compensated for these losses, but for the line, the faster production rate only results in idle time for the machine, but slower time causes other assets to be blocked or starved.</p>
+                    </div>
+
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: #db6ccc; margin-bottom: 0.75rem;">03 &mdash; Effect of line operation requirements & constraints</h3>
+                        <p>Practical considerations (like shift changes, setup changes, operator breaks, and material logistics delays) cause loss of cycle time at the boundaries of these actions – and the performance effect cascades in the serial lines until again a "rhythm" of production rate is reestablished.</p>
+                    </div>
+
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: #db6ccc; margin-bottom: 0.75rem;">04 &mdash; Effect of interactions between assets, flow path disturbances</h3>
+                        <p>Disturbances in the flow path create transient bottlenecks – including interface conditions, interlocks, and waits between interacting assets like machines & the transport systems, different paths caused by merges & diverts by series parallel path combinations, or rework loops.</p>
+                    </div>
+
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: #db6ccc; margin-bottom: 0.75rem;">05 &mdash; Effect of micro-interruptions/stoppages</h3>
+                        <p>When a serial production line has multiple unstable processes or assets which cause micro-stoppages, their combined effect on the line flow cascades, causing a significant impact on the line performance.</p>
+                    </div>
+                </div>
+
+                <h2>The new approach to Bottleneck analysis – using Linecraft AI</h2>
+
+                <p>Industry 4.0 tools have emerged to help solve such problems that were previously thought unsolvable. These tools are based upon the analysis of a large volume of data over a large period of time, eliminating the limitations of not having detailed-enough information and not enough time of information.</p>
+
+                <p>The most logical solution for identifying bottleneck is to monitor the "flow."</p>
+
+                <p>Structural bottlenecks in the manufacturing process will cause low flow throughout the line, but transient bottlenecks will cause dynamic increases and decreases in the flow at different sections of the line.</p>
+
+                <p>Industry 4.0 tools enable this very analysis, providing a direct view into both types of bottlenecks in the manufacturing operations.</p>
+
+                <p>Linecraft AI is one such analysis system that has a unique algorithm which is able to distinguish the times attributable to an asset's own operation and the time loss caused by the effects of "external" factors – not intrinsically a part of the asset operation.
+                This enables the "flow" through the assets to be modeled by "waits" caused in the asset and form patterns over larger periods of analysis for:</p>
+
+                <div style="background: #f8fafc; border-left: 4px solid #db6ccc; padding: 1.5rem; margin: 1.5rem 0; border-radius: 4px;">
+                    <h4 style="color: #db6ccc; margin-bottom: 0.75rem;">Structural Bottlenecks</h4>
+                    <p style="margin: 0;">Specific assets are always the bottlenecks in a manufacturing process– this might be due to the asset's own issues like high cycle times or low availability.</p>
+                </div>
+
+                <div style="background: #f8fafc; border-left: 4px solid #db6ccc; padding: 1.5rem; margin: 1.5rem 0; border-radius: 4px;">
+                    <h4 style="color: #db6ccc; margin-bottom: 0.75rem;">Transient Bottlenecks</h4>
+                    <p style="margin: 0;">Specific assets or cells become bottlenecks in a manufacturing process intermittently. The transient bottlenecks are then prioritized by impact & frequency to determine opportunities for improvement.</p>
+                </div>
+
+                <p>Structural bottlenecks can be eliminated through asset level optimization of the issues – whether due to cycle time by optimization, or availability by pareto analysis of losses, and elimination of the root causes of the specific reliability issues.</p>
+
+                <p>For Transient bottlenecks, the main causes need to be found.</p>
+
+                <p>Linecraft analysis allows high impact and high frequency issues, enabling manufacturers to identify transient bottlenecks quicker than ever. Once identified, the improvement approaches can then be:</p>
+
+                <div style="display: grid; gap: 1.5rem; margin: 1.5rem 0;">
+                    <div>
+                        <h4 style="font-size: 1rem; color: #db6ccc; margin-bottom: 0.5rem;">01 — Improved operating patterns</h4>
+                        <p style="margin: 0;">Preparation, planning and setup improvements for the shift, setup, material changes, etc.</p>
+                    </div>
+
+                    <div>
+                        <h4 style="font-size: 1rem; color: #db6ccc; margin-bottom: 0.5rem;">02 — Improvement of equipment/interface design</h4>
+                        <p style="margin: 0;">Remove losses in interactions/flow disturbances.</p>
+                    </div>
+
+                    <div>
+                        <h4 style="font-size: 1rem; color: #db6ccc; margin-bottom: 0.5rem;">03 — Buffering the cells</h4>
+                        <p style="margin: 0;">Adding buffers to isolate effects of acyclic operations / beyond solution instability issues.</p>
+                    </div>
+                </div>
+
                 <p>Finally, creating buffers to isolate the effects of such losses from 
                     serial production ahs its own limitations - it bloats up work-in-progress causing 
                     financial loss, consumes space, causing capital loss, issues remain hidden longer - 
