@@ -3003,9 +3003,9 @@ body {
 
 /* Article Hero Image */
 .article-hero-img-container {
-  max-width: 1200px;
   margin: 0 auto 4rem auto;
   padding: 0 2rem;
+  width: 60%;
 }
 
 .a-hero-img {
