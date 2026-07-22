@@ -284,7 +284,7 @@ const initRishiBot = () => {
             processing: "Running a Pareto sorting loop on recent asset alarm registers...",
             answer: "Here are the top 3 faults with the highest accumulated downtime across your line:<br><br>1. **Fault L2-402 (STN_0020):** E-Stop Interlock Loop Disconnect — *24 mins total downtime*.<br>2. **Fault L1-108 (STN_0050):** Low Hydraulic Fluid Level Warning — *18 mins total downtime*.<br>3. **Fault L2-711 (STN_0080):** Servo Indexer Overcurrent Trip — *14 mins total downtime*."
         },
-        
+
         // --- Performance Category ---
         "performance rca": {
             processing: "Evaluating sub-second PLC cycle timers to map performance degradation...",
@@ -298,7 +298,7 @@ const initRishiBot = () => {
             processing: "Parsing index counters across all line stations...",
             answer: "The top 3 assets recording the highest completed operational cycles for the current period are:<br><br>1. **STN_0010 (Receiving Feed):** 4,210 verified cycles.<br>2. **STN_0030 (Fastening Base):** 4,188 verified cycles.<br>3. **STN_0070 (Vision Inspection):** 4,180 verified cycles."
         },
-        
+
         // --- Quality Category ---
         "quality rca": {
             processing: "Extracting parameter stamps and cross-referencing reject limits...",
@@ -348,9 +348,9 @@ const initRishiBot = () => {
         const processingBubble = document.createElement('div');
         processingBubble.className = 'r-bubble ai';
         processingBubble.style.opacity = '0.7';
-        
-        const loadingMessage = matchedPayload 
-            ? matchedPayload.processing 
+
+        const loadingMessage = matchedPayload
+            ? matchedPayload.processing
             : `Connecting to factory data registers to extract metrics for: "${text}"...`;
 
         processingBubble.innerHTML = `
@@ -1340,4 +1340,65 @@ const initRishiRagEngine = () => {
 // Bind execution flow logic safely to global engine lifecycle
 document.addEventListener('DOMContentLoaded', () => {
     initRishiRagEngine();
+});
+
+// ==========================================
+// Article Table of Contents ScrollSpy & Click Handler
+// ==========================================
+const initArticleTocSpy = () => {
+    const tocLinks = document.querySelectorAll('.a-toc-list .toc-link');
+    if (!tocLinks.length) return;
+
+    // Collect all targets corresponding to TOC href anchors (#section-1, #section-2, etc.)
+    const targets = [];
+    tocLinks.forEach(link => {
+        const id = link.getAttribute('href');
+        if (id && id.startsWith('#')) {
+            const targetEl = document.querySelector(id);
+            if (targetEl) targets.push(targetEl);
+        }
+    });
+
+    if (!targets.length) return;
+
+    // Function to set the active link
+    const setActiveLink = (id) => {
+        tocLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    };
+
+    // 1. Click Listener for instant active state update
+    tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href').replace('#', '');
+            setActiveLink(targetId);
+        });
+    });
+
+    // 2. IntersectionObserver to detect currently visible section while scrolling
+    const observerOptions = {
+        root: null,
+        rootMargin: '-100px 0px -60% 0px', // Trigger near top portion of viewport
+        threshold: 0
+    };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+            }
+        });
+    }, observerOptions);
+
+    targets.forEach(target => sectionObserver.observe(target));
+};
+
+// Initialize on DOM load
+document.addEventListener('DOMContentLoaded', () => {
+    initArticleTocSpy();
 });

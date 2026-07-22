@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry 4.0 Shifts in Indian Manufacturing | Linecraft AI</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <!-- Reading Progress Bar Framework -->
+    <div class="reading-progress-container">
+        <div class="reading-progress-bar" id="reading-progress"></div>
+    </div>
+
+    <!-- Solid Navbar Context -->
+    <nav class="navbar solid-nav">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img class="logo" src="../assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+            </a>
+        </div>
+        <div class="back-to-blog">
+            <a href="../blog.html">&larr; Back to Blogs</a>
+        </div>
+        <button class="desktop-cta">
+            <a style="color: whitesmoke;" href="mailto:swaruph@linecraft.ai">Consult an Expert</a>
+        </button>
+    </nav>
+
+    <!-- Header Block -->
+    <header class="article-header">
+        <div class="article-container">
+            <div class="a-meta reveal-up">
+                <span class="meta-dot">&bull;</span>
+                <span>July 9, 2026</span>
+                <span class="meta-dot">&bull;</span>
+                <span>9 min read</span>
+            </div>
+            <h1 class="a-title reveal-up" style="transition-delay: 100ms;">Driving Throughput Improvements in Modern Flexible Manufacturing with Industrial IoT</h1>
+
+            <div class="a-author-block reveal-up" style="transition-delay: 200ms;">
+                <div class="a-author-info">
+                    <span class="a-author-name">Nikhil C V</span>
+                    <span class="a-author-role">Head of Customer Success, Wipro Linecraft AI</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="article-hero-img-container reveal-up" style="transition-delay: 300ms;">
+        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1600&q=80"
+            alt="Automated Manufacturing Infrastructure" class="a-hero-img">
+    </div>
+
+    <!-- Content Split Layout Grid -->
+    <main class="article-body-section">
+        <div class="article-layout-grid">
+
+            <!-- Sticky Table of Contents Sidebar Layout -->
+            <aside class="a-toc-sidebar hidden-mobile">
+                <div class="a-toc-sticky">
+                    <h4 class="a-toc-title">In this article</h4>
+                    <ul class="a-toc-list">
+                        <li><a href="#section-1" class="toc-link active">Executive Summary</a></li>
+                        <li><a href="#section-2" class="toc-link">Introduction</a></li>
+                        <li><a href="#section-3" class="toc-link">Problem Statement</a></li>
+                        <li><a href="#section-4" class="toc-link">Implementation</a></li>
+                        <li><a href="#section-5" class="toc-link">Data-Driven Approach to Bottleneck Identification</a></li>
+                        <li><a href="#section-6" class="toc-link">Results and Benefits</a></li>
+                        <li><a href="#section-7" class="toc-link">Challenges and Lessons Learned</a></li>
+                        <li><a href="#section-8" class="toc-link">Conclusion and Future Outlook</a></li>
+                        <li><a href="#author-bio" class="toc-link">About the Author</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content Container -->
+            <article class="a-content">
+
+                <h2 id="section-1">Executive Summary</h2>
+
+                <p>The Linecraft product was deployed on a complex Battery Assembly line at a leading North American automotive
+                    manufacturer. The line featured manual, semi-automatic, and robotic stations with Automated Guided Vehicles (AGVs),
+                    presenting unique throughput challenges due to its flexibility and multiple part variants.
+
+                    <br><br>
+                
+                    Previous productivity improvement efforts plateaued due to limited visibility into true bottlenecks and flow
+                    disruptions
+                </p>
+
+                <h3>Key outcomes within the first 4 months of deployment include</h3>
+                <ul>
+                    <li>Identified bottlenecks across manual and automatic stations using flow-based analysis beyond conventional station-based methods.</li>
+                    <li>Achieved a 20% improvement in throughput, increasing weekly average Jobs Per Hour (JPH) by approximately 4.</li>
+                    <li>Raised daily maximum JPH from 18 to 27 (a 33% increase).</li>
+                    <li>Improved Overall Equipment Efficiency (OEE) from 57% to 72%.</li>
+                    <li>Resolved AGV transfer delays affecting flow in specific areas.</li>
+                    <li>Uncovered production drops tied to specific days and times, enabling optimized scheduling and identified targeted operator training opportunities</li>
+                    <li>Enabled consistent weekly reviews and cross-functional corrective actions.</li>
+                </ul> <br>
+                <h3>Summary of outcomes:</h3>
+                <p>
+                    <strong>Strategic value</strong><br>
+                    This data-driven approach fostered collaboration between plant and central teams, validated and improved existing
+                    Business Intelligence (BI) configurations, and established a scalable, continuous improvement model applicable to
+                    other complex manufacturing lines. It also brought to light the lag in effectiveness of conventional systems that
+                    rely on the line integrators programming to correctly report the data being captured especially for ramp up line,
+                    where their focus is proving their equipment and might not report the correct data initially.
+                </p>
+                
+                <h2 id="section-2">Introduction</h2>
+                <p>
+                    The Battery Assembly Line is part of a leading automotive manufacturing plant in North America. It consists of
+                    about60 assembly stations combining manual assembly, semi-automatic processes, and robotic automation. AGVs support
+                    the line by transporting battery assemblies, enabling process flexibility via multiple paths and sequences to
+                    accommodate various part variants and production mix.
+                    <br><br>
+                    While this flexibility and advanced automation allow scalable production, it also introduces increased complexity in
+                    identifying which issues truly impact throughput. Prior to deploying the Linecraft product, the team faced these
+                    challenges firsthand. Multiple, often unrelated issues were addressed without achieving commensurate throughput
+                    gains at the line end. Traditional systems and manual analysis could not clearly distinguish flow-related
+                    bottlenecks from station-level inefficiencies, leading to scattered improvement efforts lacking measurable results.
+                    <br><br>
+                    The Linecraft product was implemented to bring data-driven clarity by providing actionable insights focused on
+                    throughput-impacting bottlenecks using advanced line-wide flow analysis
+                </p>
+
+                <h2 id="section-3">Problem Statement</h2>
+                
+                <p>The manufacturing line was facing significant throughput challenges driven by a combination of operational
+                    inefficiencies. Cycle time variations and over-cycling at multiple stations caused frequent slowdowns, while the
+                    existing bottleneck detection tools—focused narrowly on station-level analysis—failed to uncover the broader
+                    flow-related issues affecting end-to-end performance.
+                
+                    <br><br>
+
+                    As a result, improvement efforts were often misdirected toward non-critical stations, yielding only marginal
+                    benefits. Hidden constraints, such as AGV transfer delays, further compounded the inefficiencies. In addition,
+                    variability across days and shifts created planning difficulties and made it harder to maintain consistent output.
+
+                    <br><br>
+                    <p><strong>Impact Statement: </strong><br>
+                        Together, these issues create a fragmented view of performance, where localized fixes fail to resolve systemic
+                        bottlenecks. The inability to see and manage line-wide flow leads to persistent inefficiencies, reduced
+                        productivity, and higher operational costs. Moreover, variability in performance erodes predictability, complicating
+                        planning and limiting the organization’s ability to meet demand reliably.
+                    </p>
+                </p>
+                
+                <h2 id="section-4">IIoT Solution Overview</h2>
+                
+            <p>The Linecraft product leverages industrial IoT technology to capture detailed operational data from across the
+                Battery Assembly line. Here is a simplified version of the architecture and data flow:
+                
+                <br><br>
+            
+                Edge devices deployed on the line collect sensor-actuator level data from controllers to build a model of the
+                stations and line operations within the product ecosystem without requiring any logic implementations on the
+                machines and down times related to it which is very typical with other IOT / BI solutions.
+            
+                <br><br>
+
+                This digital model enables deep analysis of part flow dynamics and identification of throughput-impacting factors
+                beyond simple station-level metrics. The images below explain the difference between the station based evaluation
+                versus the flow based evaluation which is the additional capability in the Linecraft product.
+            
+                <br><br>
+            
+                Line flow analysis evaluates the flow of parts on the line to identify bottlenecks that are dynamic in nature
+                occurring due to operational changes and might not reflect in the asset-based evaluation
+            
+                <br><br>
+
+                A few examples of these</p>
+
+                <ul>
+                    <li>Frequent small interruptions (like minor faults reset) – don’t show up as high availability loss, but affects
+                        flow</li>
+                    <li>Raised daily maximum JPH from 18 to 27 (a 33% increase).</li>
+                    <li>Spread of cycle times – although average cycle time is within target <br>
+                        <ul>
+                            <li>Part or Shift change over</li>
+                            <li>Variations due to manual operations</li>
+                            <li>Special flows / sequences that get triggered periodically (QC check, calibration cycles, buffer modes
+                                etc)</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <br>
+
+                <p>The analytics platform highlights flow-related bottlenecks by aggregating and correlating data across stations and
+                    transfer points, including AGV operations, providing prioritized actionable insights.
+                <br><br>
+                    Visualization dashboards provide shift-wise, station-wise, and time-based operational views to support continuous
+                    improvement.</p>
+
+                <h2 id="section-5">Implementation</h2>
+                <p>
+                    Linecraft deployment enabled data collection and analytics consumption. The data and impact presented here focus on
+                    the initial 4 months post deployment to understand the immediate improvement seen.
+                    <br><br>
+                    Multiple stations, spanning both manual and automatic operations, were identified as bottlenecks. These were
+                    addressed through process optimization, operator training, and automation tuning.
+                    <br><br>
+                    Weekly collaborative sessions with plant and central teams reviewed bottleneck reports and defined corrective
+                    actions.
+                    <br><br>
+                    Insights from the Linecraft product validated and helped correct BI system bottleneck configurations, improving
+                    future detection accuracy.
+                    <br><br>
+                    AGV transfer delays and production drops at specific days and times were identified, informing operational changes
+                    and production schedule optimization.
+                </p>
+
+                <h2 id="section-6">Data-Driven Approach to Bottleneck Identification</h2>
+                <p>Unlike traditional station-level metrics, the Linecraft product’s bottleneck feature analyzes flow at the edge of
+                    each process on the line, enabling identification of priority stations impacting overall throughput independent of
+                    their station metrics alone.
+                    <br><br>
+                    For example, certain stations previously ranked low by customer’s existing BI system were flagged as critical
+                    bottlenecks impacting flow by the Linecraft product’s advanced analysis (See image for comparative examples).
+                    <br><br>
+                
+                    The image above shows cycle time spread for one of the top bottleneck assembly stations with different colors
+                    representing cycle time for different part variants.
+                    <br><br>
+                    The difference between the 2 images shows the before and after improvement in the stations efficiency once it was
+                    identified as bottleneck in Linecraft product and worked on for improvement.
+                    <br><br>
+                
+                    The image above shows a pattern with the cycle time variation on the assembly station repeating in certain shifts.
+                    This helped identify training opportunities for operator in one shift to match the process of the operator in the
+                    other shift to improve efficiency.
+                    <br><br>
+                
+                    The image above explains the difference between level of granularity at which data can be analyzed in BI system
+                    versus available in the Linecraft IOT product, which helps provide the actionable insight to improve efficiency on
+                    stations as seen in the previous examples.
+                </p>
+
+                <h2 id="section-7">Results and Benefits</h2>
+                <p>The production trend graph above shows comparison with a downstream line clearlydemonstrating the impact of the IIOT
+                    data driven approach on this line.
+                </p>
+
+                <h2 id="section-8">Challenges and Lessons Learned</h2>
+                <p>Initial skepticism regarding new bottleneck rankings compared to legacy BI system data required side-by-side data
+                    validation, which convinced stakeholders of the solution’s value.
+                    <br><br>
+                    Sustained collaboration between plant and central teams was vital for continuous momentum.
+                    <br><br>
+                    Rapid translation of data insights into operational actions was key to maximizing improvement impact.</p>
+
+
+                <h2 id="section-9">Conclusion and Fusion Outlook</h2>
+                <p>
+                    The initial 4-month deployment of the Linecraft product successfully improved throughput and OEE on the Battery
+                    Assembly line by delivering clear, real-time insights into bottlenecks affecting flow and throughput.
+                    <br><br>
+                    With ongoing collaborative review and an expanding data-driven culture, the approach is positioned for sustained
+                    continuous improvement to accelerate ramp-up efficiency and capacity attainment. This approach has been so far
+                    successfully adopted on 10 different lines with this customer across North America and Europe to help improve
+                    productivity. The impact was especially higher with reducing ramp up timeline for new, retool or lines being
+                    relocated.
+                    <br><br>
+                    This clearly demonstrates effective usage of data collected from the line to analyze and improve the throughput
+                    efficiency of the line.
+                </p>
+                
+                <!-- Author Spotlight Panel -->
+                <hr style="border: 0; border-top: 1px solid var(--light-gray); margin: 3rem 0;">
+                <div id="author-bio" class="a-cta-box"
+                    style="text-align: left; background: #f8fafc; border: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: 0.5rem; color: var(--primary-text);">About the Author</h3>
+                    <h4 style="font-size: 1.1rem; color: #8a6cdb; margin-bottom: 1rem;">Nikhil C V</h4>
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: var(--secondary-text); margin-bottom: 0;">
+                        With 18 years of experience spanning Industrial Automation, Robotics, Industry 4.0, and Supply Chain Technology,
+                        Nikhil leads Customer Success at Wipro Linecraft AI.
+                        <br><br>
+                        Starting as a controls programmer, he has delivered 50+ projects across India, USA, Canada, and Mexico, with deep
+                        expertise in design, installation, and program management.
+                        <br><br>
+                        As co-founder of a supply chain tech startup, Nikhil led development of an award-winning product recognized by the
+                        Indian Institute of Material Management and a Fortune 500 company. This technical and entrepreneurial background
+                        uniquely positions him to drive customer success at Linecraft AI.
+                    </p>
+                </div>
+                
+                <!-- Strategic Bottom Call to Action Box -->
+                <div class="a-cta-box">
+                    <h3>Ready to bridge your factory's legacy gap?</h3>
+                    <p>Learn how our low-touch, scalable AI platform gives a new lease of life to your existing
+                        equipment lines.</p>
+                    <button class="primary-cta"><a style="color: white;" href="mailto:swaruph@linecraft.ai">Consult an
+                            Expert</a></button>
+                </div>
+                </article>
+
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="footer-section" id="footer">
+        <div class="footer-main">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
