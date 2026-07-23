@@ -284,7 +284,7 @@ const initRishiBot = () => {
             processing: "Running a Pareto sorting loop on recent asset alarm registers...",
             answer: "Here are the top 3 faults with the highest accumulated downtime across your line:<br><br>1. **Fault L2-402 (STN_0020):** E-Stop Interlock Loop Disconnect — *24 mins total downtime*.<br>2. **Fault L1-108 (STN_0050):** Low Hydraulic Fluid Level Warning — *18 mins total downtime*.<br>3. **Fault L2-711 (STN_0080):** Servo Indexer Overcurrent Trip — *14 mins total downtime*."
         },
-        
+
         // --- Performance Category ---
         "performance rca": {
             processing: "Evaluating sub-second PLC cycle timers to map performance degradation...",
@@ -298,7 +298,7 @@ const initRishiBot = () => {
             processing: "Parsing index counters across all line stations...",
             answer: "The top 3 assets recording the highest completed operational cycles for the current period are:<br><br>1. **STN_0010 (Receiving Feed):** 4,210 verified cycles.<br>2. **STN_0030 (Fastening Base):** 4,188 verified cycles.<br>3. **STN_0070 (Vision Inspection):** 4,180 verified cycles."
         },
-        
+
         // --- Quality Category ---
         "quality rca": {
             processing: "Extracting parameter stamps and cross-referencing reject limits...",
@@ -348,9 +348,9 @@ const initRishiBot = () => {
         const processingBubble = document.createElement('div');
         processingBubble.className = 'r-bubble ai';
         processingBubble.style.opacity = '0.7';
-        
-        const loadingMessage = matchedPayload 
-            ? matchedPayload.processing 
+
+        const loadingMessage = matchedPayload
+            ? matchedPayload.processing
             : `Connecting to factory data registers to extract metrics for: "${text}"...`;
 
         processingBubble.innerHTML = `
@@ -1343,46 +1343,243 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// Article TOC Scroll Spy (Active Link Highlighting)
+// Article Table of Contents ScrollSpy & Click Handler
 // ==========================================
-const initArticleTocScrollSpy = () => {
+const initArticleTocSpy = () => {
     const tocLinks = document.querySelectorAll('.a-toc-list .toc-link');
-    const sections = document.querySelectorAll('[id^="section-"], #author-bio');
+    if (!tocLinks.length) return;
 
-    if (!tocLinks.length || !sections.length) return;
+    // Collect all targets corresponding to TOC href anchors (#section-1, #section-2, etc.)
+    const targets = [];
+    tocLinks.forEach(link => {
+        const id = link.getAttribute('href');
+        if (id && id.startsWith('#')) {
+            const targetEl = document.querySelector(id);
+            if (targetEl) targets.push(targetEl);
+        }
+    });
 
-    const updateActiveTocLink = () => {
-        let currentSection = '';
+    if (!targets.length) return;
 
-        sections.forEach(section => {
-            const sectionTop = section.getBoundingClientRect().top;
-            
-            // If section is in the upper portion of the viewport, mark it as current
-            if (sectionTop <= window.innerHeight / 3) {
-                currentSection = section.getAttribute('id');
+    // Function to set the active link
+    const setActiveLink = (id) => {
+        tocLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
             }
         });
-
-        // Remove active class from all links
-        tocLinks.forEach(link => link.classList.remove('active'));
-
-        // Add active class to the link matching the current section
-        if (currentSection) {
-            const activeLink = document.querySelector(`.a-toc-list a[href="#${currentSection}"]`);
-            if (activeLink) {
-                activeLink.classList.add('active');
-            }
-        }
     };
 
-    // Update on scroll
-    window.addEventListener('scroll', updateActiveTocLink);
+    // 1. Click Listener for instant active state update
+    tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href').replace('#', '');
+            setActiveLink(targetId);
+        });
+    });
 
-    // Initial call to set active state on page load
-    updateActiveTocLink();
+    // 2. IntersectionObserver to detect currently visible section while scrolling
+    const observerOptions = {
+        root: null,
+        rootMargin: '-100px 0px -60% 0px', // Trigger near top portion of viewport
+        threshold: 0
+    };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+            }
+        });
+    }, observerOptions);
+
+    targets.forEach(target => sectionObserver.observe(target));
 };
 
-// Initialize on page load
+// Initialize on DOM load
 document.addEventListener('DOMContentLoaded', () => {
-    initArticleTocScrollSpy();
+    initArticleTocSpy();
 });
+
+// ==========================================
+// Consult an Expert Outlook Modal Controller
+// ==========================================
+const initExpertModal = () => {
+    const modal = document.getElementById('expert-modal');
+    const closeBtn = document.getElementById('close-modal-btn');
+    const successCloseBtn = document.getElementById('success-close-btn');
+    const bookingForm = document.getElementById('booking-form');
+    const successState = document.getElementById('booking-success');
+    const dateInput = document.getElementById('booking-date');
+    const slotsContainer = document.getElementById('slots-container');
+    const submitBtn = document.getElementById('book-slot-btn');
+
+    if (!modal) return;
+
+    let selectedSlotTime = null;
+
+    // Set min date on date picker to Today
+    const todayStr = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', todayStr);
+
+    // 1. Open Modal Trigger - Intercept all "Consult an Expert" links/buttons
+    document.querySelectorAll('a[href^="mailto:swaruph@linecraft.ai"], .desktop-cta, .footer-primary-btn').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    // 2. Close Modal Function
+    const closeModal = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+            bookingForm.reset();
+            bookingForm.style.display = 'flex';
+            successState.style.display = 'none';
+            slotsContainer.innerHTML = '<p class="slots-placeholder">Please select a date to view available time slots.</p>';
+            submitBtn.disabled = true;
+            selectedSlotTime = null;
+        }, 300);
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    successCloseBtn?.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // 3. Fetch Free Slots on Date Selection
+    dateInput.addEventListener('change', async (e) => {
+        const dateVal = e.target.value;
+        if (!dateVal) return;
+
+        slotsContainer.innerHTML = '<p class="slots-placeholder">Checking Outlook calendar availability...</p>';
+        submitBtn.disabled = true;
+        selectedSlotTime = null;
+
+        try {
+            // Call your Vercel Serverless Function endpoint
+            const res = await fetch(`/api/get-slots?date=${dateVal}`);
+
+            // DEMO FALLBACK: If API endpoint is not live yet, generate mock 60-min slots
+            const data = res.ok ? await res.json() : getMockSlots(dateVal);
+
+            if (!data.slots || data.slots.length === 0) {
+                slotsContainer.innerHTML = '<p class="slots-placeholder">No 60-minute slots available for this date. Try another day.</p>';
+                return;
+            }
+
+            // Render Slots Grid
+            slotsContainer.innerHTML = '';
+            data.slots.forEach(slot => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'slot-btn';
+                btn.textContent = slot.displayTime; // e.g. "10:00 AM"
+                btn.dataset.time = slot.isoTime;
+
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedSlotTime = slot.isoTime;
+                    submitBtn.disabled = false;
+                });
+
+                slotsContainer.appendChild(btn);
+            });
+
+        } catch (err) {
+            slotsContainer.innerHTML = '<p class="slots-placeholder">Error fetching slots. Please try again.</p>';
+        }
+    });
+
+    // 4. Submit Booking Request
+    bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedSlotTime) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Booking Outlook Slot...";
+
+        const payload = {
+            startTime: selectedSlotTime,
+            durationMinutes: 60,
+            name: document.getElementById('user-name').value,
+            email: document.getElementById('user-email').value,
+            notes: document.getElementById('user-notes').value
+        };
+
+        try {
+            const response = await fetch('/api/book-slot', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            // Transition UI to Success State
+            bookingForm.style.display = 'none';
+            successState.style.display = 'block';
+        } catch (error) {
+            alert('Failed to complete booking. Please try again.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Confirm 60-Min Appointment";
+        }
+    });
+};
+
+// Fallback generator for testing UI layout before wiring Microsoft Graph API
+const getMockSlots = (dateStr) => {
+    return {
+        slots: [
+            { displayTime: "09:00 AM", isoTime: `${dateStr}T09:00:00Z` },
+            { displayTime: "11:00 AM", isoTime: `${dateStr}T11:00:00Z` },
+            { displayTime: "02:00 PM", isoTime: `${dateStr}T14:00:00Z` },
+            { displayTime: "04:00 PM", isoTime: `${dateStr}T16:00:00Z` }
+        ]
+    };
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initExpertModal();
+});
+
+// Function to fetch available slots when date changes
+async function fetchSlots(dateString) {
+    try {
+        const response = await fetch(`/api/get-slots?date=${dateString}`);
+        const data = await response.json();
+
+        if (data.slots) {
+            console.log("Available 60-min slots:", data.slots);
+            // Render slot buttons dynamically in your HTML modal
+        }
+    } catch (err) {
+        console.error("Error loading slots:", err);
+    }
+}
+
+// Function to submit booking form
+async function submitBooking(bookingData) {
+    try {
+        const response = await fetch('/api/book-slot', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookingData)
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            // Show success message in modal
+        }
+    } catch (err) {
+        console.error("Error booking slot:", err);
+    }
+}
