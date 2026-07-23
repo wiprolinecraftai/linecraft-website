@@ -1402,3 +1402,184 @@ const initArticleTocSpy = () => {
 document.addEventListener('DOMContentLoaded', () => {
     initArticleTocSpy();
 });
+
+// ==========================================
+// Consult an Expert Outlook Modal Controller
+// ==========================================
+const initExpertModal = () => {
+    const modal = document.getElementById('expert-modal');
+    const closeBtn = document.getElementById('close-modal-btn');
+    const successCloseBtn = document.getElementById('success-close-btn');
+    const bookingForm = document.getElementById('booking-form');
+    const successState = document.getElementById('booking-success');
+    const dateInput = document.getElementById('booking-date');
+    const slotsContainer = document.getElementById('slots-container');
+    const submitBtn = document.getElementById('book-slot-btn');
+
+    if (!modal) return;
+
+    let selectedSlotTime = null;
+
+    // Set min date on date picker to Today
+    const todayStr = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', todayStr);
+
+    // 1. Open Modal Trigger - Intercept all "Consult an Expert" links/buttons
+    document.querySelectorAll('a[href^="mailto:swaruph@linecraft.ai"], .desktop-cta, .footer-primary-btn').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    // 2. Close Modal Function
+    const closeModal = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+            bookingForm.reset();
+            bookingForm.style.display = 'flex';
+            successState.style.display = 'none';
+            slotsContainer.innerHTML = '<p class="slots-placeholder">Please select a date to view available time slots.</p>';
+            submitBtn.disabled = true;
+            selectedSlotTime = null;
+        }, 300);
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    successCloseBtn?.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // 3. Fetch Free Slots on Date Selection
+    dateInput.addEventListener('change', async (e) => {
+        const dateVal = e.target.value;
+        if (!dateVal) return;
+
+        slotsContainer.innerHTML = '<p class="slots-placeholder">Checking Outlook calendar availability...</p>';
+        submitBtn.disabled = true;
+        selectedSlotTime = null;
+
+        try {
+            // Call your Vercel Serverless Function endpoint
+            const res = await fetch(`/api/get-slots?date=${dateVal}`);
+
+            // DEMO FALLBACK: If API endpoint is not live yet, generate mock 60-min slots
+            const data = res.ok ? await res.json() : getMockSlots(dateVal);
+
+            if (!data.slots || data.slots.length === 0) {
+                slotsContainer.innerHTML = '<p class="slots-placeholder">No 60-minute slots available for this date. Try another day.</p>';
+                return;
+            }
+
+            // Render Slots Grid
+            slotsContainer.innerHTML = '';
+            data.slots.forEach(slot => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'slot-btn';
+                btn.textContent = slot.displayTime; // e.g. "10:00 AM"
+                btn.dataset.time = slot.isoTime;
+
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedSlotTime = slot.isoTime;
+                    submitBtn.disabled = false;
+                });
+
+                slotsContainer.appendChild(btn);
+            });
+
+        } catch (err) {
+            slotsContainer.innerHTML = '<p class="slots-placeholder">Error fetching slots. Please try again.</p>';
+        }
+    });
+
+    // 4. Submit Booking Request
+    bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedSlotTime) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Booking Outlook Slot...";
+
+        const payload = {
+            startTime: selectedSlotTime,
+            durationMinutes: 60,
+            name: document.getElementById('user-name').value,
+            email: document.getElementById('user-email').value,
+            notes: document.getElementById('user-notes').value
+        };
+
+        try {
+            const response = await fetch('/api/book-slot', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            // Transition UI to Success State
+            bookingForm.style.display = 'none';
+            successState.style.display = 'block';
+        } catch (error) {
+            alert('Failed to complete booking. Please try again.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Confirm 60-Min Appointment";
+        }
+    });
+};
+
+// Fallback generator for testing UI layout before wiring Microsoft Graph API
+const getMockSlots = (dateStr) => {
+    return {
+        slots: [
+            { displayTime: "09:00 AM", isoTime: `${dateStr}T09:00:00Z` },
+            { displayTime: "11:00 AM", isoTime: `${dateStr}T11:00:00Z` },
+            { displayTime: "02:00 PM", isoTime: `${dateStr}T14:00:00Z` },
+            { displayTime: "04:00 PM", isoTime: `${dateStr}T16:00:00Z` }
+        ]
+    };
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initExpertModal();
+});
+
+// Function to fetch available slots when date changes
+async function fetchSlots(dateString) {
+    try {
+        const response = await fetch(`/api/get-slots?date=${dateString}`);
+        const data = await response.json();
+
+        if (data.slots) {
+            console.log("Available 60-min slots:", data.slots);
+            // Render slot buttons dynamically in your HTML modal
+        }
+    } catch (err) {
+        console.error("Error loading slots:", err);
+    }
+}
+
+// Function to submit booking form
+async function submitBooking(bookingData) {
+    try {
+        const response = await fetch('/api/book-slot', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookingData)
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            // Show success message in modal
+        }
+    } catch (err) {
+        console.error("Error booking slot:", err);
+    }
+}
