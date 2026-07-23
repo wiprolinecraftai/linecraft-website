@@ -1414,13 +1414,19 @@ document.addEventListener('DOMContentLoaded', () => {
         leadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'Submitting...';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = 'Submitting...';
+            }
+
+            const emailInput = document.getElementById('lead-email');
+            const nameInput = document.getElementById('lead-name');
+            const notesInput = document.getElementById('lead-notes');
 
             const payload = {
-                email: document.getElementById('lead-email').value,
-                name: document.getElementById('lead-name').value,
-                notes: document.getElementById('lead-notes').value
+                email: emailInput ? emailInput.value : '',
+                name: nameInput ? nameInput.value : '',
+                notes: notesInput ? notesInput.value : ''
             };
 
             try {
@@ -1431,19 +1437,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (response.ok) {
-                    // Hide form, show success state
-                    formContainer.style.display = 'none';
-                    successContainer.style.display = 'block';
+                    // Hide form container and show success message
+                    if (formContainer) formContainer.style.display = 'none';
+                    if (successContainer) successContainer.style.display = 'block';
                     leadForm.reset();
                 } else {
-                    alert('Something went wrong. Please try again.');
+                    alert('Failed to submit. Please try again.');
                 }
             } catch (err) {
                 console.error('Submission Error:', err);
-                alert('Failed to send request. Please check your network connection.');
+                alert('Network error. Please try again.');
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = 'Request Consultation';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'Request Consultation';
+                }
             }
         });
     }
@@ -1452,11 +1460,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (successCloseBtn) {
         successCloseBtn.addEventListener('click', () => {
             const modal = document.getElementById('expert-modal');
-            if (modal) modal.style.display = 'none';
+            if (modal) {
+                modal.classList.remove('open');
+            }
 
             // Reset view back to form for next open
-            formContainer.style.display = 'block';
-            successContainer.style.display = 'none';
+            if (formContainer) formContainer.style.display = 'block';
+            if (successContainer) successContainer.style.display = 'none';
         });
     }
 });
