@@ -1,6 +1,7 @@
 import { google } from 'googleapis';
 
 export default async function handler(req, res) {
+  // CORS Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -24,6 +25,10 @@ export default async function handler(req, res) {
     const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
     const calendarId = process.env.GOOGLE_CALENDAR_ID; // Must be your personal email address!
 
+    if (!clientEmail || !privateKey || !calendarId) {
+      return res.status(500).json({ error: 'Missing environment variables on Vercel' });
+    }
+
     const auth = new google.auth.JWT({
       email: clientEmail,
       key: privateKey,
@@ -35,6 +40,7 @@ export default async function handler(req, res) {
     const start = new Date(startTime);
     const end = new Date(start.getTime() + 60 * 60 * 1000); // 60 mins
 
+    // Event object compatible with standard personal Gmail & Service Account sharing
     const event = {
       summary: `Strategy Session: ${name}`,
       description: `Linecraft AI Strategy Session\n\nClient Name: ${name}\nClient Email: ${email}\nPlant / Machinery Notes: ${notes || 'None provided'}`,
