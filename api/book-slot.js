@@ -1,6 +1,7 @@
 import { google } from 'googleapis';
 
 export default async function handler(req, res) {
+  // CORS Headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -24,10 +25,14 @@ export default async function handler(req, res) {
     const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
     const calendarId = process.env.GOOGLE_CALENDAR_ID;
 
+    if (!clientEmail || !privateKey || !calendarId) {
+      return res.status(500).json({ error: 'Missing environment variables on Vercel' });
+    }
+
     const auth = new google.auth.JWT({
       email: clientEmail,
       key: privateKey,
-      scopes: ['https://www.googleapis.com/auth/calendar'],
+      scopes: ['https://www.googleapis.com/auth/calendar', 'https://www.googleapis.com/auth/calendar.events'],
     });
 
     const calendar = google.calendar({ version: 'v3', auth });
@@ -35,28 +40,17 @@ export default async function handler(req, res) {
     const start = new Date(startTime);
     const end = new Date(start.getTime() + 60 * 60 * 1000); // 60 minutes duration
 
+    // Event object compatible with standard personal Gmail & Service Account sharing
     const event = {
-      summary: `Technical Strategy Session: ${name}`,
+      summary: `Strategy Session: ${name}`,
       description: `Linecraft AI Strategy Session\n\nClient Name: ${name}\nClient Email: ${email}\nPlant / Machinery Notes: ${notes || 'None provided'}`,
       start: { dateTime: start.toISOString() },
-      end: { dateTime: end.toISOString() },
-      attendees: [
-        { email: email },
-        { email: calendarId }
-      ],
-      conferenceData: {
-        createRequest: {
-          requestId: `meet-${Date.now()}`,
-          conferenceSolutionKey: { type: 'hangoutsMeet' }, // Automatically attaches Google Meet link!
-        },
-      },
+      end: { dateTime: end.toISOString() }
     };
 
     const calendarRes = await calendar.events.insert({
       calendarId,
       requestBody: event,
-      sendUpdates: 'all', // Sends email invite to attendee
-      conferenceDataVersion: 1,
     });
 
     return res.status(200).json({ 
@@ -66,6 +60,10 @@ export default async function handler(req, res) {
 
   } catch (error) {
     console.error('Booking Error:', error);
-    return res.status(500).json({ error: 'Failed to create calendar event' });
+    // Returns actual Google API error message for easier debugging
+    return res.status(500).json({ 
+      error: 'Failed to create calendar event', 
+      details: error.message || error.toString() 
+    });
   }
 }
