@@ -1403,183 +1403,96 @@ document.addEventListener('DOMContentLoaded', () => {
     initArticleTocSpy();
 });
 
-// ==========================================
-// Consult an Expert Outlook Modal Controller
-// ==========================================
-const initExpertModal = () => {
-    const modal = document.getElementById('expert-modal');
-    const closeBtn = document.getElementById('close-modal-btn');
+document.addEventListener('DOMContentLoaded', () => {
+    const leadForm = document.getElementById('lead-form');
+    const submitBtn = document.getElementById('lead-submit-btn');
+    const formContainer = document.getElementById('modal-form-container');
+    const successContainer = document.getElementById('modal-success-container');
     const successCloseBtn = document.getElementById('success-close-btn');
-    const bookingForm = document.getElementById('booking-form');
-    const successState = document.getElementById('booking-success');
-    const dateInput = document.getElementById('booking-date');
-    const slotsContainer = document.getElementById('slots-container');
-    const submitBtn = document.getElementById('book-slot-btn');
 
-    if (!modal) return;
-
-    let selectedSlotTime = null;
-
-    // Set min date on date picker to Today
-    const todayStr = new Date().toISOString().split('T')[0];
-    dateInput.setAttribute('min', todayStr);
-
-    // 1. Open Modal Trigger - Intercept all "Consult an Expert" links/buttons
-    document.querySelectorAll('a[href^="mailto:swaruph@linecraft.ai"], .desktop-cta, .footer-primary-btn').forEach(trigger => {
-        trigger.addEventListener('click', (e) => {
+    if (leadForm) {
+        leadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            modal.classList.add('open');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        });
-    });
 
-    // 2. Close Modal Function
-    const closeModal = () => {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        setTimeout(() => {
-            bookingForm.reset();
-            bookingForm.style.display = 'flex';
-            successState.style.display = 'none';
-            slotsContainer.innerHTML = '<p class="slots-placeholder">Please select a date to view available time slots.</p>';
             submitBtn.disabled = true;
-            selectedSlotTime = null;
-        }, 300);
-    };
+            submitBtn.innerText = 'Submitting...';
 
-    closeBtn?.addEventListener('click', closeModal);
-    successCloseBtn?.addEventListener('click', closeModal);
+            const payload = {
+                email: document.getElementById('lead-email').value,
+                name: document.getElementById('lead-name').value,
+                notes: document.getElementById('lead-notes').value
+            };
 
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-    });
-
-    // 3. Fetch Free Slots on Date Selection
-    dateInput.addEventListener('change', async (e) => {
-        const dateVal = e.target.value;
-        if (!dateVal) return;
-
-        slotsContainer.innerHTML = '<p class="slots-placeholder">Checking Outlook calendar availability...</p>';
-        submitBtn.disabled = true;
-        selectedSlotTime = null;
-
-        try {
-            // Call your Vercel Serverless Function endpoint
-            const res = await fetch(`/api/get-slots?date=${dateVal}`);
-
-            // DEMO FALLBACK: If API endpoint is not live yet, generate mock 60-min slots
-            const data = res.ok ? await res.json() : getMockSlots(dateVal);
-
-            if (!data.slots || data.slots.length === 0) {
-                slotsContainer.innerHTML = '<p class="slots-placeholder">No 60-minute slots available for this date. Try another day.</p>';
-                return;
-            }
-
-            // Render Slots Grid
-            slotsContainer.innerHTML = '';
-            data.slots.forEach(slot => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'slot-btn';
-                btn.textContent = slot.displayTime; // e.g. "10:00 AM"
-                btn.dataset.time = slot.isoTime;
-
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
-                    btn.classList.add('selected');
-                    selectedSlotTime = slot.isoTime;
-                    submitBtn.disabled = false;
+            try {
+                const response = await fetch('/api/submit-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
                 });
 
-                slotsContainer.appendChild(btn);
-            });
+                if (response.ok) {
+                    // Hide form, show success state
+                    formContainer.style.display = 'none';
+                    successContainer.style.display = 'block';
+                    leadForm.reset();
+                } else {
+                    alert('Something went wrong. Please try again.');
+                }
+            } catch (err) {
+                console.error('Submission Error:', err);
+                alert('Failed to send request. Please check your network connection.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Request Consultation';
+            }
+        });
+    }
 
-        } catch (err) {
-            slotsContainer.innerHTML = '<p class="slots-placeholder">Error fetching slots. Please try again.</p>';
-        }
-    });
+    // Handle closing success view
+    if (successCloseBtn) {
+        successCloseBtn.addEventListener('click', () => {
+            const modal = document.getElementById('expert-modal');
+            if (modal) modal.style.display = 'none';
 
-    // 4. Submit Booking Request
-    bookingForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!selectedSlotTime) return;
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Booking Outlook Slot...";
-
-        const payload = {
-            startTime: selectedSlotTime,
-            durationMinutes: 60,
-            name: document.getElementById('user-name').value,
-            email: document.getElementById('user-email').value,
-            notes: document.getElementById('user-notes').value
-        };
-
-        try {
-            const response = await fetch('/api/book-slot', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            // Transition UI to Success State
-            bookingForm.style.display = 'none';
-            successState.style.display = 'block';
-        } catch (error) {
-            alert('Failed to complete booking. Please try again.');
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Confirm 60-Min Appointment";
-        }
-    });
-};
-
-// Fallback generator for testing UI layout before wiring Microsoft Graph API
-const getMockSlots = (dateStr) => {
-    return {
-        slots: [
-            { displayTime: "09:00 AM", isoTime: `${dateStr}T09:00:00Z` },
-            { displayTime: "11:00 AM", isoTime: `${dateStr}T11:00:00Z` },
-            { displayTime: "02:00 PM", isoTime: `${dateStr}T14:00:00Z` },
-            { displayTime: "04:00 PM", isoTime: `${dateStr}T16:00:00Z` }
-        ]
-    };
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-    initExpertModal();
+            // Reset view back to form for next open
+            formContainer.style.display = 'block';
+            successContainer.style.display = 'none';
+        });
+    }
 });
 
-// Function to fetch available slots when date changes
-async function fetchSlots(dateString) {
-    try {
-        const response = await fetch(`/api/get-slots?date=${dateString}`);
-        const data = await response.json();
+// --- Modal Open/Close Controls ---
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('expert-modal');
+    const closeBtn = document.getElementById('close-modal-btn');
 
-        if (data.slots) {
-            console.log("Available 60-min slots:", data.slots);
-            // Render slot buttons dynamically in your HTML modal
+    // 1. Open modal when clicking any button with data-open-modal="expert-modal"
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-modal]');
+        if (trigger) {
+            e.preventDefault();
+            if (modal) {
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            }
         }
-    } catch (err) {
-        console.error("Error loading slots:", err);
-    }
-}
+    });
 
-// Function to submit booking form
-async function submitBooking(bookingData) {
-    try {
-        const response = await fetch('/api/book-slot', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(bookingData)
+    // 2. Close modal on Close Button click
+    if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
         });
-
-        const result = await response.json();
-        if (result.success) {
-            // Show success message in modal
-        }
-    } catch (err) {
-        console.error("Error booking slot:", err);
     }
-}
+
+    // 3. Close modal when clicking outside (on the overlay)
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        });
+    }
+});
