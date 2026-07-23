@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const slackWebhookUrl = process.env.SLACK_WEBHOOK_URL;
+    const slackWebhookUrl = process.env.SLACK_WEBHOOK_URL || 'https://hooks.slack.com/services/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';
 
     if (!slackWebhookUrl) {
       console.error('Missing SLACK_WEBHOOK_URL environment variable');
