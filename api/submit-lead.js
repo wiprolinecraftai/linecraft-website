@@ -34,7 +34,7 @@ export default async function handler(req, res) {
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: `🚀 *New Lead Received from Linecraft AI Website!*`
+            text: `🚀 *New Lead Received from Linecraft AI's Website!*`
           }
         },
         {
