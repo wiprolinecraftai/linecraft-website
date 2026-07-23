@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
     // Send formatted message block to Slack channel
     const slackMessage = {
-      text: `🚀 *New Expert Consultation Lead!*`,
+      text: `🚀 *New Consultation Lead!*`,
       blocks: [
         {
           type: 'section',
