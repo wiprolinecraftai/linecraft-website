@@ -131,9 +131,8 @@
                 </svg>
             </button>
         </div>
-        <button class="desktop-cta">
-            <a style="color: whitesmoke;" href="mailto:swaruph@linecraft.ai">Consult
-                an Expert</a>
+        <button class="desktop-cta" data-open-modal="expert-modal">
+            Consult an Expert
         </button>
 
         <button id="open-menu" class="open-menu-btn" aria-label="Open menu">
@@ -156,9 +155,8 @@
                 operations, and continuously unlock hidden capacity.
             </p>
             <div class="cta-container">
-                <button class="primary-cta">
-                    <a style="color: whitesmoke;" href="mailto:swaruph@linecraft.ai">Consult
-                        an Expert</a>
+                <button class="primary-cta" data-open-modal="expert-modal">
+                    Consult an Expert
                 </button>
 
                 <button class="secondary-cta">
@@ -877,9 +875,8 @@
                     isolate
                     bottlenecks, and translate raw PLC telemetry into pure operational efficiency.</p>
                 <div class="footer-cta-buttons">
-                    <button class="primary-cta footer-primary-btn">
-                        <a style="color: black;" href="mailto:swaruph@linecraft.ai">Consult
-                            an Expert</a>
+                    <button class="primary-cta footer-primary-btn" data-open-modal="expert-modal">
+                        Consult an Expert
                     </button>
                     <button class="secondary-cta footer-secondary-btn">
                         <a href="https://linecraft.gitbook.io/knowledgebase"><span>Read Case Studies</span></a>
@@ -965,64 +962,50 @@
         </div>
     </footer>
 
-    <!-- Appointment Scheduler Modal -->
+    <!-- Appointment Scheduler / Lead Modal -->
     <div id="expert-modal" class="modal-overlay" aria-hidden="true">
         <div class="modal-card">
             <button id="close-modal-btn" class="modal-close-icon" aria-label="Close modal">&times;</button>
 
-            <div class="modal-header">
-                <span class="modal-badge">60-Min Discovery Session</span>
-                <h3 class="modal-title">Consult an Expert</h3>
-                <p class="modal-desc">Pick an available time slot below to schedule a 1-on-1 session with our
-                    Product Team.</p>
+            <!-- Initial Form State -->
+            <div class="modal-form-container id="modal-form-container">
+                <div class="modal-header">
+                    <span class="modal-badge">Consult an Expert</span>
+                    <h3 class="modal-title">Get in touch with our team</h3>
+                    <p class="modal-desc">Leave your email and we will reach out shortly to schedule your session.</p>
+                </div>
+
+                <form class="lead-form" id="lead-form">
+                    <div class="form-group">
+                        <label for="lead-email">Work Email *</label>
+                        <input type="email" id="lead-email" class="modal-input" required
+                            placeholder="name@company.com" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lead-name">Name</label>
+                        <input type="text" id="lead-name" class="modal-input" placeholder="John Doe" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lead-notes">Plant / Machine Details</label>
+                        <textarea id="lead-notes" class="modal-input modal-textarea" rows="3"
+                            placeholder="Tell us about your machinery or goals..."></textarea>
+                    </div>
+
+                    <button type="submit" id="lead-submit-btn" class="primary-cta modal-submit-btn">Request
+                        Consultation</button>
+                </form>
             </div>
 
-            <form id="booking-form" class="modal-body">
-                <!-- Step 1: Select Date -->
-                <div class="form-group">
-                    <label for="booking-date">Select Date</label>
-                    <input type="date" id="booking-date" class="modal-input" required>
-                </div>
-
-                <!-- Step 2: Available Slots Container -->
-                <div class="form-group">
-                    <label>Available Slots (IST)</label>
-                    <div id="slots-container" class="slots-grid">
-                        <p class="slots-placeholder">Please select a date to view available time slots.</p>
-                    </div>
-                </div>
-
-                <!-- Step 3: User Details -->
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="user-name">Full Name</label>
-                        <input type="text" id="user-name" class="modal-input" placeholder="e.g. John Doe" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="user-email">Work Email</label>
-                        <input type="email" id="user-email" class="modal-input" placeholder="e.g. john@factory.com"
-                            required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="user-notes">Plant / Production Focus</label>
-                    <textarea id="user-notes" class="modal-input modal-textarea"
-                        placeholder="Briefly describe your machinery setup or key operational challenges..."></textarea>
-                </div>
-
-                <!-- Submission CTA -->
-                <button type="submit" id="book-slot-btn" class="primary-cta modal-submit-btn" disabled>
-                    Schedule Appointment
-                </button>
-            </form>
-
-            <!-- Success Message -->
-            <div id="booking-success" class="modal-success-state" style="display: none;">
-                <div class="success-icon">&#10003;</div>
-                <h4>Meeting Scheduled!</h4>
-                <p>A calendar invitation has been sent to your email address with the meeting details</p>
-                <button id="success-close-btn" class="secondary-cta">Close Window</button>
+            <!-- Success Message (Hidden by default) -->
+            <div id="modal-success-container" style="display: none; text-align: center; padding: 2rem 1rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #050040;">We'll reach out soon!</h3>
+                <p style="color: #64748b; max-width: 400px; margin: 0 auto 1.5rem auto;">
+                    Thank you for your interest. A member of the Linecraft AI team will contact you via email shortly.
+                </p>
+                <button id="success-close-btn" class="secondary-cta" style="margin: 0 auto;">Close</button>
             </div>
         </div>
     </div>

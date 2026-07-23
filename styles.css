@@ -5452,6 +5452,12 @@ body {
   transition: opacity 0.3s ease;
 }
 
+.lead-form{
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 .modal-overlay.open {
   opacity: 1;
   pointer-events: auto;
