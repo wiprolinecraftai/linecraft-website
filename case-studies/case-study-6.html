@@ -26,14 +26,14 @@
         <div class="back-to-blog">
             <a href="../case-studies.html">&larr; Back to Case Studies</a>
         </div>
-        <button class="desktop-cta">Consult an Expert</button>
+        <button class="desktop-cta" data-open-modal="expert-modal">Consult an Expert</button>
     </nav>
     <header class="csd-hero-section">
         <div class="csd-hero-bg">
             <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1600&q=80" alt="Factory Floor">
             <div class="csd-hero-overlay"></div>
         </div>
-        
+
         <div class="csd-hero-content reveal-up">
             <p class="csd-subtitle">Accelerated Ramp Up</p><br>
             <h1 class="csd-title">Ramped-up from 0 to 20 JPH in 12 weeks</h1>
@@ -42,10 +42,10 @@
     </header>
     <main class="csd-body-section">
         <div class="csd-layout-grid">
-            
+
             <aside class="csd-sidebar reveal-up" style="transition-delay: 100ms;">
                 <div class="csd-sticky-panel">
-                    
+
 
                     <div class="csd-panel-block">
                         <h4>Problem Statement</h4>
@@ -53,7 +53,7 @@
                         <p>Production ramp up on a newly commissioned engine line
                         </p>
                     </div>
-                    
+
                     <div class="csd-panel-block">
                         <h4>Solutions Used</h4>
                         <ul class="csd-tags">
@@ -64,7 +64,7 @@
                             <li>Bottlenecks</li>
                         </ul>
                     </div>
-                    
+
                     <div class="csd-panel-block csd-results-block">
                         <h4>Key Results</h4>
                         <div class="csf-metric">
@@ -72,27 +72,78 @@
                             <span class="csf-metric-lbl">Accelerated Ramp Up</span>
                         </div>
                     </div>
-                    </div>
+                </div>
             </aside>
 
             <article class="a-content reveal-up" style="transition-delay: 200ms;">
-                
+
                 <h2>Case Drilldown</h2>
                 <img src="../assets/images/cs-6-img-1.png" style="width: 100%;" alt="">
-                <p>Linecraft continually monitored the critical stations on the line during ramp-up phase. Real time insights on A, P,
-                    and Q losses and insights about transient bottlenecks helped the site engineers to prioritize where to work.
+                <p>Linecraft continually monitored the critical stations on the line during ramp-up phase. Real time
+                    insights on A, P,
+                    and Q losses and insights about transient bottlenecks helped the site engineers to prioritize where
+                    to work.
                 </p>
-                
+
                 <div class="a-cta-box">
                     <h3>Ready for results like these?</h3>
                     <p>Stop guessing where your capacity is hiding. Let our intelligence engine find it for you.</p>
-                    <button class="primary-cta">Schedule Demo</button>
+                    <button class="primary-cta" data-open-modal="expert-modal">Schedule Demo</button>
                 </div>
 
             </article>
 
         </div>
     </main>
-    <script src="script.js"></script>
+    <!-- Appointment Scheduler / Lead Modal -->
+    <div id="expert-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card">
+            <button id="close-modal-btn" class="modal-close-icon" aria-label="Close modal">&times;</button>
+
+            <!-- Initial Form State -->
+            <div id="modal-form-container">
+                <div class="modal-header">
+                    <span class="modal-badge">Consult an Expert</span>
+                    <h3 class="modal-title">Get in touch with our team</h3>
+                    <p class="modal-desc">Leave your email and we will reach out shortly to schedule a session.</p>
+                </div>
+
+                <form class="lead-form" id="lead-form">
+                    <div class="form-group">
+                        <label for="lead-email">Work Email *</label>
+                        <input type="email" id="lead-email" class="modal-input" required
+                            placeholder="name@company.com" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lead-name">Name</label>
+                        <input type="text" id="lead-name" class="modal-input" placeholder="John Doe" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lead-notes">Plant / Machine Details</label>
+                        <textarea id="lead-notes" class="modal-input modal-textarea" rows="3"
+                            placeholder="Tell us about your machinery or goals..."></textarea>
+                    </div>
+
+                    <button type="submit" id="lead-submit-btn" class="primary-cta modal-submit-btn">Request
+                        Consultation</button>
+                </form>
+            </div>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="modal-success-container" style="display: none; text-align: center; padding: 2rem 1rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #050040;">We'll reach out soon!</h3>
+                <p style="color: #64748b; max-width: 400px; margin: 0 auto 1.5rem auto;">
+                    Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
+                    email shortly.
+                </p>
+                <button id="success-close-btn" class="secondary-cta" style="margin: 0 auto;">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="../script.js"></script>
 </body>
+
 </html>
