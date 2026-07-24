@@ -3254,7 +3254,7 @@ body {
   height: 300px;
 }
 
-.csf-tile-image{
+.csf-tile-image {
   width: 100%;
   border-radius: 24px;
   margin-bottom: 1rem;
@@ -5458,7 +5458,7 @@ body {
   transition: opacity 0.3s ease;
 }
 
-.lead-form{
+.lead-form {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -5659,4 +5659,214 @@ body {
   font-size: 0.95rem;
   color: var(--secondary-text);
   margin-bottom: 2rem;
+}
+
+/* ==========================================================
+   Mobile-Only Responsive Overrides (Screen width < 768px)
+   ========================================================== */
+@media (max-width: 767px) {
+
+  /* 1. Prevent logo shrinking (overrides width: 6% on mobile) */
+  .logo-container {
+    width: 130px !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Hero Section: Fix height clipping & vertical centering issues */
+  .hero-section {
+    height: auto !important;
+    min-height: 100vh;
+    padding-top: 7rem !important;
+    padding-bottom: 4rem !important;
+    position: relative !important;
+  }
+
+  .hero-text-container {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    padding: 0 1rem !important;
+  }
+
+  .hero-title {
+    font-size: 2.2rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+    margin-top: 1rem !important;
+  }
+
+  .cta-container {
+    width: 100% !important;
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .cta-container .primary-cta,
+  .cta-container .secondary-cta {
+    width: 100% !important;
+  }
+
+  /* 3. Rishi Chatbot: Stack sidebar and preset grid into single column */
+  .rishi-interactive-container {
+    height: auto !important;
+    min-height: 520px;
+    flex-direction: column !important;
+  }
+
+  .rishi-bot-sidebar {
+    width: 100% !important;
+    height: 50px !important;
+    flex-direction: row !important;
+    padding: 0 1rem !important;
+    justify-content: space-between !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .r-sidebar-top,
+  .r-sidebar-bottom {
+    flex-direction: row !important;
+    gap: 1rem !important;
+  }
+
+  .r-logo {
+    margin-bottom: 0 !important;
+  }
+
+  .rishi-presets-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* 4. Ikshana Module Cards & How-It-Works padding adjustments */
+  .module-card {
+    padding: 1.5rem !important;
+    margin-bottom: 2.5rem !important;
+  }
+
+  .mc-title {
+    font-size: 1.35rem !important;
+  }
+
+  .hiw-step-row {
+    gap: 1rem !important;
+    padding: 1.25rem !important;
+  }
+
+  .hiw-step-number {
+    font-size: 1.2rem !important;
+  }
+
+  /* 5. Lead Capture Modal padding adjustments */
+  .modal-card {
+    width: 92% !important;
+    padding: 1.5rem !important;
+  }
+
+  .modal-title {
+    font-size: 1.35rem !important;
+  }
+
+  .navbar {
+    padding: 0.85rem 1.25rem !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .open-menu-btn {
+    display: flex !important;
+    padding: 0.6rem !important;
+    border-radius: 8px !important;
+  }
+
+  /* 2. Fullscreen Mobile Navigation Drawer */
+  .menu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(12px) !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    padding: 6rem 2rem 2rem 2rem !important;
+    gap: 1.75rem !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease !important;
+    overflow-y: auto !important;
+    z-index: 999 !important;
+  }
+
+  /* Shown when toggled open via JS */
+  .menu.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Close Button inside Drawer */
+  .close-menu-btn {
+    display: flex !important;
+    position: absolute !important;
+    top: 1.25rem !important;
+    right: 1.25rem !important;
+    padding: 0.6rem !important;
+    border-radius: 8px !important;
+  }
+
+  /* 3. Mobile Navigation Title Links & Dropdowns */
+  .nav-title {
+    font-size: 1.35rem !important;
+    font-weight: 500 !important;
+    color: #050040 !important;
+  }
+
+  .dropdown-container {
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .dropdown-toggle {
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding: 0.5rem 0 !important;
+  }
+
+  /* Mobile Dropdown Submenus (Accordion Behavior) */
+  .dropdown-menu {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 0.75rem 0 0.75rem 1rem !important;
+    background: transparent !important;
+    display: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    border-left: 2px solid #cbd5e1 !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .dropdown-menu.show {
+    display: flex !important;
+  }
+
+  .dropdown-title {
+    font-size: 1rem !important;
+  }
+
+  .dropdown-desc {
+    font-size: 0.8rem !important;
+  }
 }
