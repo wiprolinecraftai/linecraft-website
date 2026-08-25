@@ -907,7 +907,6 @@ a {
 }
 
 .product-header {
-  display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
   margin-bottom: 4rem;
@@ -937,9 +936,10 @@ a {
 
 .product-desc {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   color: var(--secondary-text);
   line-height: 1.6;
+  text-align: justify;
 }
 
 .product-image-container {
