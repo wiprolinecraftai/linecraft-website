@@ -907,7 +907,6 @@ a {
 }
 
 .product-header {
-  display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
   margin-bottom: 4rem;
@@ -937,9 +936,10 @@ a {
 
 .product-desc {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   color: var(--secondary-text);
   line-height: 1.6;
+  text-align: justify;
 }
 
 .product-image-container {
@@ -1985,7 +1985,6 @@ a {
   color: #ffffff;
 }
 
-/* Team section */
 .team-section {
   padding: 8rem 2rem;
   background-color: #fafafa;
@@ -1998,179 +1997,127 @@ a {
   margin-left: 0;
 }
 
-.team-split-container {
-  max-width: 1200px;
+.team-carousel-container {
+  max-width: 1280px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 4rem;
-}
-
-@media (min-width: 1024px) {
-  .team-split-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 8rem;
-    align-items: start;
-    /* Crucial for sticky behavior */
-  }
-}
-
-/* --- Left Side: Roster --- */
-.team-roster {
-  display: flex;
-  flex-direction: column;
 }
 
 .team-header {
   margin-bottom: 3rem;
 }
 
-.roster-category {
-  margin-bottom: 3rem;
+.leadership-carousel {
+  position: relative;
+  overflow: hidden;
+  padding: 0.5rem 0 1rem;
 }
 
-.roster-category-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #94a3b8;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--light-gray);
+.leadership-carousel::before,
+.leadership-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
 }
 
-.roster-list {
-  list-style: none;
-  padding: 0;
+.leadership-carousel::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(250, 250, 250, 1), rgba(250, 250, 250, 0));
+}
+
+.leadership-carousel::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(250, 250, 250, 1), rgba(250, 250, 250, 0));
+}
+
+.leadership-track {
   display: flex;
-  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  gap: 1.5rem;
+  animation: leadership-marquee 60s linear infinite;
 }
 
-.roster-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 0;
-  cursor: pointer;
-  border-bottom: 1px solid transparent;
-  /* Prevents layout jump on hover */
-  transition: all 0.3s ease;
-}
-
-.r-name {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--secondary-text);
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.r-arrow {
-  opacity: 0;
-  transform: translateX(-10px);
-  color: #db6ccc;
-  /* Brand pink */
-  transition: all 0.3s ease;
-  font-size: 1.25rem;
-}
-
-/* Hover and Active States for the List */
-.roster-item:hover .r-name,
-.roster-item.active .r-name {
-  color: var(--primary-text);
-  transform: translateX(10px);
-  /* Smooth indent */
-}
-
-.roster-item:hover .r-arrow,
-.roster-item.active .r-arrow {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* --- Right Side: Sticky Spotlight --- */
-.team-spotlight-wrapper {
-  display: none;
-  /* Hide on mobile to save space */
-}
-
-@media (min-width: 1024px) {
-  .team-spotlight-wrapper {
-    display: block;
-    position: sticky;
-    top: 8rem;
-    /* Sticks below the navbar */
-    height: max-content;
-  }
-}
-
-.team-spotlight-card {
+.leadership-card {
+  flex: 0 0 320px;
   background: #ffffff;
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
-  display: flex;
-  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.spotlight-image-container {
-  width: 100%;
-  height: 400px;
-  background-color: var(--light-gray);
-  overflow: hidden;
-  position: relative;
+.leadership-card:hover {
+  transform: translateY(-4px);
 }
 
-#spotlight-img {
+.leadership-image {
+  height: 350px;
+  background: var(--light-gray);
+  overflow: hidden;
+}
+
+.leadership-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  object-position: center top;
+  display: block;
 }
 
-/* JS adds this class briefly to create the crossfade + zoom effect */
-.fade-transition {
-  opacity: 0 !important;
-  transform: scale(1.05) !important;
+.leadership-meta {
+  padding: 1.5rem 1.25rem 1.75rem;
 }
 
-.spotlight-content {
-  padding: 2.5rem;
-  background: #ffffff;
-}
-
-.spotlight-header {
-  margin-bottom: 1rem;
-}
-
-#spotlight-name {
+.leadership-meta h3 {
+  margin: 0 0 0.45rem;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 2rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary-text);
-  margin-bottom: 0.25rem;
 }
 
-#spotlight-role {
+.leadership-meta span {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #db6ccc;
-  /* Brand pink */
   font-weight: 600;
 }
 
-#spotlight-quote {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--secondary-text);
-  font-style: italic;
-  border-left: 3px solid var(--light-gray);
-  padding-left: 1rem;
+@keyframes leadership-marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px) {
+  .team-section {
+    padding: 6rem 1.25rem;
+  }
+
+  .team-header {
+    margin-bottom: 2rem;
+  }
+
+  .leadership-card {
+    flex-basis: 270px;
+  }
+
+  .leadership-image {
+    height: 290px;
+  }
+
+  .leadership-carousel::before,
+  .leadership-carousel::after {
+    width: 60px;
+  }
 }
 
 /* Culture section */
@@ -3252,6 +3199,12 @@ body {
 .csf-image-wrapper {
   position: relative;
   height: 300px;
+}
+
+.csf-tile-image {
+  width: 100%;
+  border-radius: 24px;
+  margin-bottom: 1rem;
 }
 
 @media (min-width: 1024px) {
@@ -5452,7 +5405,7 @@ body {
   transition: opacity 0.3s ease;
 }
 
-.lead-form{
+.lead-form {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -5653,4 +5606,214 @@ body {
   font-size: 0.95rem;
   color: var(--secondary-text);
   margin-bottom: 2rem;
+}
+
+/* ==========================================================
+   Mobile-Only Responsive Overrides (Screen width < 768px)
+   ========================================================== */
+@media (max-width: 767px) {
+
+  /* 1. Prevent logo shrinking (overrides width: 6% on mobile) */
+  .logo-container {
+    width: 130px !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Hero Section: Fix height clipping & vertical centering issues */
+  .hero-section {
+    height: auto !important;
+    min-height: 100vh;
+    padding-top: 7rem !important;
+    padding-bottom: 4rem !important;
+    position: relative !important;
+  }
+
+  .hero-text-container {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    padding: 0 1rem !important;
+  }
+
+  .hero-title {
+    font-size: 2.2rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem !important;
+    margin-top: 1rem !important;
+  }
+
+  .cta-container {
+    width: 100% !important;
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .cta-container .primary-cta,
+  .cta-container .secondary-cta {
+    width: 100% !important;
+  }
+
+  /* 3. Rishi Chatbot: Stack sidebar and preset grid into single column */
+  .rishi-interactive-container {
+    height: auto !important;
+    min-height: 520px;
+    flex-direction: column !important;
+  }
+
+  .rishi-bot-sidebar {
+    width: 100% !important;
+    height: 50px !important;
+    flex-direction: row !important;
+    padding: 0 1rem !important;
+    justify-content: space-between !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .r-sidebar-top,
+  .r-sidebar-bottom {
+    flex-direction: row !important;
+    gap: 1rem !important;
+  }
+
+  .r-logo {
+    margin-bottom: 0 !important;
+  }
+
+  .rishi-presets-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* 4. Ikshana Module Cards & How-It-Works padding adjustments */
+  .module-card {
+    padding: 1.5rem !important;
+    margin-bottom: 2.5rem !important;
+  }
+
+  .mc-title {
+    font-size: 1.35rem !important;
+  }
+
+  .hiw-step-row {
+    gap: 1rem !important;
+    padding: 1.25rem !important;
+  }
+
+  .hiw-step-number {
+    font-size: 1.2rem !important;
+  }
+
+  /* 5. Lead Capture Modal padding adjustments */
+  .modal-card {
+    width: 92% !important;
+    padding: 1.5rem !important;
+  }
+
+  .modal-title {
+    font-size: 1.35rem !important;
+  }
+
+  .navbar {
+    padding: 0.85rem 1.25rem !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .open-menu-btn {
+    display: flex !important;
+    padding: 0.6rem !important;
+    border-radius: 8px !important;
+  }
+
+  /* 2. Fullscreen Mobile Navigation Drawer */
+  .menu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(12px) !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    padding: 6rem 2rem 2rem 2rem !important;
+    gap: 1.75rem !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease !important;
+    overflow-y: auto !important;
+    z-index: 999 !important;
+  }
+
+  /* Shown when toggled open via JS */
+  .menu.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Close Button inside Drawer */
+  .close-menu-btn {
+    display: flex !important;
+    position: absolute !important;
+    top: 1.25rem !important;
+    right: 1.25rem !important;
+    padding: 0.6rem !important;
+    border-radius: 8px !important;
+  }
+
+  /* 3. Mobile Navigation Title Links & Dropdowns */
+  .nav-title {
+    font-size: 1.35rem !important;
+    font-weight: 500 !important;
+    color: #050040 !important;
+  }
+
+  .dropdown-container {
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .dropdown-toggle {
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding: 0.5rem 0 !important;
+  }
+
+  /* Mobile Dropdown Submenus (Accordion Behavior) */
+  .dropdown-menu {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 0.75rem 0 0.75rem 1rem !important;
+    background: transparent !important;
+    display: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    border-left: 2px solid #cbd5e1 !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .dropdown-menu.show {
+    display: flex !important;
+  }
+
+  .dropdown-title {
+    font-size: 1rem !important;
+  }
+
+  .dropdown-desc {
+    font-size: 0.8rem !important;
+  }
 }

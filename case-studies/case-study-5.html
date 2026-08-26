@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Cost of Quality Reduction | Linecraft AI</title>
+    <link rel="stylesheet" href="../styles.css">
+    <!-- Clarity integration -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "xrd1l8kn1m");
+    </script>
+</head>
+
+<body>
+    <nav class="navbar solid-nav">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img class="logo" src="../assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+            </a>
+        </div>
+        <div class="back-to-blog">
+            <a href="../case-studies.html">&larr; Back to Case Studies</a>
+        </div>
+        <button class="desktop-cta" data-open-modal="expert-modal">Consult an Expert</button>
+    </nav>
+    <header class="csd-hero-section">
+        <div class="csd-hero-bg">
+            <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1600&q=80" alt="Factory Floor">
+            <div class="csd-hero-overlay"></div>
+        </div>
+
+        <div class="csd-hero-content reveal-up">
+            <p class="csd-subtitle">Part Quality Traceability</p><br>
+            <h1 class="csd-title">Reduced Cost of Quality By 7%</h1>
+            <p class="csd-subtitle">Tyre Building Machines</p>
+        </div>
+    </header>
+    <main class="csd-body-section">
+        <div class="csd-layout-grid">
+
+            <aside class="csd-sidebar reveal-up" style="transition-delay: 100ms;">
+                <div class="csd-sticky-panel">
+
+
+                    <div class="csd-panel-block">
+                        <h4>Problem Statement</h4>
+                        <img src="" alt="">
+                        <p>High number of product quality & warranty claims
+                        </p>
+                    </div>
+
+                    <div class="csd-panel-block">
+                        <h4>Solutions Used</h4>
+                        <ul class="csd-tags">
+                            <li>Iskhana Pro</li>
+                            <li>Part Trace</li>
+                            <li>IoT & Quality Parameters</li>
+                        </ul>
+                    </div>
+
+                    <div class="csd-panel-block csd-results-block">
+                        <h4>Key Results</h4>
+                        <div class="csf-metric">
+                            <span class="csf-metric-val">7%</span>
+                            <span class="csf-metric-lbl">Cost of Quality Reduction</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <article class="a-content reveal-up" style="transition-delay: 200ms;">
+
+                <h2>Case Drilldown</h2>
+                <img src="../assets/images/cs-5-img-1.png" style="width: 100%;" alt="">
+                <p>Linecraft recorded the process temperature – a CTQ parameter, & correlated it with the machine cycle
+                    steps. This
+                    correlation is up to the last IO transition and process event, enabling detailed quality RCAs.
+                </p>
+                <blockquote class="a-quote">
+                    Temparature profile had an anomaly at this instance and was duly captured and reported
+                </blockquote>
+
+                <h2>Result</h2>
+                <p>When the temperature profile went beyond the defined control limits, an alert was raised to the QC
+                    personnel for necessary corrective action.</p>
+
+                <div class="a-cta-box">
+                    <h3>Ready for results like these?</h3>
+                    <p>Stop guessing where your capacity is hiding. Let our intelligence engine find it for you.</p>
+                    <button class="primary-cta" data-open-modal="expert-modal">Schedule Demo</button>
+                </div>
+
+            </article>
+
+        </div>
+    </main>
+    <!-- Appointment Scheduler / Lead Modal -->
+    <div id="expert-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card">
+            <button id="close-modal-btn" class="modal-close-icon" aria-label="Close modal">&times;</button>
+
+            <!-- Initial Form State -->
+            <div id="modal-form-container">
+                <div class="modal-header">
+                    <span class="modal-badge">Consult an Expert</span>
+                    <h3 class="modal-title">Get in touch with our team</h3>
+                    <p class="modal-desc">Leave your email and we will reach out shortly to schedule a session.</p>
+                </div>
+
+                <form class="lead-form" id="lead-form">
+                    <div class="form-group">
+                        <label for="lead-email">Work Email *</label>
+                        <input type="email" id="lead-email" class="modal-input" required
+                            placeholder="name@company.com" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lead-name">Name</label>
+                        <input type="text" id="lead-name" class="modal-input" placeholder="John Doe" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lead-notes">Plant / Machine Details</label>
+                        <textarea id="lead-notes" class="modal-input modal-textarea" rows="3"
+                            placeholder="Tell us about your machinery or goals..."></textarea>
+                    </div>
+
+                    <button type="submit" id="lead-submit-btn" class="primary-cta modal-submit-btn">Request
+                        Consultation</button>
+                </form>
+            </div>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="modal-success-container" style="display: none; text-align: center; padding: 2rem 1rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #050040;">We'll reach out soon!</h3>
+                <p style="color: #64748b; max-width: 400px; margin: 0 auto 1.5rem auto;">
+                    Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
+                    email shortly.
+                </p>
+                <button id="success-close-btn" class="secondary-cta" style="margin: 0 auto;">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="../script.js"></script>
+</body>
+
+</html>
