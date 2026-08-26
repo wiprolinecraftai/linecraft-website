@@ -55,3 +55,63 @@
 .cky-policy-container a:hover {
     color: #004499;
 }
+
+/* Cookie policy stles */
+/* Container Layout */
+.legal-page-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #2d3748;
+    line-height: 1.7;
+}
+
+/* Typography Elements Injected by CookieYes */
+.legal-page-container h1 {
+    font-size: 2.5rem;
+    color: #1a202c;
+    margin-bottom: 1.5rem;
+}
+
+.legal-page-container h2 {
+    font-size: 1.75rem;
+    color: #2d3748;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.legal-page-container p {
+    margin-bottom: 1.25rem;
+}
+
+/* Styling the Cookie Audit Table Injected by CookieYes */
+.legal-page-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.legal-page-container th {
+    background-color: #f7fafc;
+    color: #4a5568;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.legal-page-container td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #edf2f7;
+    color: #4a5568;
+}
+
+/* Make table responsive on small screens */
+@media (max-width: 600px) {
+    .legal-page-container table {
+        display: block;
+        overflow-x: auto;
+    }
+}
