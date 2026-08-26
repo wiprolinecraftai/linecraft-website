@@ -1,0 +1,176 @@
+/* Rishi-Specific Violet/Indigo Accent Tokens */
+.rishi-badge-light {
+    display: inline-block;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    padding: 0.5rem 1.25rem;
+    border-radius: 99px;
+    margin-bottom: 1.75rem;
+}
+
+.rishi-gradient-text {
+    background: linear-gradient(135deg, #7c3aed 0%, #0284c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 3-Layer Architecture Flow */
+.rishi-layers-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+@media (min-width: 1024px) {
+    .rishi-layers-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.rishi-layer-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+}
+
+.rishi-layer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(5, 0, 64, 0.06);
+    border-color: #cbd5e1;
+}
+
+.layer-pill {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    width: max-content;
+    margin-bottom: 1.25rem;
+}
+
+.pill-data {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.pill-intel {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.pill-action {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.rishi-layer-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 0.75rem;
+}
+
+.rishi-layer-desc {
+    font-size: 0.95rem;
+    color: var(--secondary-text);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.rishi-layer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border-top: 1px solid var(--light-gray);
+    padding-top: 1.25rem;
+}
+
+.rishi-layer-list li {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--primary-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rishi-layer-list li::before {
+    content: '✓';
+    color: #7c3aed;
+    font-weight: 800;
+}
+
+/* Benchmark Comparison Table */
+.benchmark-section {
+    padding: 8rem 0;
+    background: #ffffff;
+    border-top: 1px solid var(--light-gray);
+}
+
+.benchmark-table-card {
+    max-width: 1050px;
+    margin: 3.5rem auto 0 auto;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow-x: auto;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(5, 0, 64, 0.03);
+}
+
+.benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.benchmark-table th {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--secondary-text);
+    background: #f8fafc;
+}
+
+.benchmark-table th.col-rishi {
+    background: rgba(124, 58, 237, 0.05);
+    color: #7c3aed;
+    border-bottom: 2px solid #7c3aed;
+}
+
+.benchmark-table td.col-rishi {
+    background: rgba(124, 58, 237, 0.02);
+    font-weight: 600;
+    color: var(--primary-text);
+}
+
+.benchmark-table td.col-generic {
+    color: #64748b;
+}
