@@ -4,325 +4,538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linecraft AI: Your manufacturing lifecycle partner</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="./assets/images/Favicon.svg" type="image/svg+xml" sizes="any">
-    <!-- Clarity integration -->
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "xrd1l8kn1m");
-    </script>
-    <!-- Jiviq integration -->
-    <script src="https://widget.jiviq.com/v1.js" data-tenant="linecraft-ai" data-capability="linecraft-ai.linecraft-ai"
-        data-launcher-color="#050040" data-position="bottom-right" data-icon="chat" async defer>
-    </script>
-    <!-- Start cookieyes banner -->
-    <script id="cookieyes" type="text/javascript"
-        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/script.js"></script>
-    <!-- End cookieyes banner -->
-    <!-- Start CookieYes cookie policy -->
-    <script id="cky-cookie-policy" type="text/javascript"
-        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/cookie-policy/script.js"></script>
-    <!-- End CookieYes cookie policy -->
-     <!-- Start CookieYes privacy policy -->
-<script id="cky-privacy-policy" type="text/javascript" src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/privacy-policy/script.js"></script>
-<!-- End CookieYes privacy policy -->
+    <title>Linecraft AI: Industrial IoT · AI for Manufacturing · Manufacturing Analytics</title>
+    <link rel="icon" href="./assets/images/Favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/index.css">
 </head>
 
-<body>
-    <nav class="navbar">
-        <div class="logo-container">
-            <a href="./index.html">
-                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+<body class="figma-grid-canvas">
+
+    <!-- Floating Nav Header (Intercom pill style) -->
+    <header class="header-container">
+        <nav class="nav-dock" aria-label="Main Navigation">
+            <a href="./index.html" class="nav-brand">
+                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
             </a>
-        </div>
-        <div id="menu" class="menu" aria-hidden="true">
 
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Products</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="./ikshana.html" class="dropdown-item">
-                        <div class="dropdown-data-container">
-                            <img class="ikshana-icon" src="./assets/images/ikshana-logo.png" alt="Ikshana">
-                            <div class="dropdown-text-container">
-                                <span class="dropdown-title">Ikshana</span>
-                                <span class="dropdown-desc">Manufacturing Analytics</span>
+            <div class="nav-links-cluster" id="nav-menu">
+                <div class="nav-dropdown" data-dropdown="products">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Products</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./ikshana.html" class="popover-item">
+                            <span class="item-icon-box blue"><img src="./assets/images/ikshana-logo.png"
+                                    alt="Ikshana"></span>
+                            <div>
+                                <strong>Ikshana</strong>
+                                <p>Manufacturing Analytics</p>
                             </div>
-                        </div>
-                    </a>
-                    <a href="https://rishi.linecraft.ai/"  class="dropdown-item mt-2">
-                        <div class="dropdown-data-container">
-                            <img class="rishi-icon" src="./assets/images/rishi-circle.png" alt="Ikshana">
-                            <div class="dropdown-text-container">
-                                <span class="dropdown-title">Rishi</span>
-                                <span class="dropdown-desc">Manufacturing Agentic AI</span>
+                        </a>
+                        <a href="https://rishi.linecraft.ai/" class="popover-item">
+                            <span class="item-icon-box purple"><img src="./assets/images/rishi-circle.png"
+                                    alt="Rishi"></span>
+                            <div>
+                                <strong>Rishi</strong>
+                                <p>Manufacturing Agentic AI</p>
                             </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!--
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Capabilities</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="#step-1" class="dropdown-item">
-                        <span class="dropdown-title">Data Foundation</span>
-                        <span class="dropdown-desc">IT/OT connectivity and contextualization</span>
-                    </a>
-                    <a href="#step-2" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Industrial AI Engine</span>
-                        <span class="dropdown-desc">Industry-trained ML models and Agentic AI workflows</span>
-                    </a>
-                    <a href="#step-3" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Enterprise Infrastructure</span>
-                        <span class="dropdown-desc">Secure, compliant, and flexible deployments</span>
-                    </a>
-                </div>
-            </div>
-            -->
-
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Resources</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="./case-studies.html" class="dropdown-item">
-                        <span class="dropdown-title">Case Studies</span>
-                        <span class="dropdown-desc">See how top factories use Linecraft</span>
-                    </a>
-                    <a href="./blog.html" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Blogs</span>
-                        <span class="dropdown-desc">Latest insights on manufacturing AI</span>
-                    </a>
-                    <a href="https://linecraft.gitbook.io" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Knowledgebase</span>
-                        <span class="dropdown-desc">Understand our product more deeply</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Company</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="about.html" class="dropdown-item">
-                        <span class="dropdown-title">About Us</span>
-                        <span class="dropdown-desc">Our mission and team</span>
-                    </a>
-                    <a href="https://www.linkedin.com/company/linecraft-ai/jobs" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Careers</span>
-                        <span class="dropdown-desc">Join the intelligence engine</span>
-                    </a>
-                </div>
-            </div>
-
-            <button id="close-menu" class="close-menu-btn" aria-label="Close menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                </svg>
-            </button>
-        </div>
-        <button class="desktop-cta" data-open-modal="expert-modal">
-            Consult an Expert
-        </button>
-
-        <button id="open-menu" class="open-menu-btn" aria-label="Open menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M4 12h16" />
-                <path d="M4 18h16" />
-                <path d="M4 6h16" />
-            </svg>
-        </button>
-    </nav>
-    <section class="hero-section">
-        <div class="hero-text-container">
-            <h1 class="hero-title">
-                From Factory Data to Manufacturing Intelligence
-            </h1>
-            <p class="hero-subtitle">
-                Connects directly to your PLCs to accelerate line commissioning, eliminate micro-stoppages during daily
-                operations, and continuously unlock hidden capacity.
-            </p>
-            <div class="cta-container">
-                <button class="primary-cta" data-open-modal="expert-modal">
-                    Consult an Expert
-                </button>
-
-                <button class="secondary-cta">
-                    <a href="./case-studies.html"><span>Read Case Studies</span></a>
-                    <svg width="6" height="8" viewBox="0 0 6 8" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path d="M1.25.5 4.75 4l-3.5 3.5" stroke="#050040" stroke-opacity=".6" stroke-linecap="round"
-                            stroke-linejoin="round" stroke-width="1.5" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </section>
-    <section class="trusted-by-section">
-        <div class="content-wrapper">
-            <h3 class="trusted-title">
-                <span>Trusted by continuous improvement teams</span>
-            </h3>
-
-            <div class="logo-carousel">
-                <div class="logo-track">
-                    <img class="client-logo" src="./assets/images/pari.png" alt="Wipro PARI logo">
-                    <img class="client-logo" src="./assets/images/tata_motors.webp" alt="Tata Motors logo">
-                    <img class="client-logo" src="./assets/images/tvs.png" alt="TVS Motors logo">
-                    <img class="client-logo" src="./assets/images/ford.png" alt="Ford logo">
-                    <img class="client-logo" src="./assets/images/pari.png" alt="Wipro PARI logo">
-                    <img class="client-logo" src="./assets/images/tata_motors.webp" alt="Tata Motors logo">
-                    <img class="client-logo" src="./assets/images/tvs.png" alt="TVS Motors logo">
-                    <img class="client-logo" src="./assets/images/ford.png" alt="Ford logo">
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Capabilities Section S -->
-    <section class="lifecycle-section" id="capabilities">
-        <div class="solutions-content-wrapper">
-            <h2 class="section-heading reveal-up">The Architecture Powering Manufacturing Intelligence</h2>
-            <p class="section-subheading reveal-up" style="transition-delay: 100ms;">
-                A complete, end-to-end industrial platform. From secure IT/OT connectivity to agentic AI workflows, <br>
-                Linecraft provides the capabilities to scale your operations.
-            </p>
-        </div>
-
-        <div class="lifecycle-container">
-            <div class="lifecycle-nav hidden-mobile">
-                <div class="nav-track">
-                    <div class="nav-progress-bar"></div>
-                </div>
-                <ul class="nav-items">
-                    <!-- Kept data-target="step-X" to ensure script.js scroll spy works without edits -->
-                    <li id="cap1" class="nav-item active" data-target="step-1">
-                        <span class="step-num">01</span>Data Foundation
-                    </li>
-                    <li id="cap2" class="nav-item" data-target="step-2">
-                        <span class="step-num">02</span> Industrial AI Engine
-                    </li>
-                    <li id="cap3" class="nav-item" data-target="step-3">
-                        <span class="step-num">03</span> Enterprise Infrastructure
-                    </li>
-                </ul>
-            </div>
-
-            <div class="lifecycle-content">
-                <!-- Pillar 1 -->
-                <div class="lifecycle-step" id="step-1">
-                    <div class="step-header reveal-up">
-                        <h3 class="step-title">Bridge the IT/OT gap without the headache.</h3>
-                        <p class="step-desc">Stop struggling with fragmented data silos and custom edge scripts.
-                            Securely extract raw telemetry from your physical assets and instantly translate it into
-                            standardized, actionable operational metrics.</p>
+                        </a>
                     </div>
-                    <div class="bento-grid">
-                        <div class="bento-card reveal-up" style="transition-delay: 100ms;">
-                            <div class="card-icon">
-                                <img src="./assets/images/plug.png" alt="connectivity icon">
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="resources">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Resources</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./case-studies.html" class="popover-item">
+                            <div>
+                                <strong>Case Studies</strong>
+                                <p>See how top factories use Linecraft</p>
+                            </div>
+                        </a>
+                        <a href="./blog.html" class="popover-item">
+                            <div>
+                                <strong>Blogs</strong>
+                                <p>Latest insights on manufacturing AI</p>
+                            </div>
+                        </a>
+                        <a href="https://linecraft.gitbook.io" class="popover-item" target="_blank" rel="noopener">
+                            <div>
+                                <strong>Knowledgebase</strong>
+                                <p>Product docs, guides and setup steps</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="company">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Company</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./about.html" class="popover-item">
+                            <div>
+                                <strong>About Us</strong>
+                                <p>Our mission and team</p>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/company/linecraft-ai/jobs" class="popover-item"
+                            target="_blank" rel="noopener">
+                            <div>
+                                <strong>Careers</strong>
+                                <p>Open roles at Linecraft AI</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-action-group">
+                <button class="cta-pill-dark" data-open-modal="expert-modal">Consult an Expert</button>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-stage">
+        <div class="stage-boundary">
+            <div class="hero-copy-stack">
+                <h1 class="hero-headline">
+                    Your Factory Generates Data. Linecraft Turns It Into <span class="editorial-accent">Manufacturing
+                        Intelligence</span>
+                </h1>
+                <p class="hero-description">
+                    Connect your machines, see what's actually happening on the floor, and get straight answers about
+                    why performance drops — all from one platform built for manufacturing teams.
+                </p>
+                <div class="hero-cta-duo">
+                    <button class="cta-figma-primary" data-open-modal="expert-modal">
+                        <span>Consult an Expert</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    <a href="./case-studies.html" class="cta-figma-secondary">
+                        <span>Read Case Studies</span>
+                        <span class="kbd-hint">⌘K</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Linecraft Manufacturing Intelligence Loop -->
+            <div class="signal-board">
+                <div class="signal-chrome-bar">
+                    <div class="signal-title-wrap">
+                        <span class="signal-dot-live"></span>
+                        <span class="signal-title">THE LINECRAFT MANUFACTURING INTELLIGENCE LOOP</span>
+                    </div>
+                    <span class="signal-status-pill">REAL-TIME • CONTEXTUAL • AI-POWERED</span>
+                </div>
+
+                <div class="loop-flow-grid">
+                    <div class="loop-step-card">
+                        <div class="loop-num">01</div>
+                        <h3>Connect</h3>
+                        <p>PLCs, machines, sensors and enterprise systems.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">02</div>
+                        <h3>Contextualize</h3>
+                        <p>Turn raw signals into meaningful production events.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">03</div>
+                        <h3>Analyze</h3>
+                        <p>See OEE, losses, flow, cycle and bottleneck patterns.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">04</div>
+                        <h3>Reason</h3>
+                        <p>Use AI trained on manufacturing data to explain why performance changed.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">05</div>
+                        <h3>Act</h3>
+                        <p>Prioritize actions and continuously improve performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Trust Bar -->
+    <section class="trust-marquee-wrapper">
+        <div class="trust-label">
+            <span>TRUSTED BY CONTINUOUS IMPROVEMENT TEAMS</span>
+        </div>
+        <div class="ticker-belt">
+            <div class="ticker-flow">
+                <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+                <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section (Figma Spec Bento Grid) -->
+    <section class="capabilities-matrix-section" id="capabilities">
+        <div class="stage-boundary">
+            <div class="matrix-header-block">
+                <span class="section-kicker">OUR CAPABILITIES</span>
+                <h2 class="section-title">What Powers Our Manufacturing Intelligence</h2>
+                <p class="section-lead">
+                    One platform, three layers: connect to your machines, understand what they're telling you, and
+                    act on it — all built to meet enterprise security and IT requirements.
+                </p>
+            </div>
+
+            <div class="matrix-tabs-navigator" role="tablist">
+                <button class="matrix-tab active" data-tab="pillar-1" role="tab" aria-selected="true">
+                    <span class="tab-index">01</span>
+                    <span class="tab-label">Data Foundation</span>
+                </button>
+                <button class="matrix-tab" data-tab="pillar-2" role="tab" aria-selected="false">
+                    <span class="tab-index">02</span>
+                    <span class="tab-label">Industrial AI Engine</span>
+                </button>
+                <button class="matrix-tab" data-tab="pillar-3" role="tab" aria-selected="false">
+                    <span class="tab-index">03</span>
+                    <span class="tab-label">Enterprise Infrastructure</span>
+                </button>
+            </div>
+
+            <div class="matrix-cards-deck">
+                <!-- Pillar 1 -->
+                <div class="matrix-panel active" id="pillar-1">
+                    <div class="panel-narrative">
+                        <span class="panel-tag">LAYER 01</span>
+                        <h3>We bridge the gap between IT/OT</h3>
+                        <p>Most factories have data trapped across machines, PLCs and formats that don't talk to each
+                            other. Linecraft connects directly to your equipment and turns that raw data into metrics
+                            your team can actually use — without touching existing logic or writing custom scripts.</p>
+                    </div>
+                    <div class="bento-split">
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/plug.png" alt="Collect & Connect">
                             </div>
                             <h4>Collect & Connect</h4>
                             <p>Secure IT/OT connectivity for both modern and legacy PLCs without modifying any existing
                                 logic.</p>
-                        </div>
-                        <div class="bento-card reveal-up" style="transition-delay: 200ms;">
-                            <div class="card-icon">
-                                <img src="./assets/images/config.png" alt="contextualize icon">
+                            <div class="bento-spec-foot"><span>Zero Logic Disruption</span></div>
+                        </article>
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/config.png" alt="Contextualize">
                             </div>
                             <h4>Contextualize</h4>
-                            <p>Transform raw industrial machine data into analytical insights using standardized data
-                                ontologies.</p>
-                        </div>
+                            <p>Turn raw machine data into insights your team can read at a glance, using consistent
+                                tags and definitions across every line.</p>
+                            <div class="bento-spec-foot"><span>Standardized Data Tags</span></div>
+                        </article>
                     </div>
                 </div>
 
                 <!-- Pillar 2 -->
-                <div class="lifecycle-step" id="step-2">
-                    <div class="step-header reveal-up">
-                        <h3 class="step-title">AI trained specifically for the factory floor.</h3>
-                        <p class="step-desc">Generic LLMs cannot run a production line. Leverage our patented machine
-                            learning models and industrial RAG pipelines to get deterministic, accurate answers about
-                            your plant data.</p>
+                <div class="matrix-panel" id="pillar-2">
+                    <div class="panel-narrative">
+                        <span class="panel-tag">LAYER 02</span>
+                        <h3>AI trained specifically for the factory floor.</h3>
+                        <p>General-purpose AI wasn't built to understand a production line. Linecraft's models are
+                            trained on manufacturing data specifically, so the answers you get are accurate to your
+                            plant — not generic guesses.</p>
                     </div>
-                    <div class="bento-grid">
-                        <div class="bento-card reveal-up" style="transition-delay: 100ms;">
-                            <div class="card-icon">
-                                <img src="./assets/images/brain.png" alt="domain intelligence icon">
+                    <div class="bento-split">
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/brain.png" alt="Built-in Domain Intelligence">
                             </div>
                             <h4>Built-in Domain Intelligence</h4>
-                            <p>Deploy with a rich, modularized library running on industry-trained, patented
-                                Machine Learning models.</p>
-                        </div>
-                        <div class="bento-card reveal-up" style="transition-delay: 200ms;">
-                            <div class="card-icon">
-                                <img src="./assets/images/agent.png" alt="gen ai icon">
+                            <p>A library of industry-trained, patented machine learning models, ready to deploy out of
+                                the box — no data science team required.</p>
+                            <div class="bento-spec-foot"><span>Patented Shopfloor ML</span></div>
+                        </article>
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/agent.png" alt="GenAI & Agents">
                             </div>
                             <h4>GenAI & Agents</h4>
-                            <p>Go beyond chat. Utilize Agentic AI and precision RAG pipelines to create autonomous tools
-                                that orchestrate complex diagnostic workflows.</p>
-                        </div>
+                            <p>More than a chatbot. AI agents that run multi-step diagnostic workflows on their own
+                                and get to the root cause.</p>
+                            <div class="bento-spec-foot"><span>Multi-Step AI Reasoning</span></div>
+                        </article>
                     </div>
                 </div>
 
                 <!-- Pillar 3 -->
-                <div class="lifecycle-step" id="step-3">
-                    <div class="step-header reveal-up">
-                        <h3 class="step-title">Built for scale. Secured for the enterprise.</h3>
-                        <p class="step-desc">Deploy with absolute confidence. Our platform adapts to your exact IT
-                            constraints while maintaining strict international data privacy and network security
-                            standards.</p>
+                <div class="matrix-panel" id="pillar-3">
+                    <div class="panel-narrative">
+                        <span class="panel-tag">LAYER 03</span>
+                        <h3>Built for scale. Secured for the enterprise.</h3>
+                        <p>Linecraft fits your IT setup, not the other way around — with the security and compliance
+                            standards enterprise manufacturers require.</p>
                     </div>
-                    <div class="bento-grid">
-                        <div class="bento-card reveal-up" style="transition-delay: 100ms;">
-                            <div class="card-icon">
-                                <img src="./assets/images/secure.png" alt="security icon">
+                    <div class="bento-split">
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/secure.png" alt="Security & Compliance">
                             </div>
                             <h4>Security & Compliance</h4>
                             <p>Bank-grade encryption from edge devices to servers. Fully GDPR and SOC2 compliant
                                 architecture to protect your proprietary operational data.</p>
-                        </div>
-                        <div class="bento-card reveal-up" style="transition-delay: 200ms;">
-                            <div class="card-icon">
-                                <img src="./assets/images/grow.png" alt="deployment icon">
+                            <div class="bento-spec-foot"><span>SOC2 + GDPR Compliant</span></div>
+                        </article>
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/grow.png" alt="Flexible Deployment">
                             </div>
                             <h4>Flexible Deployment</h4>
-                            <p>Adapt to internal IT protocols with flexible hosting options, including fully on-cloud,
-                                on-premise, or hybrid edge computing deployments.</p>
+                            <p>Host it however your IT team requires — fully on-cloud, on-premise, or a hybrid edge
+                                setup.</p>
+                            <div class="bento-spec-foot"><span>Air-Gapped & Hybrid Ready</span></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+       Section 1: Signals to Decisions (Figma Spec Canvas)
+       ========================================================== -->
+    <section class="platform-signals-section" id="platform">
+        <div class="stage-boundary">
+            <div class="canvas-header-spec">
+                <span class="section-kicker">ONE PLATFORM · ONE INTELLIGENCE LAYER</span>
+                <h2 class="section-title">From Machine Signals to Manufacturing Decisions.</h2>
+                <p class="section-lead">
+                    Linecraft connects your machines, explains what's happening on the floor, and helps your team
+                    decide what to do next — moving from "what happened?" to "why did it happen?" to "what should we
+                    do about it?"
+                </p>
+            </div>
+
+            <div class="signals-grid3">
+                <!-- Card 1 -->
+                <article class="signal-card">
+                    <div class="card-frame-header">
+                        <span class="tag-chip blue">IOT FOUNDATION</span>
+                        <span class="mono-hash">01 / FEED</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Connect &amp; Monitor Every Machine</h3>
+                        <p>Securely connect PLCs, machines and sensors to continuously monitor production, machine
+                            states, downtime and performance in real time.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-green"></span>
+                            <span class="gauge-label">SUB-SECOND POLLING</span>
+                        </div>
+                        <span class="baud-rate">1000 Hz</span>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="signal-card featured-focus">
+                    <div class="card-frame-header">
+                        <span class="tag-chip cyan">DATA INTELLIGENCE</span>
+                        <span class="mono-hash">02 / MODEL</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Contextualize the Factory</h3>
+                        <p>Turn raw signals into a clear picture of machine states, cycles and how work actually flows
+                            through your line.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-blue"></span>
+                            <span class="gauge-label">SEMANTIC ONTOLOGY</span>
+                        </div>
+                        <span class="baud-rate">MAPPED</span>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="signal-card">
+                    <div class="card-frame-header">
+                        <span class="tag-chip purple">MANUFACTURING AI</span>
+                        <span class="mono-hash">03 / INFER</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>AI for Manufacturing</h3>
+                        <p>Ask why performance dropped and get a specific, evidence-backed answer — not a dashboard
+                            full of charts to interpret yourself.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-purple"></span>
+                            <span class="gauge-label">MULTI-STEP RAG</span>
+                        </div>
+                        <span class="baud-rate">READY</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+       Section 2: Ikshana Analytics (Intercom Telemetry Monitor)
+       ========================================================== -->
+    <section class="analytics-split-section" id="analytics">
+        <div class="stage-boundary">
+            <div class="split-two-col">
+
+                <!-- Left Column: Narrative & Quadrant List -->
+                <div class="split-narrative">
+                    <div class="spec-coordinate-tag">
+                        <span class="crosshair">+</span>
+                        <span>IKSHANA // MANUFACTURING ANALYTICS</span>
+                    </div>
+                    <h2 class="section-title">See What Is Happening Across Your Factory.</h2>
+                    <p class="section-lead">
+                        One shared view of machine health, output and losses — for production, maintenance and
+                        engineering teams alike.
+                    </p>
+
+                    <div class="analytics-quad-grid">
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                                    <line x1="8" y1="21" x2="16" y2="21" />
+                                    <line x1="12" y1="17" x2="12" y2="21" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Machine &amp; Production Monitoring</h4>
+                                <p>Real-time machine states, OEE, JPH, availability, cycle time and utilization.</p>
+                            </div>
+                        </div>
+
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Manufacturing Analytics</h4>
+                                <p>Analyze downtime, micro-stoppages, bad parts, losses and production performance.</p>
+                            </div>
+                        </div>
+
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Production Flow Analysis</h4>
+                                <p>Understand production flow, identify constraints and quantify bottleneck impact on
+                                    throughput.</p>
+                            </div>
+                        </div>
+
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Quality &amp; Part Analytics</h4>
+                                <p>Trace parts, analyze variation and connect process signals to quality outcomes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: High-Fi Telemetry Workstation Deck -->
+                <div class="split-visual-pane">
+                    <div class="figma-telemetry-box">
+                        <div class="box-top-chrome">
+                            <div class="chrome-signals">
+                                <span class="traffic-light red"></span>
+                                <span class="traffic-light yellow"></span>
+                                <span class="traffic-light green"></span>
+                            </div>
+                            <span class="chrome-label">STN_0040 // LIVE_LINE_DISPATCH</span>
+                            <span class="live-indicator"><span class="beacon-ring"></span> STREAMING</span>
+                        </div>
+
+                        <div class="telemetry-display-hero">
+                            <div class="hero-metric-chunk">
+                                <span class="sub-label">OPPORTUNITY GAIN</span>
+                                <strong class="mega-metric">+18 <span class="unit">JPH</span></strong>
+                            </div>
+                            <div class="capacity-gauge-pill">
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 78%;"></div>
+                                </div>
+                                <span class="bar-txt">78% LINE PACING CAP</span>
+                            </div>
+                        </div>
+
+                        <div class="telemetry-rows-deck">
+                            <div class="telemetry-metric-row">
+                                <span class="row-label">Line performance</span>
+                                <span class="row-val-badge green">LIVE • OPTIMAL</span>
+                            </div>
+                            <div class="telemetry-metric-row">
+                                <span class="row-label">Bottleneck impact</span>
+                                <strong class="row-val-text">12.4% capacity</strong>
+                            </div>
+                            <div class="telemetry-metric-row">
+                                <span class="row-label">Cycle loss</span>
+                                <strong class="row-val-text">8.7 min</strong>
+                            </div>
+                            <div class="telemetry-metric-row">
+                                <span class="row-label">Top loss category</span>
+                                <strong class="row-val-text pink">Micro-stoppage</strong>
+                            </div>
+                        </div>
+
+                        <div class="telemetry-footer-status">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            <span>Sub-second deterministic loss allocation active</span>
                         </div>
                     </div>
                 </div>
@@ -330,627 +543,252 @@
             </div>
         </div>
     </section>
-    <!-- Capabilities Section E -->
-    <!-- Products Section S
-    <section class="products-section" id="products">
 
-        <div class="content-wrapper reveal-up" style="margin-bottom: 2rem;">
-            <div class="product-tabs-nav">
-                <button class="p-tab-btn active" data-target="prod-ikshana">Ikshana</button>
-                <button class="p-tab-btn" data-target="prod-rishi">Rishi AI</button>
-                <button class="p-tab-btn" data-target="prod-third">Rishi RAG</button>
-            </div>
-        </div>
+    <!-- ==========================================================
+       Section 3: AI for Manufacturing (Rishi Copilot Window)
+       ========================================================== -->
+    <section class="ai-manufacturing-section" id="ai">
+        <div class="stage-boundary">
+            <div class="split-two-col reverse-on-desktop">
 
-        <div class="product-tabs-content">
-
-       
-            <div class="p-tab-pane active" id="prod-ikshana">
-                <div class="product-showcase ikshana-showcase">
-                    <div class="content-wrapper showcase-wrapper">
-                        <div class="product-header">
-                            <div class="header-left reveal-up">
-                                <h2 class="product-title"><span class="text-gradient">Ikshana,</span> the IIOT data
-                                    engine powering your floor</h2>
+                <!-- Left Column (Visual Card): Rishi Dark Terminal UI -->
+                <div class="split-visual-pane">
+                    <div class="figma-rishi-agent-card">
+                        <!-- Header Window Bar -->
+                        <div class="agent-card-header">
+                            <div class="rishi-brand-chip">
+                                <span class="rishi-hex-pulse"></span>
+                                <span>RISHI · AGENTIC RUNTIME</span>
                             </div>
-                            <div class="header-right reveal-up" style="transition-delay: 100ms;">
-                                <p class="product-desc">Data collection without the integration
-                                    nightmare. Map raw PLC tags to standardized data models and track every sub-second
-                                    event across your enterprise.</p>
+                            <span class="node-badge-purple">CONNECTED // PLC EDGE</span>
+                        </div>
+
+                        <!-- Operator Prompt -->
+                        <div class="agent-query-bubble">
+                            <div class="bubble-meta">
+                                <span class="speaker-role">OPERATOR (LINE 4)</span>
+                                <span class="bubble-time">14:02:18</span>
+                            </div>
+                            <p class="agent-prompt-text">“Why did Line 4 lose throughput during the last shift?”</p>
+                        </div>
+
+                        <!-- Multi-Turn Diagnostic Workflow Step -->
+                        <div class="agent-reasoning-bubble">
+                            <div class="bubble-meta">
+                                <span class="speaker-role purple">RISHI REASONING ENGINE</span>
+                                <span class="eval-speed">84ms inference</span>
+                            </div>
+                            <p class="agent-response-text">
+                                Rishi investigates production events, machine states, cycle patterns and contextual
+                                factory knowledge to identify the most likely drivers and surface the evidence behind
+                                the answer.
+                            </p>
+
+                            <!-- Diagnostic Tree Micro-Steps -->
+                            <div class="agent-diagnostic-flow">
+                                <div class="diag-step resolved">
+                                    <span class="step-check">✓</span>
+                                    <span>Evaluated 14,280 sub-second cycle timestamps</span>
+                                </div>
+                                <div class="diag-step resolved">
+                                    <span class="step-check">✓</span>
+                                    <span>Correlated pneumatic valve clamp drift at Station 4</span>
+                                </div>
+                                <div class="diag-step alert">
+                                    <span class="step-check">!</span>
+                                    <span>Isolated 42m starve-block cascade to downstream buffer</span>
+                                </div>
                             </div>
                         </div>
-                        
-                        <div class="ikshana-live-dashboard reveal-up">
-
-                            <div class="dash-inner-header">
-                                <div class="dash-title-block">
-                                    <h3>Bottleneck Analysis</h3>
-                                    <span class="dash-subtitle-tag">Live Stream Tracking Engine</span>
-                                </div>
-                                <div class="dash-meta-pills">
-                                    <div class="pill-status" id="live-sync-indicator">Last Sync: 0s ago</div>
-                                </div>
-                            </div>
-
-                            <div class="dash-matrix-grid">
-
-                                <div class="dash-col-metrics">
-                                    <div class="metric-mini-card">
-                                        <div class="m-card-head"><span>On-Time Fulfillment</span><strong
-                                                class="text-green" id="live-fulfillment-trend">▲ 2.7%</strong></div>
-                                        <h4 id="live-fulfillment">96.2%</h4>
-                                        <div class="simulated-sparkline">
-                                            <div class="spark-wave-1"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="metric-mini-card">
-                                        <div class="m-card-head"><span>Throughput (Orders)</span><strong
-                                                class="text-green" id="live-throughput-trend">▲ 5.3%</strong></div>
-                                        <h4 id="live-throughput">18,450</h4>
-                                        <div class="simulated-bar-chart" id="live-sparkbars">
-                                            <span style="height: 40%"></span><span style="height: 65%"></span><span
-                                                style="height: 50%"></span><span style="height: 85%"></span><span
-                                                style="height: 70%"></span><span style="height: 95%"></span><span
-                                                style="height: 60%"></span>
-                                        </div>
-                                    </div>
-
-                                    <div class="metric-mini-card">
-                                        <div class="m-card-head"><span>Inventory Accuracy</span><strong
-                                                class="text-green">▲ 0.8%</strong></div>
-                                        <h4 id="live-accuracy">99.1%</h4>
-                                    </div>
-
-                                    <div class="metric-mini-card">
-                                        <div class="m-card-head"><span>Dock-to-Stock Cycle</span><strong
-                                                class="text-pink">▼ 8.6%</strong></div>
-                                        <h4 id="live-dockcycle">2h 15m</h4>
-                                    </div>
-                                </div>
-
-                                <div class="dash-col-flowmap">
-                                    <div class="flowmap-card-wrapper">
-                                        <h5>Process Flow & Bottleneck Intervals</h5>
-
-                                        <div class="node-network-canvas">
-                                            <div class="node-row">
-                                                <div class="node-block status-normal" id="node-01">
-                                                    <span class="n-num">01</span><span class="n-lbl">Receiving</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-01-02">00:18:24</span>
-                                                </div>
-                                                <div class="node-block status-normal" id="node-02">
-                                                    <span class="n-num">02</span><span class="n-lbl">Inbound QC</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-02-03">00:12:47</span>
-                                                </div>
-                                                <div class="node-block status-bottleneck node-pulse-pink" id="node-03">
-                                                    <span class="n-num">03</span><span class="n-lbl">Putaway</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-03-04">00:24:31</span>
-                                                </div>
-                                                <div class="node-block status-normal" id="node-04">
-                                                    <span class="n-num">04</span><span
-                                                        class="n-lbl">Replenishment</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="node-row">
-                                                <div class="node-block status-normal" id="node-05">
-                                                    <span class="n-num">05</span><span class="n-lbl">Storage</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-05-06">00:08:14</span>
-                                                </div>
-                                                <div class="node-block status-normal" id="node-06">
-                                                    <span class="n-num">06</span><span class="n-lbl">Inventory
-                                                        Mgmt</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-06-07">00:15:20</span>
-                                                </div>
-                                                <div class="node-block status-normal" id="node-07">
-                                                    <span class="n-num">07</span><span class="n-lbl">Order
-                                                        Release</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-07-08">00:11:42</span>
-                                                </div>
-                                                <div class="node-block status-bottleneck" id="node-08">
-                                                    <span class="n-num">08</span><span class="n-lbl">Picking</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="node-row">
-                                                <div class="node-block status-normal" id="node-09">
-                                                    <span class="n-num">09</span><span class="n-lbl">Packing</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-09-10">00:15:34</span>
-                                                </div>
-                                                <div class="node-block status-normal" id="node-10">
-                                                    <span class="n-num">10</span><span class="n-lbl">Sortation</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-10-11">00:08:11</span>
-                                                </div>
-                                                <div class="node-block status-delay" id="node-11">
-                                                    <span class="n-num">11</span><span class="n-lbl">Loading</span>
-                                                </div>
-                                                <div class="node-arrow-line"><span id="duration-11-12">00:05:19</span>
-                                                </div>
-                                                <div class="node-block status-normal" id="node-12">
-                                                    <span class="n-num">12</span><span class="n-lbl">Shipping</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="node-canvas-legend">
-                                            <span><b class="lg-dot bg-teal"></b> Normal</span>
-                                            <span><b class="lg-dot bg-pink"></b> Bottleneck</span>
-                                            <span><b class="lg-dot bg-orange"></b> High Delay</span>
-                                            <span><b class="lg-dot bg-cyan"></b> Low Delay</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="bottleneck-timeline-strip">
-                                        <h6>Live Bottleneck Timeline Ingestion Loop</h6>
-                                        <div class="barcode-timeline-stream" id="barcode-stream">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="dash-col-analytics">
-                                    <div class="analytics-radial-card">
-                                        <h5>Bottleneck Impact</h5>
-                                        <div class="radial-gauge-container">
-                                            <div class="semi-circle-gauge" id="live-gauge-element"
-                                                style="--gauge-rotation: 45deg;">
-                                                <span class="gauge-value-text" id="live-gauge-text">-12.6%</span>
-                                            </div>
-                                        </div>
-                                        <ul class="radial-stats-list">
-                                            <li><span class="lbl-indicator text-pink">Lost Orders</span> <strong
-                                                    id="live-lost-orders">2,184</strong></li>
-                                            <li><span class="lbl-indicator text-orange">Delayed Orders</span> <strong
-                                                    id="live-delayed-orders">3,672</strong></li>
-                                            <li><span class="lbl-indicator text-blue">On Track Orders</span> <strong
-                                                    id="live-ontrack-orders">35,438</strong></li>
-                                        </ul>
-                                    </div>
-
-                                    <div class="analytics-radial-card">
-                                        <h5>Bottleneck Distribution</h5>
-                                        <div class="distribution-stacked-bar" id="live-distribution-bar">
-                                            <span style="width: 32%; background: #f43f5e;"></span>
-                                            <span style="width: 28%; background: #ec4899;"></span>
-                                            <span style="width: 18%; background: #f97316;"></span>
-                                            <span style="width: 22%; background: #0ea5e9;"></span>
-                                        </div>
-                                        <div class="distribution-legend">
-                                            <div class="dist-row"><span>Putaway</span><strong
-                                                    id="dist-val-1">32%</strong></div>
-                                            <div class="dist-row"><span>Picking</span><strong
-                                                    id="dist-val-2">28%</strong></div>
-                                            <div class="dist-row"><span>Loading</span><strong
-                                                    id="dist-val-3">18%</strong></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                        
                     </div>
                 </div>
-            </div>
 
-          
-            <div class="p-tab-pane" id="prod-rishi">
-                <div class="product-showcase rishi-showcase" style="margin-top: 0;">
-                    <div class="content-wrapper showcase-wrapper">
-                        <div class="product-header">
-                            <div class="header-left reveal-up">
-                                <h2 class="product-title"><span class="text-gradient-two">Rishi AI,</span> the
-                                    agentic
-                                    industrial platform</h2>
+                <!-- Right Column: Narrative & Stacked Pillars -->
+                <div class="split-narrative">
+                    <div class="spec-coordinate-tag">
+                        <span class="crosshair">+</span>
+                        <span>RISHI AI // Industrial Agentic RAG</span>
+                    </div>
+                    <h2 class="section-title">AI for Manufacturing That Understands Your Factory.</h2>
+                    <p class="section-lead">
+                        Generic AI can generate an answer. It can't tell you why Line 4 lost throughput last night.
+                        Rishi reads your actual machine data and production history to investigate problems the way
+                        an experienced engineer would — then tells you what to do about it.
+                    </p>
+
+                    <div class="stacked-feature-cards">
+                        <div class="stacked-feature-card">
+                            <div class="feature-marker">01</div>
+                            <div>
+                                <h4>Manufacturing AI &amp; ML</h4>
+                                <p>Spot anomalies, bottlenecks and performance losses automatically.</p>
                             </div>
-                            <div class="header-right reveal-up" style="transition-delay: 100ms;">
-                                <p class="product-desc">An Industrial AI Platform that simplifies shop floor
-                                    intelligence with natural language queries, KPI analysis, and automated
-                                    reports - helping teams act faster and boost efficiency.
+                        </div>
+
+                        <div class="stacked-feature-card">
+                            <div class="feature-marker">02</div>
+                            <div>
+                                <h4>Industrial GenAI</h4>
+                                <p>Ask plain-language questions about your production data and plant knowledge.</p>
+                            </div>
+                        </div>
+
+                        <div class="stacked-feature-card">
+                            <div class="feature-marker">03</div>
+                            <div>
+                                <h4>Manufacturing Agentic AI</h4>
+                                <p>Runs multi-step investigations on its own and tells your team exactly what to fix.
                                 </p>
                             </div>
                         </div>
-                        <div class="rishi-interactive-container reveal-up" style="transition-delay: 200ms;">
-
-                            <div class="rishi-bot-sidebar">
-                                <div class="r-sidebar-top">
-                                    <div class="r-logo">
-                                        <img src="./assets/images/rishi-sidebar-logo.png" alt="Rishi Product Logo">
-                                    </div>
-                                    <button class="r-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                                        </svg></button>
-                                    <button class="r-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2">
-                                            <circle cx="11" cy="11" r="8" />
-                                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                                        </svg></button>
-                                </div>
-                                <div class="r-sidebar-bottom">
-                                    <button class="r-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
-                                        </svg></button>
-                                </div>
-                            </div>
-
-                            <div class="rishi-bot-main">
-
-                                <div id="rishi-home-screen" class="rishi-home-screen">
-
-                                    <div class="rishi-greeting">
-                                        <div class="rishi-glow-logo">
-                                            <img src="./assets/images/rishi-product-logo.png" alt="Rishi Product Logo">
-                                        </div>
-                                        <h3>Hello, User</h3>
-                                        <p>Chat with your manufacturing data</p>
-                                    </div>
-
-                                    <div class="rishi-input-box">
-                                        <input type="text" id="rishi-chat-input"
-                                            placeholder="You can type a question, ask for KPIs & Graphs, or start building your report...">
-                                        <div class="rishi-input-actions">
-                                            <button id="rishi-add-btn" class="r-add-btn">@ Add..</button>
-                                        </div>
-
-                                        <div id="rishi-context-menu" class="rishi-context-menu">
-                                            <div class="r-ctx-item"><span class="r-dot dot-blue"></span>Machines
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg>
-                                            </div>
-                                            <div class="r-ctx-item"><span class="r-dot dot-green"></span>Cells
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg>
-                                            </div>
-                                            <div class="r-ctx-item"><span class="r-dot dot-pink"></span>IoT
-                                                Parameters
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg>
-                                            </div>
-                                            <div class="r-ctx-item"><span class="r-dot dot-cyan"></span>Shift
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg>
-                                            </div>
-                                            <div class="r-ctx-item"><span class="r-dot dot-orange"></span>Part
-                                                Type <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M9 18l6-6-6-6" />
-                                                </svg></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="rishi-presets-grid">
-                                        <div class="r-preset-col">
-                                            <div class="r-preset-header">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path
-                                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01" />
-                                                </svg> Availability
-                                            </div>
-                                            <button class="r-preset-btn">Provide availability RCA for all
-                                                machines</button>
-                                            <button class="r-preset-btn">Provide daily availability trend line
-                                                graph</button>
-                                            <button class="r-preset-btn">Provide top 3 faults with highest
-                                                downtime</button>
-                                        </div>
-                                        <div class="r-preset-col">
-                                            <div class="r-preset-header">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3" />
-                                                </svg> Performance
-                                            </div>
-                                            <button class="r-preset-btn">Provide performance RCA for all
-                                                machines</button>
-                                            <button class="r-preset-btn">Generate daywise heatmap for all
-                                                machines</button>
-                                            <button class="r-preset-btn">Provide top 3 machines with highest
-                                                cycles</button>
-                                        </div>
-                                        <div class="r-preset-col">
-                                            <div class="r-preset-header">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                                                </svg> Quality
-                                            </div>
-                                            <button class="r-preset-btn">Provide quality RCA for all
-                                                machines</button>
-                                            <button class="r-preset-btn">Provide Quality bar graph for all
-                                                machines</button>
-                                            <button class="r-preset-btn">Provide top 3 machines with Bad
-                                                parts</button>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div id="rishi-chat-screen" class="rishi-chat-screen" style="display: none;">
-                                    <div class="r-chat-history" id="r-chat-history">
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
                     </div>
                 </div>
-            </div>
 
-            
-            <div class="p-tab-pane" id="prod-third">
-                <div class="product-showcase rishi-showcase"
-                    style="margin-top: 0; background: radial-gradient(ellipse at top left, rgba(16, 185, 129, 0.05) 0%, transparent 60%);">
-                    <div class="content-wrapper showcase-wrapper">
-                        <div class="product-header">
-                            <div class="header-left reveal-up">
-                                <h2 class="product-title"><span class="text-gradient"
-                                        style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Rishi RAG,</span> your data, made accessible</h2>
-                            </div>
-                            <div class="header-right reveal-up" style="transition-delay: 100ms;">
-                                <p class="product-desc">
-                                    Rishi RAG instantly ingests complex technical documentation and knowledgebases - PDFs, CAD schematics, maintenance excels, SOPs, etc.
-                                    Interact with static data and get immediate, source-cited answers.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="rishi-interactive-container reveal-up" style="transition-delay: 200ms;">
-                            
-                            <div class="rag-document-sidebar">
-                                <div class="rag-sb-title">Ingested Knowledge Base</div>
-                                <div class="rag-file-list">
-                                    <div class="rag-file-item">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                                        <div class="file-meta"><span>O&M-Manual-Spindle.pdf</span><small>Parsed & Indexed</small></div>
-                                    </div>
-                                    <div class="rag-file-item">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                                        <div class="file-meta"><span>Pneumatic-Schematic-Line3.dwg</span><small>Vector Mapped</small></div>
-                                    </div>
-                                    <div class="rag-file-item">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                                        <div class="file-meta"><span>SOP-Changeover-v2.docx</span><small>Grounded</small></div>
-                                    </div>
-                                </div>
-                                <div class="rag-sb-footer">
-                                    <div class="rag-upload-piston"><span class="upload-pulse-node"></span> Continuous Sync Stable</div>
-                                </div>
-                            </div>
-
-                            <div class="rishi-bot-main">
-                                
-                                <div id="rag-home-screen" class="rishi-home-screen">
-                                    <div class="rishi-greeting">
-                                        <div class="rishi-glow-logo">
-                                            <img src="./assets/images/rishi-product-logo.png" alt="Rishi Product Logo">
-                                        </div>
-                                        <h3>Rishi RAG</h3>
-                                        <p>Query documents using plain, natural language</p>
-                                    </div>
-
-                                    <div class="rag-input-wrapper-row">
-                                        <input type="text" id="rag-chat-input" placeholder="Ask about tolerances, specs, or SOP steps...">
-                                        <button id="rag-submit-trigger" class="rag-send-icon-btn" aria-label="Execute vector query">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                                        </button>
-                                    </div>
-
-                                    <div class="rag-presets-container">
-                                        <button class="rag-sample-pill">What is the exact torque specification for the main cylinder locknut?</button>
-                                        <button class="rag-sample-pill">Show me the pneumatic pressure thresholds for Station 4 from the DWG file.</button>
-                                        <button class="rag-sample-pill">What are the safety steps required if tool alignment fails during changeover?</button>
-                                    </div>
-                                </div>
-
-                                <div id="rag-chat-screen" class="rishi-chat-screen" style="display: none;">
-                                    <div class="r-chat-history" id="rag-chat-history"></div>
-                                    
-                                    <div class="rag-floating-input-container">
-                                        <input type="text" id="rag-floating-input" placeholder="Ask a consecutive follow-up question...">
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section> 
-
--->
-
-
-    <section class="testimonials-section" id="testimonials">
-        <div class="text-center">
-            <h2 class="section-heading reveal-up">Loved by the people on the floor.</h2>
-            <p class="section-subheading reveal-up" style="transition-delay: 100ms;">
-                See what engineers and plant managers have to say about Linecraft.
-            </p>
-        </div>
-
-        <div class="stagger-container reveal-up" style="transition-delay: 200ms;">
-            <div id="stagger-track" class="stagger-track"></div>
-
-            <div class="stagger-controls">
-                <button id="stagger-prev" class="stagger-btn" aria-label="Previous testimonial">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M15 18l-6-6 6-6" />
-                    </svg>
-                </button>
-                <button id="stagger-next" class="stagger-btn" aria-label="Next testimonial">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 18l6-6 6-6" />
-                    </svg>
-                </button>
             </div>
         </div>
     </section>
 
+    <!-- Social Proof / Staggered Testimonials Section -->
+    <section class="testimonials-deck-section" id="testimonials">
+        <div class="stage-boundary">
+            <div class="testimonials-intro">
+                <span class="section-kicker">VERIFIED IMPACT</span>
+                <h2 class="section-title">Loved by the people on the floor.</h2>
+                <p class="section-lead">See what engineers and plant managers have to say about Linecraft.</p>
+            </div>
 
-    <footer class="footer-section" id="footer">
-
-        <div class="footer-cta-wrapper reveal-up">
-            <div class="footer-cta-content">
-                <h2 class="footer-cta-title">Turn raw machine data <br> into unlocked factory capacity.</h2>
-                <p class="footer-cta-desc">We build industrial software applications that eliminate floor guesswork,
-                    isolate
-                    bottlenecks, and translate raw PLC telemetry into pure operational efficiency.</p>
-                <div class="footer-cta-buttons">
-                    <button class="primary-cta footer-primary-btn" data-open-modal="expert-modal">
-                        Consult an Expert
+            <div class="stagger-viewfield">
+                <div id="stagger-track" class="stagger-viewport"></div>
+                <div class="stagger-nav-dock">
+                    <button id="stagger-prev" class="dock-arrow-btn" aria-label="Previous card">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="m15 18-6-6 6-6" />
+                        </svg>
                     </button>
-                    <button class="secondary-cta footer-secondary-btn">
-                        <a href="./case-studies.html"><span>Read Case Studies</span></a>
+                    <span class="deck-divider"></span>
+                    <button id="stagger-next" class="dock-arrow-btn" aria-label="Next card">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
                     </button>
                 </div>
             </div>
-            <div class="footer-glow"></div>
+        </div>
+    </section>
+
+    <!-- Bottom Conversion Banner -->
+    <section class="pre-footer-banner">
+        <div class="stage-boundary">
+            <div class="dark-banner-container">
+                <div class="banner-grid-overlay"></div>
+                <div class="banner-content-stack">
+                    <h2 class="banner-h2">Turn raw machine data into capacity you can actually use.</h2>
+                    <p class="banner-subtext">We help manufacturing teams stop guessing. Linecraft turns raw PLC data
+                        into a clear picture of where you're losing time — and what to do about it.</p>
+                    <div class="banner-action-row">
+                        <button class="cta-banner-light" data-open-modal="expert-modal">Consult an Expert</button>
+                        <a href="./case-studies.html" class="cta-banner-ghost">Read Case Studies &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="stage-boundary footer-layout">
+            <div class="footer-meta-col">
+                <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
+                <p class="footer-mantra">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
+                <div class="trust-pill-badges">
+                    <img class="sprinto-badge" src="./assets/images/soc2.png" alt="SOC 2 Certified">
+                    <img class="sprinto-badge" src="./assets/images/gdpr.png" alt="GDPR Compliant">
+                </div>
+            </div>
+
+            <div class="footer-nav-grid">
+                <div class="footer-link-group">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./ikshana.html">Ikshana</a></li>
+                        <li><a href="https://rishi.linecraft.ai/" target="_blank" rel="noopener">Rishi AI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="./case-studies.html">Case Studies</a></li>
+                        <li><a href="./blog.html">Blogs</a></li>
+                        <li><a href="https://linecraft.gitbook.io/" target="_blank" rel="noopener">Knowledgebase</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="https://www.linkedin.com/company/linecraft-ai/jobs" target="_blank"
+                                rel="noopener">Careers</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
-        <div class="footer-main">
-            <div class="footer-grid"> <!--  -->
-
-                <div class="footer-brand-col">
-                    <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
-                    <p class="footer-tagline">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
-                    <div class="footer-socials">
-                        <a href="https://in.linkedin.com/company/linecraft-ai" aria-label="LinkedIn"
-                            class="social-link">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                            </svg>
-                        </a>
-                        <a href="https://www.youtube.com/channel/UC-NH3GzQRWtx8Utx55G3GLQ" aria-label="YouTube"
-                            class="social-link">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.53 3.5 12 3.5 12 3.5s-7.53 0-9.388.555A3.003 3.003 0 0 0 .502 6.163C0 8.023 0 12 0 12s0 3.977.502 5.837a3.003 3.003 0 0 0 2.11 2.108C4.47 20.5 12 20.5 12 20.5s7.53 0 9.388-.555a3.003 3.003 0 0 0 2.11-2.108C24 15.977 24 12 24 12s0-3.977-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="footer-badges">
-                        <img class="trust-badge" src="./assets/images/soc2.png"
-                            alt="Secured by Sprinto - SOC 2 Certified">
-                        <img class="trust-badge" src="./assets/images/gdpr.png"
-                            alt="Secured by Sprinto - GDPR Compliant">
-                    </div>
-                </div>
-
-                <div class="footer-links-wrapper">
-
-                    <div class="footer-link-col">
-                        <h4>Products</h4>
-                        <ul>
-                            <li><a href="ikshana.html">Ikshana</a></li>
-                            <li><a href="https://rishi.linecraft.ai/">Rishi AI</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-link-col">
-                        <h4>Resources</h4>
-                        <ul>
-                            <li><a href="./case-studies.html">Case Studies</a></li>
-                            <li><a href="blog.html">Blogs</a></li>
-                            <li><a href="https://linecraft.gitbook.io/">Knowledgebase</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-link-col">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="about.html">About Us</a></li>
-                            <li><a href="https://www.linkedin.com/company/linecraft-ai/jobs">Careers</a></li>
-                            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
-                            <li><a href="./cookie-policy.html">Cookie Policy</a></li>
-                        </ul>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
-                <div class="footer-bottom-links">
-                    <a href="https://www.wiproinfra.com/ombuds-process/">OMBUDS Policy</a>
-                    <a href="https://www.wiproinfra.com/cobc-policy/">COBC Policy</a>
-                    <a href="https://trust.linecraft.ai/">Trust Center</a>
-                </div>
+        <div class="stage-boundary footer-sub-bar">
+            <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
+            <div class="sub-links">
+                <a href="https://www.wiproinfra.com/ombuds-process/">OMBUDS Policy</a>
+                <a href="https://www.wiproinfra.com/cobc-policy/">COBC Policy</a>
+                <a href="https://trust.linecraft.ai/">Trust Center</a>
             </div>
         </div>
     </footer>
 
-    <!-- Appointment Scheduler / Lead Modal -->
-    <div id="expert-modal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-card">
-            <button id="close-modal-btn" class="modal-close-icon" aria-label="Close modal">&times;</button>
-
-            <!-- Initial Form State -->
+    <!-- Expert Lead Modal (Intercom clean dialog) -->
+    <div id="expert-modal" class="figma-modal-backdrop" aria-hidden="true">
+        <div class="modal-dialog-box" role="dialog" aria-modal="true">
+            <button id="close-modal-btn" class="dialog-close" aria-label="Close dialog">&times;</button>
             <div id="modal-form-container">
-                <div class="modal-header">
-                    <span class="modal-badge">Consult an Expert</span>
-                    <h3 class="modal-title">Get in touch with our team</h3>
-                    <p class="modal-desc">Leave your email and we will reach out shortly to schedule a session.</p>
+                <div class="dialog-header">
+                    <span class="dialog-kicker">TALK WITH US</span>
+                    <h3 class="dialog-title">Consult an Expert</h3>
+                    <p class="dialog-desc">Leave your email and we will reach out shortly to schedule a session.</p>
                 </div>
-
-                <form class="lead-form" id="lead-form">
-                    <div class="form-group">
+                <form class="lead-form-grid" id="lead-form">
+                    <div class="input-block">
                         <label for="lead-email">Work Email *</label>
-                        <input type="email" id="lead-email" class="modal-input" required
-                            placeholder="name@company.com" />
+                        <input type="email" id="lead-email" required placeholder="name@company.com">
                     </div>
-
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-name">Name</label>
-                        <input type="text" id="lead-name" class="modal-input" placeholder="John Doe" />
+                        <input type="text" id="lead-name" placeholder="John Doe">
                     </div>
-
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-notes">Plant / Machine Details</label>
-                        <textarea id="lead-notes" class="modal-input modal-textarea" rows="3"
+                        <textarea id="lead-notes" rows="3"
                             placeholder="Tell us about your machinery or goals..."></textarea>
                     </div>
-
-                    <button type="submit" id="lead-submit-btn" class="primary-cta modal-submit-btn">Request
+                    <button type="submit" id="lead-submit-btn" class="cta-figma-primary full-width">Request
                         Consultation</button>
                 </form>
             </div>
 
-            <!-- Success Message (Hidden by default) -->
-            <div id="modal-success-container" style="display: none; text-align: center; padding: 2rem 1rem;">
-                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #050040;">We'll reach out soon!</h3>
-                <p style="color: #64748b; max-width: 400px; margin: 0 auto 1.5rem auto;">
-                    Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
-                    email shortly.
-                </p>
-                <button id="success-close-btn" class="secondary-cta" style="margin: 0 auto;">Close</button>
+            <div id="modal-success-container" class="dialog-success-view" style="display: none;">
+                <span class="success-glyph">✓</span>
+                <h3>We'll reach out soon!</h3>
+                <p>Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
+                    email shortly.</p>
+                <button id="success-close-btn" class="cta-figma-secondary">Close</button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="./js/base.js"></script>
+    <script src="./js/index.js"></script>
 </body>
 
 </html>

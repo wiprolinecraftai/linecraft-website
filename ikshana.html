@@ -5,9 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ikshana: Data Collection & Analysis | Linecraft AI</title>
-    <link rel="icon" type="image/x-icon" href="./Favicon.svg">
-    <link rel="stylesheet" href="./styles.css">
-    <link rel="icon" href="./assets/images/Favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="./assets/images/Favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/ikshana.css">
     <!-- Clarity integration -->
     <script type="text/javascript">
         (function (c, l, a, r, i, t, y) {
@@ -24,216 +29,233 @@
     <script id="cookieyes" type="text/javascript"
         src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/script.js"></script>
     <!-- End cookieyes banner -->
-     <!-- Start CookieYes cookie policy -->
-<script id="cky-cookie-policy" type="text/javascript" src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/cookie-policy/script.js"></script>
-<!-- End CookieYes cookie policy -->
- <!-- Start CookieYes privacy policy -->
-<script id="cky-privacy-policy" type="text/javascript" src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/privacy-policy/script.js"></script>
-<!-- End CookieYes privacy policy -->
+    <!-- Start CookieYes cookie policy -->
+    <script id="cky-cookie-policy" type="text/javascript"
+        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/cookie-policy/script.js"></script>
+    <!-- End CookieYes cookie policy -->
+    <!-- Start CookieYes privacy policy -->
+    <script id="cky-privacy-policy" type="text/javascript"
+        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/privacy-policy/script.js"></script>
+    <!-- End CookieYes privacy policy -->
 </head>
 
-<body>
-    <!-- Navbar S -->
-    <nav class="navbar">
-        <div class="logo-container">
-            <a href="./index.html">
-                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+<body class="figma-grid-canvas">
+
+    <!-- Floating Nav Header (Intercom pill style) -->
+    <header class="header-container">
+        <nav class="nav-dock" aria-label="Main Navigation">
+            <a href="./index.html" class="nav-brand">
+                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
             </a>
-        </div>
-        <!-- Navbar menu S -->
-        <div id="menu" class="menu" aria-hidden="true">
-            <!-- 1. Products (Moved Before Solutions) -->
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <div class="nav-title-container">
-                        <span class="nav-title">Ikshana</span>
-                    </div>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="https://rishi.linecraft.ai/"  class="dropdown-item mt-2">
-                        <div class="dropdown-data-container">
-                            <img class="rishi-icon" src="./assets/images/rishi-circle.png" alt="Ikshana">
-                            <div class="dropdown-text-container">
-                                <span class="dropdown-title">Rishi</span>
-                                <span class="dropdown-desc">The Industrial Agentic AI Platform</span>
+
+            <div class="nav-links-cluster" id="nav-menu">
+                <div class="nav-dropdown" data-dropdown="products">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Products</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./ikshana.html" class="popover-item">
+                            <span class="item-icon-box blue"><img src="./assets/images/ikshana-logo.png"
+                                    alt="Ikshana"></span>
+                            <div>
+                                <strong>Ikshana</strong>
+                                <p>Manufacturing Analytics</p>
                             </div>
-                        </div>
-                    </a>
+                        </a>
+                        <a href="https://rishi.linecraft.ai/" class="popover-item">
+                            <span class="item-icon-box purple"><img src="./assets/images/rishi-circle.png"
+                                    alt="Rishi"></span>
+                            <div>
+                                <strong>Rishi</strong>
+                                <p>Manufacturing Agentic AI</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="modules">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Modules</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover modules-mega">
+                        <a href="#mod-dashboard" class="popover-item">
+                            <div>
+                                <strong>Dashboards</strong>
+                                <p>Line metrics and KPIs at a glance</p>
+                            </div>
+                        </a>
+                        <a href="#mod-machine" class="popover-item">
+                            <div>
+                                <strong>Machine Monitoring</strong>
+                                <p>Track key parameters on every asset</p>
+                            </div>
+                        </a>
+                        <a href="#mod-production" class="popover-item">
+                            <div>
+                                <strong>Production Overview</strong>
+                                <p>Hit line targets, monitor pacing</p>
+                            </div>
+                        </a>
+                        <a href="#mod-bottleneck" class="popover-item">
+                            <div>
+                                <strong>Bottleneck Analysis</strong>
+                                <p>Find the real constraint on your line</p>
+                            </div>
+                        </a>
+                        <a href="#mod-critical" class="popover-item">
+                            <div>
+                                <strong>Critical Machines</strong>
+                                <p>Track assets critical to production</p>
+                            </div>
+                        </a>
+                        <a href="#mod-loss" class="popover-item">
+                            <div>
+                                <strong>Loss Management</strong>
+                                <p>See losses attributed automatically</p>
+                            </div>
+                        </a>
+                        <a href="#mod-part" class="popover-item">
+                            <div>
+                                <strong>Part Tracing</strong>
+                                <p>Trace a part's lifecycle on the line</p>
+                            </div>
+                        </a>
+                        <a href="#mod-alerts" class="popover-item">
+                            <div>
+                                <strong>Condition Monitoring</strong>
+                                <p>Get alerted before downtime hits</p>
+                            </div>
+                        </a>
+                        <a href="#mod-reports" class="popover-item">
+                            <div>
+                                <strong>Reports</strong>
+                                <p>Schedule reports from templates</p>
+                            </div>
+                        </a>
+                        <a href="#mod-config" class="popover-item">
+                            <div>
+                                <strong>Configuration Manager</strong>
+                                <p>Map your tags in a visual editor</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="resources">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Resources</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./case-studies.html" class="popover-item">
+                            <div>
+                                <strong>Case Studies</strong>
+                                <p>See how top factories use Linecraft</p>
+                            </div>
+                        </a>
+                        <a href="./blog.html" class="popover-item">
+                            <div>
+                                <strong>Blogs</strong>
+                                <p>Latest insights on manufacturing AI</p>
+                            </div>
+                        </a>
+                        <a href="https://linecraft.gitbook.io" class="popover-item" target="_blank" rel="noopener">
+                            <div>
+                                <strong>Knowledgebase</strong>
+                                <p>Product docs, guides and setup steps</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="company">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Company</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./about.html" class="popover-item">
+                            <div>
+                                <strong>About Us</strong>
+                                <p>Our mission and team</p>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/company/linecraft-ai/jobs" class="popover-item"
+                            target="_blank" rel="noopener">
+                            <div>
+                                <strong>Careers</strong>
+                                <p>Open roles at Linecraft AI</p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <!-- 2. Solutions -->
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Modules</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+            <div class="nav-action-group">
+                <button class="cta-pill-dark" data-open-modal="expert-modal">Schedule Demo</button>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span></span><span></span>
                 </button>
-                <div class="dropdown-menu">
-                    <a href="#mod-dashboard" class="dropdown-item">
-                        <span class="dropdown-title">Dashboards</span>
-                        <span class="dropdown-desc">View line metrics and KPIs in a single glance</span>
-                    </a>
-                    <a href="#mod-machine" class="dropdown-item">
-                        <span class="dropdown-title">Machine Monitoring</span>
-                        <span class="dropdown-desc">Monitor key KPIs of all your assets</span>
-                    </a>
-                    <a href="#mod-production" class="dropdown-item">
-                        <span class="dropdown-title">Production Overview</span>
-                        <span class="dropdown-desc">Meet your line targets and monitor production</span>
-                    </a>
-                    <a href="#mod-bottleneck" class="dropdown-item">
-                        <span class="dropdown-title">Bottlenecks</span>
-                        <span class="dropdown-desc">Analyze top bottleneck assets with resolution opportunities</span>
-                    </a>
-                    <a href="#mod-critical" class="dropdown-item">
-                        <span class="dropdown-title">Critical Assets</span>
-                        <span class="dropdown-desc">Track assets which are critical to your production</span>
-                    </a>
-                    <a href="#mod-loss" class="dropdown-item">
-                        <span class="dropdown-title">Loss Management</span>
-                        <span class="dropdown-desc">Analyze automatically attributed losses</span>
-                    </a>
-                    <a href="#mod-part" class="dropdown-item">
-                        <span class="dropdown-title">Part Tracing</span>
-                        <span class="dropdown-desc">Trace lifecycle of parts moving throughout your line</span>
-                    </a>
-                    <a href="#mod-alerts" class="dropdown-item">
-                        <span class="dropdown-title">Condition Monitoring</span>
-                        <span class="dropdown-desc">Set alerts to stay informed of all deviations in your line</span>
-                    </a>
-                    <a href="#mod-reports" class="dropdown-item">
-                        <span class="dropdown-title">Reports</span>
-                        <span class="dropdown-desc">Create and schedule reports using out-of-the-box templates</span>
-                    </a>
-                    <a href="#mod-config" class="dropdown-item">
-                        <span class="dropdown-title">Configuration Manager</span>
-                        <span class="dropdown-desc">Model, formulate and configure your digital</span>
-                    </a>
-                </div>
             </div>
+        </nav>
+    </header>
 
-            <!-- 3. Resources -->
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Resources</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="./case-studies.html" class="dropdown-item">
-                        <span class="dropdown-title">Case Studies</span>
-                        <span class="dropdown-desc">See how top factories use Linecraft</span>
-                    </a>
-                    <a href="./blog.html" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Blog</span>
-                        <span class="dropdown-desc">Latest insights on manufacturing AI</span>
-                    </a>
-                    <a href="https://linecraft.gitbook.io" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Knowledgebase</span>
-                        <span class="dropdown-desc">Understand our product more deeply</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 4. Company -->
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Company</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="about.html" class="dropdown-item">
-                        <span class="dropdown-title">About Us</span>
-                        <span class="dropdown-desc">Our mission and team</span>
-                    </a>
-                    <a href="https://www.linkedin.com/company/linecraft-ai/jobs" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Careers</span>
-                        <span class="dropdown-desc">Join the intelligence engine</span>
-                    </a>
-                </div>
-            </div>
-
-            <button id="close-menu" class="close-menu-btn" aria-label="Close menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                </svg>
-            </button>
-        </div>
-        <!-- Navbar menu E -->
-
-        <button class="desktop-cta" data-open-modal="expert-modal">
-            Schedule Demo
-        </button>
-
-        <button id="open-menu" class="open-menu-btn" aria-label="Open menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M4 12h16" />
-                <path d="M4 18h16" />
-                <path d="M4 6h16" />
-            </svg>
-        </button>
-    </nav>
-    <!-- Navbar E -->
-    <!-- Product Hero S (Light Theme) -->
+    <!-- Product Hero -->
     <header class="prod-hero-section">
-        <div class="prod-container reveal-up">
-            <h1 class="hero-title">Ikshana, The backbone of your factory.</h1>
-            <p class="hero-subtitle">From data collection to advanced analytics, our modules cover it all. Connect your
-                PLCs in minutes
-                and get sub-second visibility into every machine and its parameters.</p>
-            <div class="prod-hero-actions">
-                <button class="primary-cta" data-open-modal="expert-modal">Schedule Demo</button>
-                <button class="secondary-cta">
-                    <a href="https://linecraft.gitbook.io/knowledgebase"><span>Read the Docs</span></a>
-                </button>
+        <div class="stage-boundary prod-hero-grid">
+            <div class="prod-hero-copy reveal-up">
+                <span class="section-kicker">IKSHANA · MANUFACTURING ANALYTICS</span>
+                <h1 class="prod-hero-title">Real-Time Visibility Into Every Machine on the Line.</h1>
+                <p class="prod-hero-lead">Connect your PLCs in minutes and get sub-second visibility into every
+                    machine — from raw data collection to production-ready analytics.</p>
+                <div class="prod-hero-actions">
+                    <button class="cta-figma-primary" data-open-modal="expert-modal">Schedule Demo</button>
+                    <a href="https://linecraft.gitbook.io/knowledgebase" class="cta-figma-secondary">Read the
+                        Docs</a>
+                </div>
             </div>
         </div>
 
-        <!-- Hero UI Mockup -->
-        <div class="prod-hero-mockup reveal-up" style="transition-delay: 200ms;">
-            <img src="./assets/images/ikshana-hero-img.png" alt="Ikshana Dashboard Overview">
+        <div class="prod-hero-mockup reveal-up">
+            <div class="stage-boundary">
+                <img src="./assets/images/ikshana-hero-img.png" alt="Ikshana dashboard overview">
+            </div>
         </div>
     </header>
-    <!-- Product Hero E -->
-    <section class="module-explorer-section">
-        <div class="prod-container">
 
-            <div class="me-header reveal-up">
-                <h2>Everything you need to optimize production.</h2>
-                <p>Explore the 8 core modules that power the Ikshana intelligence engine.</p>
+    <!-- Module Explorer -->
+    <section class="module-explorer-section">
+        <div class="stage-boundary">
+            <div class="canvas-header-spec reveal-up">
+                <span class="section-kicker">PRODUCT MODULES</span>
+                <h2 class="section-title">Everything You Need to Optimize Production.</h2>
+                <p class="section-lead">10 core modules power the Ikshana intelligence engine — explore each one
+                    below.</p>
             </div>
 
             <div class="me-layout">
-
-                <aside class="me-sidebar hidden-mobile">
+                <aside class="me-sidebar">
                     <div class="me-sticky-nav">
                         <ul class="me-nav-list" id="module-nav">
-                            <li><a href="#mod-dashboard" class="me-link active">Dashboard</a></li>
+                            <li><a href="#mod-dashboard" class="me-link active">Dashboards</a></li>
                             <li><a href="#mod-machine" class="me-link">Machine Monitoring</a></li>
                             <li><a href="#mod-production" class="me-link">Production Overview</a></li>
                             <li><a href="#mod-bottleneck" class="me-link">Bottleneck Analysis</a></li>
-                            <li><a href="#mod-critical" class="me-link">Critical Machine</a></li>
+                            <li><a href="#mod-critical" class="me-link">Critical Machines</a></li>
                             <li><a href="#mod-loss" class="me-link">Loss Management</a></li>
                             <li><a href="#mod-part" class="me-link">Part Tracing</a></li>
                             <li><a href="#mod-alerts" class="me-link">Condition Monitoring</a></li>
@@ -244,269 +266,237 @@
                 </aside>
 
                 <div class="me-content">
-
-                    <div class="module-card reveal-up" id="mod-dashboard">
-                        <div class="mc-icon"><img src="./assets/images/dashboard.png" alt="Icon"></div>
-                        <h3 class="mc-title">Templatized & Customizable Dashboards</h3>
+                    <article class="module-card" id="mod-dashboard">
+                        <div class="mc-icon"><img src="./assets/images/dashboard.png" alt=""></div>
+                        <h3 class="mc-title">Templatized &amp; Customizable Dashboards</h3>
                         <p class="mc-desc">View your line metrics and KPIs in a single glance. Customize views for
-                            operators, plant managers, and executives so everyone sees the data that matters most to
-                            their targets.</p>
+                            operators, plant managers and executives, so everyone sees the data that matters most to
+                            them.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Real-time OEE tracking</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Custom KPI widget builder</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-dashboard.png" alt="Dashboard UI">
+                            <img src="./assets/images/ikshana-dashboard.png" alt="Dashboard module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-machine">
-                        <div class="mc-icon"><img src="./assets/images/heatmap.png" alt="Icon"></div>
-                        <h3 class="mc-title">Real-time & Historical Machine Monitoring</h3>
-                        <p class="mc-desc">Go beyond basic up/down status. Monitor key physical parameters—like
-                            temperature, pressure, and clamp times—for all cells on your line polled at sub-second
+                    <article class="module-card" id="mod-machine">
+                        <div class="mc-icon"><img src="./assets/images/heatmap.png" alt=""></div>
+                        <h3 class="mc-title">Real-Time &amp; Historical Machine Monitoring</h3>
+                        <p class="mc-desc">Go beyond a simple up/down status. Monitor key physical parameters — like
+                            temperature, pressure and clamp times — for every cell on your line, polled at sub-second
                             intervals.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> High-frequency telemetry</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Live state heatmaps</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-machine-monitoring.png" alt="Machine Monitoring UI">
+                            <img src="./assets/images/ikshana-machine-monitoring.png"
+                                alt="Machine monitoring module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-production">
-                        <div class="mc-icon"><img src="./assets/images/production.png" alt="Icon"></div>
+                    <article class="module-card" id="mod-production">
+                        <div class="mc-icon"><img src="./assets/images/production.png" alt=""></div>
                         <h3 class="mc-title">Production Overview</h3>
-                        <p class="mc-desc">Ensure your line is meeting targets and monitor shift-level production pacing
-                            in real-time. Compare output across shifts, days, and historical benchmarks.</p>
+                        <p class="mc-desc">See whether your line is meeting targets and monitor shift-level pacing in
+                            real time. Compare output across shifts, days and historical benchmarks.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Shift-to-shift comparisons</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Target vs. Actual pacing</li>
+                                </svg> Target vs. actual pacing</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-production-overview.png" alt="Production Overview UI">
+                            <img src="./assets/images/ikshana-production-overview.png"
+                                alt="Production overview module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-bottleneck">
-                        <div class="mc-icon"><img src="./assets/images/bottleneck.png" alt="Icon"></div>
-                        <h3 class="mc-title">Bottlenecks Analysis</h3>
-                        <p class="mc-desc">Automatically analyze which machines are the true constraints on your line.
-                            Stop wasting CapEx optimizing the wrong stations by letting Ikshana's algorithm identify the
-                            flow restrictors.</p>
+                    <article class="module-card" id="mod-bottleneck">
+                        <div class="mc-icon"><img src="./assets/images/bottleneck.png" alt=""></div>
+                        <h3 class="mc-title">Bottleneck Analysis</h3>
+                        <p class="mc-desc">Automatically find which machines are the real constraint on your line.
+                            Stop spending money optimizing the wrong stations — let Ikshana's algorithm identify the
+                            actual flow restrictor.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Algorithmic constraint identification</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                                </svg> Automatic constraint detection</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> CapEx ROI projection</li>
+                                </svg> Investment payback estimate</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-bottlenecks.png" alt="Loss UI">
+                            <img src="./assets/images/ikshana-bottlenecks.png" alt="Bottleneck analysis module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-critical">
-                        <div class="mc-icon"><img src="./assets/images/critical.png" alt="Icon"></div>
+                    <article class="module-card" id="mod-critical">
+                        <div class="mc-icon"><img src="./assets/images/critical.png" alt=""></div>
                         <h3 class="mc-title">Critical Machine Analysis</h3>
-                        <p class="mc-desc">Drill down into specific assets that require elevated monitoring based on
-                            historical criticality parameters. Set up SMS and email alerts for specific micro-fault
-                            conditions.</p>
+                        <p class="mc-desc">Drill down into the specific assets that need closer monitoring, based on
+                            historical criticality. Set up SMS and email alerts for specific micro-fault conditions.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Condition-based triggers</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Multi-channel alerting</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-critical-machines.png" alt="Loss UI">
+                            <img src="./assets/images/ikshana-critical-machines.png" alt="Critical machine analysis module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-loss">
-                        <div class="mc-icon"><img src="./assets/images/loss-management.png" alt="Icon"></div>
-                        <h3 class="mc-title">Loss Attribution & Analysis</h3>
+                    <article class="module-card" id="mod-loss">
+                        <div class="mc-icon"><img src="./assets/images/loss-management.png" alt=""></div>
+                        <h3 class="mc-title">Loss Attribution &amp; Analysis</h3>
                         <p class="mc-desc">Stop guessing why you missed shift targets. Ikshana automatically captures
-                            and categorizes every micro-stoppage, allowing you to analyze each loss instance and its
-                            root cause instantly.</p>
+                            and categorizes every micro-stoppage, so you can analyze each loss and its root cause
+                            instantly.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Auto-categorization of faults</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                                </svg> Automatic fault categorization</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Waterfall loss charts</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-loss-management.png" alt="Loss UI">
+                            <img src="./assets/images/ikshana-loss-management.png" alt="Loss management module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-part">
-                        <div class="mc-icon"><img src="./assets/images/part-tracing.png" alt="Icon"></div>
+                    <article class="module-card" id="mod-part">
+                        <div class="mc-icon"><img src="./assets/images/part-tracing.png" alt=""></div>
                         <h3 class="mc-title">Lifecycle Part Tracing</h3>
-                        <p class="mc-desc">Trace the exact lifecycle of a specific part throughout the entire production
-                            line. Track all associated quality parameters and environmental conditions at the exact
-                            moment the part was processed.</p>
+                        <p class="mc-desc">Trace the exact lifecycle of a specific part through the entire production
+                            line, including every quality parameter and environmental condition at the moment it was
+                            processed.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Serial number genealogy</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Quality parameter stamping</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-part-tracing.png" alt="Part UI">
+                            <img src="./assets/images/ikshana-part-tracing.png" alt="Part tracing module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-alerts">
-                        <div class="mc-icon"><img src="./assets/images/alerts.png" alt="Icon"></div>
-                        <h3 class="mc-title">Real-time, Configuratble Alerts</h3>
-                        <p class="mc-desc">Trace the exact lifecycle of a specific part throughout the entire production
-                            line. Track all associated quality parameters and environmental conditions at the exact
-                            moment the part was processed.</p>
+                    <article class="module-card" id="mod-alerts">
+                        <div class="mc-icon"><img src="./assets/images/alerts.png" alt=""></div>
+                        <h3 class="mc-title">Real-Time, Configurable Alerts</h3>
+                        <p class="mc-desc">Get notified the moment a machine deviates from its normal range — before a
+                            micro-fault turns into unplanned downtime. Set thresholds per machine, per shift, or per
+                            line.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Serial number genealogy</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                                </svg> Configurable threshold alerts</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Quality parameter stamping</li>
+                                </svg> SMS &amp; email notifications</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-alerts.png" alt="Part UI">
+                            <img src="./assets/images/ikshana-alerts.png" alt="Condition monitoring module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-reports">
-                        <div class="mc-icon"><img src="./assets/images/report.png" alt="Icon"></div>
+                    <article class="module-card" id="mod-reports">
+                        <div class="mc-icon"><img src="./assets/images/report.png" alt=""></div>
                         <h3 class="mc-title">Industry-Standard Reports</h3>
-                        <p class="mc-desc">View your line metrics and KPIs in a single glance. Customize views for
-                            operators, plant managers, and executives so everyone sees the data that matters most to
-                            their targets.</p>
+                        <p class="mc-desc">Create and schedule reports using out-of-the-box templates, or build your
+                            own — so plant managers and executives get the numbers they need without asking someone
+                            to pull a spreadsheet.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Real-time OEE tracking</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                                </svg> Scheduled report delivery</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Custom KPI widget builder</li>
+                                </svg> Out-of-the-box templates</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-reports.png" alt="Dashboard UI">
+                            <img src="./assets/images/ikshana-reports.png" alt="Reports module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
+                    </article>
 
-                    <div class="module-card reveal-up" id="mod-config" style="margin-bottom: 0;">
-                        <div class="mc-icon"><img src="./assets/images/config.png" alt="Icon"></div>
+                    <article class="module-card" id="mod-config" style="margin-bottom: 0;">
+                        <div class="mc-icon"><img src="./assets/images/config.png" alt=""></div>
                         <h3 class="mc-title">Configuration Manager</h3>
-                        <p class="mc-desc">Model, formulate, and map your raw PLC tags to our standardized semantic data
-                            ontologies in minutes using a visual interface. No custom ladder logic or edge-code
-                            required.</p>
+                        <p class="mc-desc">Map your raw PLC tags to standardized data definitions in minutes, using a
+                            visual interface — no custom ladder logic or edge code required.</p>
                         <ul class="mc-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg> Visual tag mapping</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db6ccc"
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Semantic ontology alignment</li>
+                                </svg> Standardized tag definitions</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-config-manager.png" alt="Config UI">
+                            <img src="./assets/images/ikshana-config-manager.png" alt="Configuration manager module screenshot">
                         </div>
-                        <div class="mc-read-more">
-                            <a href="#">Read More</a>
-                        </div>
-                    </div>
-
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- How It Works -->
     <section class="how-it-works-section">
-        <div class="prod-container">
-
-            <div class="me-header reveal-up">
-                <h2>The Blueprint to Factory Intelligence</h2>
-                <p>Five simple phases that take you from raw machine signals to automated, floor-wide optimization.</p>
+        <div class="stage-boundary">
+            <div class="canvas-header-spec reveal-up">
+                <span class="section-kicker">HOW IT WORKS</span>
+                <h2 class="section-title">The Blueprint to Factory Intelligence</h2>
+                <p class="section-lead">Five phases that take you from raw machine signals to floor-wide
+                    optimization.</p>
             </div>
 
             <div class="hiw-layout">
                 <div class="hiw-steps-pane">
-
                     <div class="hiw-step-row active" data-step="1">
                         <div class="hiw-step-number">01</div>
                         <div class="hiw-step-content">
                             <h3>Setup</h3>
-                            <p>An <strong>Industrial PC or edge device</strong> is deployed at your site. It securely
-                                bridges your floor without modifying a single line of existing PLC logic or risking
-                                ongoing production interference.</p>
+                            <p>We install an <strong>edge device at your site</strong> that connects to your machines
+                                without touching a single line of existing PLC logic or interrupting production.</p>
                         </div>
                     </div>
 
@@ -514,9 +504,9 @@
                         <div class="hiw-step-number">02</div>
                         <div class="hiw-step-content">
                             <h3>Listen</h3>
-                            <p>High-frequency data is silently <strong>collected via secure, industry-standard
-                                    protocols</strong> and instantly piped to your choice of an on-premise server or our
-                                protected cloud stack.</p>
+                            <p>The device collects <strong>high-frequency data using secure, industry-standard
+                                    protocols</strong> and sends it to your choice of on-premise server or our
+                                secured cloud.</p>
                         </div>
                     </div>
 
@@ -524,9 +514,8 @@
                         <div class="hiw-step-number">03</div>
                         <div class="hiw-step-content">
                             <h3>Learn</h3>
-                            <p>Aggregated raw parameters are fed directly into the productivity suite to <strong>build
-                                    and train a machine learning-based model</strong> mapped uniquely to your physical
-                                line dynamics.</p>
+                            <p>We feed the collected data into our ML pipeline to <strong>train a model that reflects
+                                    your specific line</strong> — not a generic template.</p>
                         </div>
                     </div>
 
@@ -534,9 +523,8 @@
                         <div class="hiw-step-number">04</div>
                         <div class="hiw-step-content">
                             <h3>Track</h3>
-                            <p>Once modeled, <strong>performance metrics and KPIs are tracked and analyzed</strong> in
-                                real time via a fast, user-friendly dashboard canvas built for clear situational
-                                awareness.</p>
+                            <p>Once modeled, <strong>performance metrics and KPIs are tracked in real time</strong>
+                                on a fast, uncluttered dashboard built for a quick read at a glance.</p>
                         </div>
                     </div>
 
@@ -544,12 +532,10 @@
                         <div class="hiw-step-number">05</div>
                         <div class="hiw-step-content">
                             <h3>Recommend</h3>
-                            <p>Proprietary algorithms continually evaluate data trends to generate <strong>actionable
-                                    suggestions and recommendations</strong>, stopping micro-faults before they snowball
-                                into hard downtime.</p>
+                            <p>Ikshana continuously watches for <strong>early warning signs and recommends
+                                    fixes</strong> — before a micro-fault becomes real downtime.</p>
                         </div>
                     </div>
-
                 </div>
 
                 <div class="hiw-visual-pane">
@@ -561,7 +547,7 @@
 
                         <div class="blueprint-canvas">
                             <div class="bp-graphic-wrapper" id="bp-graphics">
-                                <div class="bp-node-element edge-device pulse-blue">PLC Edge</div>
+                                <div class="bp-node-element edge-device">PLC Edge</div>
                                 <div class="bp-connector-line"></div>
                                 <div class="bp-node-element server-cloud">Database Storage</div>
                                 <div class="bp-connector-line dashed"></div>
@@ -570,158 +556,126 @@
                         </div>
 
                         <div class="blueprint-footer">
-                            <p id="bp-footer-text">Awaiting phase transition...</p>
+                            <p id="bp-footer-text">Status: Secure connection formed. Edge container is polling
+                                registers at sub-second speeds. No PLC disruptions.</p>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- Footer S -->
-    <footer class="footer-section" id="footer">
-
-        <div class="footer-cta-wrapper reveal-up">
-            <div class="footer-cta-content">
-                <h2 class="footer-cta-title">Ready to uncover your hidden capacity?</h2>
-                <p class="footer-cta-desc">Join industry leaders using Linecraft to push the boundaries of manufacturing
-                    intelligence.</p>
-                <div class="footer-cta-buttons">
-                    <button class="primary-cta footer-primary-btn" data-open-modal="expert-modal">Schedule Demo</button>
-                    <button class="secondary-cta footer-secondary-btn">
-                        <a href="case-studies.html"><span>Read Case Studies</span></a>
-                    </button>
+    <!-- Bottom Conversion Banner -->
+    <section class="pre-footer-banner">
+        <div class="stage-boundary">
+            <div class="dark-banner-container">
+                <div class="banner-grid-overlay"></div>
+                <div class="banner-content-stack">
+                    <h2 class="banner-h2">See exactly where your line is losing time.</h2>
+                    <p class="banner-subtext">Join manufacturing teams already using Ikshana to catch bottlenecks,
+                        cut micro-stoppages, and get more from the equipment they already have.</p>
+                    <div class="banner-action-row">
+                        <button class="cta-banner-light" data-open-modal="expert-modal">Schedule Demo</button>
+                        <a href="./case-studies.html" class="cta-banner-ghost">Read Case Studies &rarr;</a>
+                    </div>
                 </div>
             </div>
-            <div class="footer-glow"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="stage-boundary footer-layout">
+            <div class="footer-meta-col">
+                <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
+                <p class="footer-mantra">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
+                <div class="trust-pill-badges">
+                    <img class="sprinto-badge" src="./assets/images/soc2.png" alt="SOC 2 Certified">
+                    <img class="sprinto-badge" src="./assets/images/gdpr.png" alt="GDPR Compliant">
+                </div>
+            </div>
+
+            <div class="footer-nav-grid">
+                <div class="footer-link-group">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./ikshana.html">Ikshana</a></li>
+                        <li><a href="https://rishi.linecraft.ai/" target="_blank" rel="noopener">Rishi AI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="./case-studies.html">Case Studies</a></li>
+                        <li><a href="./blog.html">Blogs</a></li>
+                        <li><a href="https://linecraft.gitbook.io/" target="_blank" rel="noopener">Knowledgebase</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="https://www.linkedin.com/company/linecraft-ai/jobs" target="_blank"
+                                rel="noopener">Careers</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
-        <div class="footer-main">
-            <div class="footer-grid"> <!--  -->
-
-                <div class="footer-brand-col">
-                    <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
-                    <p class="footer-tagline">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
-                    <div class="footer-socials">
-                        <a href="https://in.linkedin.com/company/linecraft-ai" aria-label="LinkedIn"
-                            class="social-link">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                            </svg>
-                        </a>
-                        <a href="https://www.youtube.com/channel/UC-NH3GzQRWtx8Utx55G3GLQ" aria-label="YouTube"
-                            class="social-link">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.53 3.5 12 3.5 12 3.5s-7.53 0-9.388.555A3.003 3.003 0 0 0 .502 6.163C0 8.023 0 12 0 12s0 3.977.502 5.837a3.003 3.003 0 0 0 2.11 2.108C4.47 20.5 12 20.5 12 20.5s7.53 0 9.388-.555a3.003 3.003 0 0 0 2.11-2.108C24 15.977 24 12 24 12s0-3.977-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="footer-badges">
-                        <img class="trust-badge" src="./assets/images/soc2.png"
-                            alt="Secured by Sprinto - SOC 2 Certified">
-                        <img class="trust-badge" src="./assets/images/gdpr.png"
-                            alt="Secured by Sprinto - GDPR Compliant">
-                    </div>
-                </div>
-
-                <div class="footer-links-wrapper">
-
-                    <div class="footer-link-col">
-                        <h4>Products</h4>
-                        <ul>
-                            <li><a href="ikshana.html">Ikshana</a></li>
-                            <li><a href="https://rishi.linecraft.ai/">Rishi AI</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-link-col">
-                        <h4>Resources</h4>
-                        <ul>
-                            <li><a href="./case-studies.html">Case Studies</a></li>
-                            <li><a href="blog.html">Blogs</a></li>
-                            <li><a href="https://linecraft.gitbook.io/">Knowledgebase</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-link-col">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="about.html">About Us</a></li>
-                            <li><a href="https://www.linkedin.com/company/linecraft-ai/jobs">Careers</a></li>
-                            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
-                            <li><a href="./cookie-policy.html">Cookie Policy</a></li>
-                        </ul>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
-                <div class="footer-bottom-links">
-                    <a href="https://www.wiproinfra.com/ombuds-process/">OMBUDS Policy</a>
-                    <a href="https://www.wiproinfra.com/cobc-policy/">COBC Policy</a>
-                    <a href="https://trust.linecraft.ai/">Trust Center</a>
-                </div>
+        <div class="stage-boundary footer-sub-bar">
+            <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
+            <div class="sub-links">
+                <a href="https://www.wiproinfra.com/ombuds-process/">OMBUDS Policy</a>
+                <a href="https://www.wiproinfra.com/cobc-policy/">COBC Policy</a>
+                <a href="https://trust.linecraft.ai/">Trust Center</a>
             </div>
         </div>
     </footer>
-    <!-- Footer E -->
 
-    <!-- Appointment Scheduler / Lead Modal -->
-    <div id="expert-modal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-card">
-            <button id="close-modal-btn" class="modal-close-icon" aria-label="Close modal">&times;</button>
-
-            <!-- Initial Form State -->
+    <!-- Expert Lead Modal (Intercom clean dialog) -->
+    <div id="expert-modal" class="figma-modal-backdrop" aria-hidden="true">
+        <div class="modal-dialog-box" role="dialog" aria-modal="true">
+            <button id="close-modal-btn" class="dialog-close" aria-label="Close dialog">&times;</button>
             <div id="modal-form-container">
-                <div class="modal-header">
-                    <span class="modal-badge">Consult an Expert</span>
-                    <h3 class="modal-title">Get in touch with our team</h3>
-                    <p class="modal-desc">Leave your email and we will reach out shortly to schedule a session.</p>
+                <div class="dialog-header">
+                    <span class="dialog-kicker">TALK WITH US</span>
+                    <h3 class="dialog-title">Schedule a Demo</h3>
+                    <p class="dialog-desc">Leave your email and we will reach out shortly to schedule a session.</p>
                 </div>
-
                 <form class="lead-form" id="lead-form">
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-email">Work Email *</label>
-                        <input type="email" id="lead-email" class="modal-input" required
-                            placeholder="name@company.com" />
+                        <input type="email" id="lead-email" required placeholder="name@company.com">
                     </div>
-
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-name">Name</label>
-                        <input type="text" id="lead-name" class="modal-input" placeholder="John Doe" />
+                        <input type="text" id="lead-name" placeholder="John Doe">
                     </div>
-
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-notes">Plant / Machine Details</label>
-                        <textarea id="lead-notes" class="modal-input modal-textarea" rows="3"
+                        <textarea id="lead-notes" rows="3"
                             placeholder="Tell us about your machinery or goals..."></textarea>
                     </div>
-
-                    <button type="submit" id="lead-submit-btn" class="primary-cta modal-submit-btn">Request
+                    <button type="submit" id="lead-submit-btn" class="cta-figma-primary full-width">Request
                         Consultation</button>
                 </form>
             </div>
 
-            <!-- Success Message (Hidden by default) -->
-            <div id="modal-success-container" style="display: none; text-align: center; padding: 2rem 1rem;">
-                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #050040;">We'll reach out soon!</h3>
-                <p style="color: #64748b; max-width: 400px; margin: 0 auto 1.5rem auto;">
-                    Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
-                    email shortly.
-                </p>
-                <button id="success-close-btn" class="secondary-cta" style="margin: 0 auto;">Close</button>
+            <div id="modal-success-container" class="dialog-success-view" style="display: none;">
+                <span class="success-glyph">✓</span>
+                <h3>We'll reach out soon!</h3>
+                <p>Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
+                    email shortly.</p>
+                <button id="success-close-btn" class="cta-figma-secondary">Close</button>
             </div>
         </div>
     </div>
 
-    <script src="./script.js"></script>
+    <script src="./js/base.js"></script>
+    <script src="./js/ikshana.js"></script>
 </body>
 
 </html>

@@ -5,7 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Linecraft AI: Blog & Insights</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="./assets/images/Favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/blog.css">
     <!-- Clarity integration -->
     <script type="text/javascript">
         (function (c, l, a, r, i, t, y) {
@@ -22,168 +29,137 @@
     <script id="cookieyes" type="text/javascript"
         src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/script.js"></script>
     <!-- End cookieyes banner -->
-     <!-- Start CookieYes cookie policy -->
-<script id="cky-cookie-policy" type="text/javascript" src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/cookie-policy/script.js"></script>
-<!-- End CookieYes cookie policy -->
- <!-- Start CookieYes privacy policy -->
-<script id="cky-privacy-policy" type="text/javascript" src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/privacy-policy/script.js"></script>
-<!-- End CookieYes privacy policy -->
+    <!-- Start CookieYes cookie policy -->
+    <script id="cky-cookie-policy" type="text/javascript"
+        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/cookie-policy/script.js"></script>
+    <!-- End CookieYes cookie policy -->
+    <!-- Start CookieYes privacy policy -->
+    <script id="cky-privacy-policy" type="text/javascript"
+        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/privacy-policy/script.js"></script>
+    <!-- End CookieYes privacy policy -->
 </head>
 
-<body>
-    <!-- Navbar S -->
-    <nav class="navbar">
-        <div class="logo-container">
-            <a href="./index.html">
-                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
+<body class="figma-grid-canvas">
+
+    <!-- Floating Nav Header (Intercom pill style) -->
+    <header class="header-container">
+        <nav class="nav-dock" aria-label="Main Navigation">
+            <a href="./index.html" class="nav-brand">
+                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
             </a>
-        </div>
-        <div id="menu" class="menu" aria-hidden="true">
 
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Products</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="./ikshana.html" class="dropdown-item">
-                        <div class="dropdown-data-container">
-                            <img class="ikshana-icon" src="./assets/images/ikshana-logo.png" alt="Ikshana">
-                            <div class="dropdown-text-container">
-                                <span class="dropdown-title">Ikshana</span>
-                                <span class="dropdown-desc">Manufacturing Analytics</span>
+            <div class="nav-links-cluster" id="nav-menu">
+                <div class="nav-dropdown" data-dropdown="products">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Products</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./ikshana.html" class="popover-item">
+                            <span class="item-icon-box blue"><img src="./assets/images/ikshana-logo.png"
+                                    alt="Ikshana"></span>
+                            <div>
+                                <strong>Ikshana</strong>
+                                <p>Manufacturing Analytics</p>
                             </div>
-                        </div>
-                    </a>
-                    <a href="https://rishi.linecraft.ai/"  class="dropdown-item mt-2">
-                        <div class="dropdown-data-container">
-                            <img class="rishi-icon" src="./assets/images/rishi-circle.png" alt="Ikshana">
-                            <div class="dropdown-text-container">
-                                <span class="dropdown-title">Rishi</span>
-                                <span class="dropdown-desc">Manufacturing Agentic AI</span>
+                        </a>
+                        <a href="https://rishi.linecraft.ai/" class="popover-item">
+                            <span class="item-icon-box purple"><img src="./assets/images/rishi-circle.png"
+                                    alt="Rishi"></span>
+                            <div>
+                                <strong>Rishi</strong>
+                                <p>Manufacturing Agentic AI</p>
                             </div>
-                        </div>
-                    </a>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="resources">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Resources</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./case-studies.html" class="popover-item">
+                            <div>
+                                <strong>Case Studies</strong>
+                                <p>See how top factories use Linecraft</p>
+                            </div>
+                        </a>
+                        <a href="./blog.html" class="popover-item">
+                            <div>
+                                <strong>Blogs</strong>
+                                <p>Latest insights on manufacturing AI</p>
+                            </div>
+                        </a>
+                        <a href="https://linecraft.gitbook.io" class="popover-item" target="_blank" rel="noopener">
+                            <div>
+                                <strong>Knowledgebase</strong>
+                                <p>Product docs, guides and setup steps</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="company">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Company</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./about.html" class="popover-item">
+                            <div>
+                                <strong>About Us</strong>
+                                <p>Our mission and team</p>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/company/linecraft-ai/jobs" class="popover-item"
+                            target="_blank" rel="noopener">
+                            <div>
+                                <strong>Careers</strong>
+                                <p>Open roles at Linecraft AI</p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <!--
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Capabilities</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+            <div class="nav-action-group">
+                <button class="cta-pill-dark" data-open-modal="expert-modal">Consult an Expert</button>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span></span><span></span>
                 </button>
-                <div class="dropdown-menu">
-                    <a href="#step-1" class="dropdown-item">
-                        <span class="dropdown-title">Data Foundation</span>
-                        <span class="dropdown-desc">IT/OT connectivity and contextualization</span>
-                    </a>
-                    <a href="#step-2" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Industrial AI Engine</span>
-                        <span class="dropdown-desc">Industry-trained ML models and Agentic AI workflows</span>
-                    </a>
-                    <a href="#step-3" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Enterprise Infrastructure</span>
-                        <span class="dropdown-desc">Secure, compliant, and flexible deployments</span>
-                    </a>
-                </div>
             </div>
-            -->
+        </nav>
+    </header>
 
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Resources</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="./case-studies.html" class="dropdown-item">
-                        <span class="dropdown-title">Case Studies</span>
-                        <span class="dropdown-desc">See how top factories use Linecraft</span>
-                    </a>
-                    <a href="./blog.html" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Blogs</span>
-                        <span class="dropdown-desc">Latest insights on manufacturing AI</span>
-                    </a>
-                    <a href="https://linecraft.gitbook.io" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Knowledgebase</span>
-                        <span class="dropdown-desc">Understand our product more deeply</span>
-                    </a>
-                </div>
+    <!-- Page Header -->
+    <header class="blog-hero">
+        <div class="stage-boundary">
+            <div class="blog-hero-stack reveal-up">
+                <span class="section-kicker">FROM THE TEAM</span>
+                <h1 class="blog-hero-title">Insights &amp; Engineering.</h1>
+                <p class="blog-hero-lead">Deep dives on AI, factory optimization, and what we're building.</p>
             </div>
-
-            <div class="dropdown-container group">
-                <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                    <span class="nav-title">Company</span>
-                    <svg class="dropdown-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" stroke="#050040" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
-                <div class="dropdown-menu">
-                    <a href="about.html" class="dropdown-item">
-                        <span class="dropdown-title">About Us</span>
-                        <span class="dropdown-desc">Our mission and team</span>
-                    </a>
-                    <a href="https://www.linkedin.com/company/linecraft-ai/jobs" class="dropdown-item mt-2">
-                        <span class="dropdown-title">Careers</span>
-                        <span class="dropdown-desc">Join the intelligence engine</span>
-                    </a>
-                </div>
-            </div>
-
-            <button id="close-menu" class="close-menu-btn" aria-label="Close menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                </svg>
-            </button>
-        </div>
-        <button class="desktop-cta" data-open-modal="expert-modal">
-            Consult an Expert
-        </button>
-
-        <button id="open-menu" class="open-menu-btn" aria-label="Open menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M4 12h16" />
-                <path d="M4 18h16" />
-                <path d="M4 6h16" />
-            </svg>
-        </button>
-    </nav>
-
-    <!-- Blog Header S -->
-    <header class="blog-header-section">
-        <div class="blog-container reveal-up">
-            <h1 class="hero-title" style="margin-top: 0;">Insights & Engineering.</h1>
-            <p class="hero-subtitle">Deep dives into AI, factory optimization, and the future of industrial
-                intelligence.</p>
         </div>
     </header>
 
-    <!-- Featured Post S -->
+    <!-- Featured Post -->
     <section class="featured-post-section">
-        <div class="blog-container reveal-up" style="transition-delay: 100ms;">
-            <a href="./blogs/article-1.html" class="featured-card">
+        <div class="stage-boundary">
+            <a href="./blogs/article-1.html" class="featured-card reveal-up">
                 <div class="f-image-wrapper">
                     <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80"
-                        alt="Featured post" class="f-image">
+                        alt="" class="f-image">
                 </div>
                 <div class="f-content">
                     <div class="post-meta">
@@ -192,9 +168,9 @@
                         <span>8 min read</span>
                     </div>
                     <h2 class="f-title">Breakthrough in Bottleneck Analysis using Industry 4.0</h2>
-                    <p class="f-excerpt">Discover the engineering challenges and architectural decisions behind building
-                        a pipeline capable of ingesting and analyzing high-frequency PLC data at an enterprise scale.
-                    </p>
+                    <p class="f-excerpt">Discover the engineering challenges and architectural decisions behind
+                        building a pipeline capable of ingesting and analyzing high-frequency PLC data at an
+                        enterprise scale.</p>
                     <span class="read-more">Read article <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2">
                             <path d="M5 12h14M12 5l7 7-7 7" />
@@ -204,14 +180,13 @@
         </div>
     </section>
 
-    <!-- Blog Archive Grid S -->
+    <!-- Blog Archive Grid -->
     <section class="blog-grid-section">
-        <div class="blog-container">
-
-            <div class="b-grid reveal-up" style="transition-delay: 100ms;">
-                <a href="./blogs/article-2.html" class="b-card" data-category="">
+        <div class="stage-boundary">
+            <div class="b-grid reveal-up">
+                <a href="./blogs/article-2.html" class="b-card">
                     <div class="b-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80" alt="Post 2">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80" alt="">
                     </div>
                     <div class="b-content">
                         <h3 class="b-title">Industry 4.0 is Shaping Technological and Cultural Shifts in Indian
@@ -220,20 +195,20 @@
                     </div>
                 </a>
 
-                <a href="./blogs/article-3.html" class="b-card" data-category="">
+                <a href="./blogs/article-3.html" class="b-card">
                     <div class="b-img-wrapper">
-                        <img src="./assets/images/article-3-hero.png" alt="Post 3">
+                        <img src="./assets/images/article-3-hero.png" alt="">
                     </div>
                     <div class="b-content">
-                        <h3 class="b-title">Make Your Factory's Digital Transformation A Guaranteed Success with These
-                            Golden Rules</h3>
+                        <h3 class="b-title">Make Your Factory's Digital Transformation A Guaranteed Success with
+                            These Golden Rules</h3>
                         <p class="b-excerpt">By Atul Khiste</p>
                     </div>
                 </a>
 
-                <a href="./blogs/article-4.html" class="b-card" data-category="">
+                <a href="./blogs/article-4.html" class="b-card">
                     <div class="b-img-wrapper">
-                        <img src="./assets/images/article-4-hero.png" style="width: fit-content;" alt="Post 4">
+                        <img src="./assets/images/article-4-hero.png" alt="">
                     </div>
                     <div class="b-content">
                         <h3 class="b-title">Driving Throughput Improvements in Modern Flexible Manufacturing with
@@ -241,135 +216,102 @@
                         <p class="b-excerpt">By Nikhil C V</p>
                     </div>
                 </a>
-
             </div>
         </div>
     </section>
 
-    <!-- Clean Footer S -->
-    <footer class="footer-section" id="footer">
-        <div class="footer-main">
-            <div class="footer-grid"> <!--  -->
-
-                <div class="footer-brand-col">
-                    <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft ai logo">
-                    <p class="footer-tagline">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
-                    <div class="footer-socials">
-                        <a href="https://in.linkedin.com/company/linecraft-ai" aria-label="LinkedIn"
-                            class="social-link">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                            </svg>
-                        </a>
-                        <a href="https://www.youtube.com/channel/UC-NH3GzQRWtx8Utx55G3GLQ" aria-label="YouTube"
-                            class="social-link">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.53 3.5 12 3.5 12 3.5s-7.53 0-9.388.555A3.003 3.003 0 0 0 .502 6.163C0 8.023 0 12 0 12s0 3.977.502 5.837a3.003 3.003 0 0 0 2.11 2.108C4.47 20.5 12 20.5 12 20.5s7.53 0 9.388-.555a3.003 3.003 0 0 0 2.11-2.108C24 15.977 24 12 24 12s0-3.977-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="footer-badges">
-                        <img class="trust-badge" src="./assets/images/soc2.png"
-                            alt="Secured by Sprinto - SOC 2 Certified">
-                        <img class="trust-badge" src="./assets/images/gdpr.png"
-                            alt="Secured by Sprinto - GDPR Compliant">
-                    </div>
-                </div>
-
-                <div class="footer-links-wrapper">
-
-                    <div class="footer-link-col">
-                        <h4>Products</h4>
-                        <ul>
-                            <li><a href="ikshana.html">Ikshana</a></li>
-                            <li><a href="https://rishi.linecraft.ai/">Rishi AI</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-link-col">
-                        <h4>Resources</h4>
-                        <ul>
-                            <li><a href="./case-studies.html">Case Studies</a></li>
-                            <li><a href="blog.html">Blogs</a></li>
-                            <li><a href="https://linecraft.gitbook.io/">Knowledgebase</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-link-col">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="about.html">About Us</a></li>
-                            <li><a href="https://www.linkedin.com/company/linecraft-ai/jobs">Careers</a></li>
-                            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
-                            <li><a href="./cookie-policy.html">Cookie Policy</a></li>
-                        </ul>
-                    </div>
-
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="stage-boundary footer-layout">
+            <div class="footer-meta-col">
+                <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
+                <p class="footer-mantra">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
+                <div class="trust-pill-badges">
+                    <img class="sprinto-badge" src="./assets/images/soc2.png" alt="SOC 2 Certified">
+                    <img class="sprinto-badge" src="./assets/images/gdpr.png" alt="GDPR Compliant">
                 </div>
             </div>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
-                <div class="footer-bottom-links">
-                    <a href="https://www.wiproinfra.com/ombuds-process/">OMBUDS Policy</a>
-                    <a href="https://www.wiproinfra.com/cobc-policy/">COBC Policy</a>
-                    <a href="https://trust.linecraft.ai/">Trust Center</a>
+            <div class="footer-nav-grid">
+                <div class="footer-link-group">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./ikshana.html">Ikshana</a></li>
+                        <li><a href="https://rishi.linecraft.ai/" target="_blank" rel="noopener">Rishi AI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="./case-studies.html">Case Studies</a></li>
+                        <li><a href="./blog.html">Blogs</a></li>
+                        <li><a href="https://linecraft.gitbook.io/" target="_blank" rel="noopener">Knowledgebase</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="https://www.linkedin.com/company/linecraft-ai/jobs" target="_blank"
+                                rel="noopener">Careers</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
                 </div>
             </div>
-        </div>v>
+        </div>
+
+        <div class="stage-boundary footer-sub-bar">
+            <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
+            <div class="sub-links">
+                <a href="https://www.wiproinfra.com/ombuds-process/">OMBUDS Policy</a>
+                <a href="https://www.wiproinfra.com/cobc-policy/">COBC Policy</a>
+                <a href="https://trust.linecraft.ai/">Trust Center</a>
+            </div>
+        </div>
     </footer>
-    <!-- Appointment Scheduler / Lead Modal -->
-    <div id="expert-modal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-card">
-            <button id="close-modal-btn" class="modal-close-icon" aria-label="Close modal">&times;</button>
 
-            <!-- Initial Form State -->
+    <!-- Expert Lead Modal (Intercom clean dialog) -->
+    <div id="expert-modal" class="figma-modal-backdrop" aria-hidden="true">
+        <div class="modal-dialog-box" role="dialog" aria-modal="true">
+            <button id="close-modal-btn" class="dialog-close" aria-label="Close dialog">&times;</button>
             <div id="modal-form-container">
-                <div class="modal-header">
-                    <span class="modal-badge">Consult an Expert</span>
-                    <h3 class="modal-title">Get in touch with our team</h3>
-                    <p class="modal-desc">Leave your email and we will reach out shortly to schedule a session.</p>
+                <div class="dialog-header">
+                    <span class="dialog-kicker">TALK WITH US</span>
+                    <h3 class="dialog-title">Consult an Expert</h3>
+                    <p class="dialog-desc">Leave your email and we will reach out shortly to schedule a session.</p>
                 </div>
-
                 <form class="lead-form" id="lead-form">
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-email">Work Email *</label>
-                        <input type="email" id="lead-email" class="modal-input" required
-                            placeholder="name@company.com" />
+                        <input type="email" id="lead-email" required placeholder="name@company.com">
                     </div>
-
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-name">Name</label>
-                        <input type="text" id="lead-name" class="modal-input" placeholder="John Doe" />
+                        <input type="text" id="lead-name" placeholder="John Doe">
                     </div>
-
-                    <div class="form-group">
+                    <div class="input-block">
                         <label for="lead-notes">Plant / Machine Details</label>
-                        <textarea id="lead-notes" class="modal-input modal-textarea" rows="3"
+                        <textarea id="lead-notes" rows="3"
                             placeholder="Tell us about your machinery or goals..."></textarea>
                     </div>
-
-                    <button type="submit" id="lead-submit-btn" class="primary-cta modal-submit-btn">Request
+                    <button type="submit" id="lead-submit-btn" class="cta-figma-primary full-width">Request
                         Consultation</button>
                 </form>
             </div>
 
-            <!-- Success Message (Hidden by default) -->
-            <div id="modal-success-container" style="display: none; text-align: center; padding: 2rem 1rem;">
-                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #050040;">We'll reach out soon!</h3>
-                <p style="color: #64748b; max-width: 400px; margin: 0 auto 1.5rem auto;">
-                    Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
-                    email shortly.
-                </p>
-                <button id="success-close-btn" class="secondary-cta" style="margin: 0 auto;">Close</button>
+            <div id="modal-success-container" class="dialog-success-view" style="display: none;">
+                <span class="success-glyph">✓</span>
+                <h3>We'll reach out soon!</h3>
+                <p>Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
+                    email shortly.</p>
+                <button id="success-close-btn" class="cta-figma-secondary">Close</button>
             </div>
         </div>
     </div>
-    <script src="script.js"></script>
+
+    <script src="./js/base.js"></script>
 </body>
 
 </html>

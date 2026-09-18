@@ -1,0 +1,280 @@
+/* ==========================================================
+   Linecraft AI - About Page
+   Page-specific styles only. Shared nav/footer/modal/typography
+   primitives live in css/base.css.
+   File: css/about.css
+   ========================================================== */
+
+.about-hero {
+    padding: 140px 0 60px 0;
+    text-align: center;
+}
+
+.about-hero-stack {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.about-hero-title {
+    font-size: 2.75rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink-heavy);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.about-hero-lead {
+    font-size: 1.1rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   Mission
+   ========================================================== */
+.mission-section {
+    padding: 20px 0 90px 0;
+}
+
+.mission-block {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.mission-copy {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--ink-standard);
+}
+
+/* ==========================================================
+   Leadership Team
+   ========================================================== */
+.team-section {
+    padding: 90px 0;
+    background: #ffffff;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.team-card {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+}
+
+.team-photo {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 16px auto;
+    border: 1px solid var(--border-standard);
+}
+
+.team-card h3 {
+    font-size: 1.05rem;
+    color: var(--ink-heavy);
+    margin-bottom: 4px;
+}
+
+.team-card span {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+/* ==========================================================
+   Culture Marquee
+   ========================================================== */
+.culture-section {
+    padding: 90px 0;
+}
+
+.culture-marquee {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.culture-row {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.culture-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: cultureScrollLeft 40s linear infinite;
+}
+
+.culture-track.reverse {
+    animation-name: cultureScrollRight;
+}
+
+.culture-item {
+    width: 220px;
+    height: 150px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--border-subtle);
+}
+
+.culture-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes cultureScrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes cultureScrollRight {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================================
+   Location
+   ========================================================== */
+.location-section {
+    padding: 90px 0;
+    background: #ffffff;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.location-card {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border: 1px solid var(--border-standard);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-figma-card);
+}
+
+.location-info {
+    padding: 40px;
+}
+
+.loc-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    background: #eff6ff;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+}
+
+.loc-company {
+    font-size: 1.3rem;
+    color: var(--ink-heavy);
+    margin-bottom: 8px;
+}
+
+.loc-address {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.loc-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.loc-item {
+    font-size: 0.9rem;
+    display: flex;
+    gap: 6px;
+}
+
+.loc-item strong {
+    color: var(--ink-standard);
+}
+
+.loc-item a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+.loc-item a:hover {
+    text-decoration: underline;
+}
+
+.location-map-container {
+    min-height: 320px;
+}
+
+.location-map-container iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    display: block;
+}
+
+/* ==========================================================
+   Responsive Adaptations
+   ========================================================== */
+@media (max-width: 992px) {
+    .about-hero-title {
+        font-size: 2.1rem;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .location-card {
+        grid-template-columns: 1fr;
+    }
+
+    .location-map-container {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 600px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
