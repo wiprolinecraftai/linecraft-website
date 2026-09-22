@@ -52,7 +52,8 @@
     margin-bottom: 14px;
 }
 
-.cky-policy-container h3 {
+.cky-policy-container h3,
+.legal-page-container h3 {
     font-size: 1.1rem;
     color: var(--ink-heavy);
     margin-top: 24px;
@@ -66,13 +67,19 @@
 }
 
 .cky-policy-container ul,
-.cky-policy-container ol {
+.cky-policy-container ol,
+.legal-page-container ul,
+.legal-page-container ol {
     margin: 0 0 16px 20px;
     color: var(--ink-muted);
 }
 
 .cky-policy-container li {
     margin-bottom: 8px;
+}
+
+.legal-page-container li {
+    margin-bottom: 12px;
 }
 
 .cky-policy-container a,
