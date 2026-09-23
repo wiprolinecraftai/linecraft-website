@@ -832,7 +832,24 @@
     line-height: 1.5;
 }
 
-/* Figma-Styled Terminal Window for Rishi */
+/* Rishi AI hero illustration */
+.rishi-hero-image {
+    display: block;
+    width: 110%;
+    height: auto;
+    max-height: 720px;
+    object-fit: contain;
+}
+
+.ikshana-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 720px;
+    object-fit: contain;
+}
+
+/* Legacy terminal styles retained for other Rishi surfaces */
 .figma-rishi-agent-card {
     background: #090c14;
     border: 1px solid #1f2538;
