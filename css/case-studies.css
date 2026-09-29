@@ -1,0 +1,210 @@
+/* ==========================================================
+   Linecraft AI - Case Studies Listing
+   Page-specific styles only. Shared nav/footer/modal/typography
+   primitives live in css/base.css.
+   File: css/case-studies.css
+   ========================================================== */
+
+.cs-hero {
+    padding: 140px 0 60px 0;
+    text-align: center;
+}
+
+.cs-hero-stack {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cs-hero-title {
+    font-size: 2.75rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink-heavy);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.cs-hero-lead {
+    font-size: 1.1rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   Featured Case Study
+   ========================================================== */
+.cs-featured-section {
+    padding: 20px 0 40px 0;
+}
+
+.cs-featured-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border: 1px solid var(--border-standard);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-figma-card);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+.cs-featured-card:hover {
+    border-color: var(--ink-heavy);
+    box-shadow: 0 12px 32px -4px rgba(5, 0, 64, 0.1);
+}
+
+.csf-image-wrapper {
+    overflow: hidden;
+    min-height: 320px;
+    background: var(--bg-surface-elevated);
+}
+
+.csf-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.csf-content {
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.csf-title {
+    font-size: 1.7rem;
+    color: var(--ink-heavy);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+}
+
+.csf-excerpt {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.csf-excerpt strong {
+    color: var(--ink-standard);
+}
+
+.csf-metrics {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 24px;
+}
+
+.csf-metric {
+    display: flex;
+    flex-direction: column;
+}
+
+.csf-metric-val {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    line-height: 1;
+}
+
+.csf-unit {
+    font-size: 1rem;
+}
+
+.csf-metric-lbl {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 6px;
+}
+
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-heavy);
+}
+
+/* ==========================================================
+   Case Study Grid
+   ========================================================== */
+.cs-grid-section {
+    padding: 20px 0 100px 0;
+}
+
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cs-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid var(--border-standard);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+.cs-card:hover {
+    border-color: var(--ink-heavy);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-figma-card);
+}
+
+.csc-title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--ink-heavy);
+    letter-spacing: -0.01em;
+}
+
+.csc-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent-blue);
+    background: #eff6ff;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    align-self: flex-start;
+}
+
+/* ==========================================================
+   Responsive Adaptations
+   ========================================================== */
+@media (max-width: 992px) {
+    .cs-hero-title {
+        font-size: 2.1rem;
+    }
+
+    .cs-featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .csf-content {
+        padding: 32px;
+    }
+
+    .cs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cs-grid {
+        grid-template-columns: 1fr;
+    }
+}

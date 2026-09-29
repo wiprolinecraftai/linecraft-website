@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linecraft AI: Industrial IoT · AI for Manufacturing · Manufacturing Analytics</title>
+    <link rel="icon" href="./assets/images/Favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <!-- Clarity integration -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "xrd1l8kn1m");
+    </script>
+    <!-- Jiviq integration -->
+    <script src="https://widget.jiviq.com/v1.js" data-tenant="linecraft-ai" data-capability="linecraft-ai.linecraft-ai"
+        data-launcher-color="#050040" data-position="bottom-right" data-icon="chat" async defer>
+    </script>
+    <!-- Start cookieyes banner -->
+    <script id="cookieyes" type="text/javascript"
+        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/script.js"></script>
+    <!-- End cookieyes banner -->
+    <!-- Start CookieYes cookie policy -->
+    <script id="cky-cookie-policy" type="text/javascript"
+        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/cookie-policy/script.js"></script>
+    <!-- End CookieYes cookie policy -->
+    <!-- Start CookieYes privacy policy -->
+    <script id="cky-privacy-policy" type="text/javascript"
+        src="https://cdn-cookieyes.com/client_data/411668ccb261abc2440875015c120d59/privacy-policy/script.js"></script>
+    <!-- End CookieYes privacy policy -->
+</head>
+
+<body class="figma-grid-canvas">
+
+    <!-- Floating Nav Header (Intercom pill style) -->
+    <header class="header-container">
+        <nav class="nav-dock" aria-label="Main Navigation">
+            <a href="./index.html" class="nav-brand">
+                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
+            </a>
+
+            <div class="nav-links-cluster" id="nav-menu">
+                <div class="nav-dropdown" data-dropdown="products">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Products</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./ikshana.html" class="popover-item">
+                            <span class="item-icon-box blue"><img src="./assets/images/ikshana-logo.png"
+                                    alt="Ikshana"></span>
+                            <div>
+                                <strong>Ikshana</strong>
+                                <p>Manufacturing Analytics</p>
+                            </div>
+                        </a>
+                        <a href="https://rishi.linecraft.ai/" class="popover-item">
+                            <span class="item-icon-box purple"><img src="./assets/images/rishi-circle.png"
+                                    alt="Rishi"></span>
+                            <div>
+                                <strong>Rishi</strong>
+                                <p>Manufacturing Agentic AI</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="resources">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Resources</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./case-studies.html" class="popover-item">
+                            <div>
+                                <strong>Case Studies</strong>
+                                <p>See how top factories use Linecraft</p>
+                            </div>
+                        </a>
+                        <a href="./blog.html" class="popover-item">
+                            <div>
+                                <strong>Blogs</strong>
+                                <p>Latest insights on manufacturing AI</p>
+                            </div>
+                        </a>
+                        <a href="https://linecraft.gitbook.io" class="popover-item" target="_blank" rel="noopener">
+                            <div>
+                                <strong>Knowledgebase</strong>
+                                <p>Product docs, guides and setup steps</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown" data-dropdown="company">
+                    <button class="dropdown-trigger" aria-expanded="false">
+                        <span>Company</span>
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-popover">
+                        <a href="./about.html" class="popover-item">
+                            <div>
+                                <strong>About Us</strong>
+                                <p>Our mission and team</p>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/company/linecraft-ai/jobs" class="popover-item"
+                            target="_blank" rel="noopener">
+                            <div>
+                                <strong>Careers</strong>
+                                <p>Open roles at Linecraft AI</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-action-group">
+                <button class="cta-pill-dark" data-open-modal="expert-modal">Consult an Expert</button>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-stage">
+        <div class="stage-boundary">
+            <div class="hero-copy-stack">
+                <h1 class="hero-headline">
+                    Your Factory Generates Data. Linecraft Turns It Into <span class="editorial-accent">Manufacturing
+                        Intelligence</span>
+                </h1>
+                <p class="hero-description">
+                    Connect your machines, see what's actually happening on the floor, and get straight answers about
+                    why performance drops — all from one platform built for manufacturing teams.
+                </p>
+                <div class="hero-cta-duo">
+                    <button class="cta-figma-primary" data-open-modal="expert-modal">
+                        <span>Consult an Expert</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    <a href="./case-studies.html" class="cta-figma-secondary">
+                        <span>Read Case Studies</span>
+                        <span class="kbd-hint">⌘K</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Linecraft Manufacturing Intelligence Loop -->
+            <div class="signal-board">
+                <div class="signal-chrome-bar">
+                    <div class="signal-title-wrap">
+                        <span class="signal-dot-live"></span>
+                        <span class="signal-title">THE LINECRAFT MANUFACTURING INTELLIGENCE LOOP</span>
+                    </div>
+                    <span class="signal-status-pill">REAL-TIME • CONTEXTUAL • AI-POWERED</span>
+                </div>
+
+                <div class="loop-flow-grid">
+                    <div class="loop-step-card">
+                        <div class="loop-num">01</div>
+                        <h3>Connect</h3>
+                        <p>PLCs, machines, sensors and enterprise systems.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">02</div>
+                        <h3>Contextualize</h3>
+                        <p>Turn raw signals into meaningful production events.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">03</div>
+                        <h3>Analyze</h3>
+                        <p>See OEE, losses, flow, cycle and bottleneck patterns.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">04</div>
+                        <h3>Reason</h3>
+                        <p>Use AI trained on manufacturing data to explain why performance changed.</p>
+                    </div>
+                    <div class="loop-step-card">
+                        <div class="loop-num">05</div>
+                        <h3>Act</h3>
+                        <p>Prioritize actions and continuously improve performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Trust Bar -->
+    <section class="trust-marquee-wrapper">
+        <div class="trust-label">
+            <span>TRUSTED BY CONTINUOUS IMPROVEMENT TEAMS</span>
+        </div>
+        <div class="ticker-belt">
+            <div class="ticker-flow">
+                <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+                <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section (Figma Spec Bento Grid) -->
+    <section class="capabilities-matrix-section" id="capabilities">
+        <div class="stage-boundary">
+            <div class="matrix-header-block">
+                <span class="section-kicker">OUR CAPABILITIES</span>
+                <h2 class="section-title">What Powers Our Manufacturing Intelligence</h2>
+                <p class="section-lead">
+                    One platform, three layers: connect to your machines, understand what they're telling you, and
+                    act on it — all built to meet enterprise security and IT requirements.
+                </p>
+            </div>
+
+            <div class="matrix-tabs-navigator" role="tablist">
+                <button class="matrix-tab active" data-tab="pillar-1" role="tab" aria-selected="true">
+                    <span class="tab-index">01</span>
+                    <span class="tab-label">Data Foundation</span>
+                </button>
+                <button class="matrix-tab" data-tab="pillar-2" role="tab" aria-selected="false">
+                    <span class="tab-index">02</span>
+                    <span class="tab-label">Industrial AI Engine</span>
+                </button>
+                <button class="matrix-tab" data-tab="pillar-3" role="tab" aria-selected="false">
+                    <span class="tab-index">03</span>
+                    <span class="tab-label">Enterprise Infrastructure</span>
+                </button>
+            </div>
+
+            <div class="matrix-cards-deck">
+                <!-- Pillar 1 -->
+                <div class="matrix-panel active" id="pillar-1">
+                    <div class="panel-narrative">
+                        <span class="panel-tag">LAYER 01</span>
+                        <h3>We bridge the gap between IT/OT</h3>
+                        <p>Most factories have data trapped across machines, PLCs and formats that don't talk to each
+                            other. Linecraft connects directly to your equipment and turns that raw data into metrics
+                            your team can actually use — without touching existing logic or writing custom scripts.</p>
+                    </div>
+                    <div class="bento-split">
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/plug.png" alt="Collect & Connect">
+                            </div>
+                            <h4>Collect & Connect</h4>
+                            <p>Secure IT/OT connectivity for both modern and legacy PLCs without modifying any existing
+                                logic.</p>
+                            <div class="bento-spec-foot"><span>Zero Logic Disruption</span></div>
+                        </article>
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/config.png" alt="Contextualize">
+                            </div>
+                            <h4>Contextualize</h4>
+                            <p>Turn raw machine data into insights your team can read at a glance, using consistent
+                                tags and definitions across every line.</p>
+                            <div class="bento-spec-foot"><span>Standardized Data Tags</span></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="matrix-panel" id="pillar-2">
+                    <div class="panel-narrative">
+                        <span class="panel-tag">LAYER 02</span>
+                        <h3>AI trained specifically for the factory floor.</h3>
+                        <p>General-purpose AI wasn't built to understand a production line. Linecraft's models are
+                            trained on manufacturing data specifically, so the answers you get are accurate to your
+                            plant — not generic guesses.</p>
+                    </div>
+                    <div class="bento-split">
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/brain.png" alt="Built-in Domain Intelligence">
+                            </div>
+                            <h4>Built-in Domain Intelligence</h4>
+                            <p>A library of industry-trained, patented machine learning models, ready to deploy out of
+                                the box — no data science team required.</p>
+                            <div class="bento-spec-foot"><span>Patented Shopfloor ML</span></div>
+                        </article>
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/agent.png" alt="GenAI & Agents">
+                            </div>
+                            <h4>GenAI & Agents</h4>
+                            <p>More than a chatbot. AI agents that run multi-step diagnostic workflows on their own
+                                and get to the root cause.</p>
+                            <div class="bento-spec-foot"><span>Multi-Step AI Reasoning</span></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="matrix-panel" id="pillar-3">
+                    <div class="panel-narrative">
+                        <span class="panel-tag">LAYER 03</span>
+                        <h3>Built for scale. Secured for the enterprise.</h3>
+                        <p>Linecraft fits your IT setup, not the other way around — with the security and compliance
+                            standards enterprise manufacturers require.</p>
+                    </div>
+                    <div class="bento-split">
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/secure.png" alt="Security & Compliance">
+                            </div>
+                            <h4>Security & Compliance</h4>
+                            <p>Bank-grade encryption from edge devices to servers. Fully GDPR and SOC2 compliant
+                                architecture to protect your proprietary operational data.</p>
+                            <div class="bento-spec-foot"><span>SOC2 + GDPR Compliant</span></div>
+                        </article>
+                        <article class="bento-box">
+                            <div class="bento-icon-frame">
+                                <img src="./assets/images/grow.png" alt="Flexible Deployment">
+                            </div>
+                            <h4>Flexible Deployment</h4>
+                            <p>Host it however your IT team requires — fully on-cloud, on-premise, or a hybrid edge
+                                setup.</p>
+                            <div class="bento-spec-foot"><span>Air-Gapped & Hybrid Ready</span></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+       Section 1: Signals to Decisions (Figma Spec Canvas)
+       ========================================================== -->
+    <section class="platform-signals-section" id="platform">
+        <div class="stage-boundary">
+            <div class="canvas-header-spec">
+                <span class="section-kicker">ONE PLATFORM · ONE INTELLIGENCE LAYER</span>
+                <h2 class="section-title">From Machine Signals to Manufacturing Decisions.</h2>
+                <p class="section-lead">
+                    Linecraft connects your machines, explains what's happening on the floor, and helps your team
+                    decide what to do next — moving from "what happened?" to "why did it happen?" to "what should we
+                    do about it?"
+                </p>
+            </div>
+
+            <div class="signals-grid3">
+                <!-- Card 1 -->
+                <article class="signal-card">
+                    <div class="card-frame-header">
+                        <span class="tag-chip blue">IOT FOUNDATION</span>
+                        <span class="mono-hash">01 / FEED</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Connect &amp; Monitor Every Machine</h3>
+                        <p>Securely connect PLCs, machines and sensors to continuously monitor production, machine
+                            states, downtime and performance in real time.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-green"></span>
+                            <span class="gauge-label">SUB-SECOND POLLING</span>
+                        </div>
+                        <span class="baud-rate">1000 Hz</span>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="signal-card featured-focus">
+                    <div class="card-frame-header">
+                        <span class="tag-chip cyan">DATA INTELLIGENCE</span>
+                        <span class="mono-hash">02 / MODEL</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Contextualize the Factory</h3>
+                        <p>Turn raw signals into a clear picture of machine states, cycles and how work actually flows
+                            through your line.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-blue"></span>
+                            <span class="gauge-label">SEMANTIC ONTOLOGY</span>
+                        </div>
+                        <span class="baud-rate">MAPPED</span>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="signal-card">
+                    <div class="card-frame-header">
+                        <span class="tag-chip purple">MANUFACTURING AI</span>
+                        <span class="mono-hash">03 / INFER</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>AI for Manufacturing</h3>
+                        <p>Ask why performance dropped and get a specific, evidence-backed answer — not a dashboard
+                            full of charts to interpret yourself.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-purple"></span>
+                            <span class="gauge-label">MULTI-STEP RAG</span>
+                        </div>
+                        <span class="baud-rate">READY</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+       Section 2: Ikshana Analytics (Intercom Telemetry Monitor)
+       ========================================================== -->
+    <section class="analytics-split-section" id="analytics">
+        <div class="stage-boundary">
+            <div class="split-two-col">
+
+                <!-- Left Column: Narrative & Quadrant List -->
+                <div class="split-narrative">
+                    <div class="spec-coordinate-tag">
+                        <span class="crosshair">+</span>
+                        <span>IKSHANA // MANUFACTURING ANALYTICS</span>
+                    </div>
+                    <h2 class="section-title">See What Is Happening Across Your Factory.</h2>
+                    <p class="section-lead">
+                        One shared view of machine health, output and losses — for production, maintenance and
+                        engineering teams alike.
+                    </p>
+
+                    <div class="analytics-quad-grid">
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                                    <line x1="8" y1="21" x2="16" y2="21" />
+                                    <line x1="12" y1="17" x2="12" y2="21" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Machine &amp; Production Monitoring</h4>
+                                <p>Real-time machine states, OEE, JPH, availability, cycle time and utilization.</p>
+                            </div>
+                        </div>
+
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Manufacturing Analytics</h4>
+                                <p>Analyze downtime, micro-stoppages, bad parts, losses and production performance.</p>
+                            </div>
+                        </div>
+
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Production Flow Analysis</h4>
+                                <p>Understand production flow, identify constraints and quantify bottleneck impact on
+                                    throughput.</p>
+                            </div>
+                        </div>
+
+                        <div class="micro-quad-card">
+                            <div class="quad-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Quality &amp; Part Analytics</h4>
+                                <p>Trace parts, analyze variation and connect process signals to quality outcomes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Ikshana analytics visual -->
+                <div class="split-visual-pane">
+                    <img class="ikshana-hero-image" src="./assets/images/ikshana-index-hero-img.png"
+                        alt="Ikshana manufacturing analytics dashboard">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+       Section 3: AI for Manufacturing (Rishi Copilot Window)
+       ========================================================== -->
+    <section class="ai-manufacturing-section" id="ai">
+        <div class="stage-boundary">
+            <div class="split-two-col reverse-on-desktop">
+
+                <!-- Left Column: Rishi AI visual -->
+                <div class="split-visual-pane">
+                    <img class="rishi-hero-image" src="./assets/images/rishi-hero-img.png"
+                        alt="Rishi AI manufacturing assistant interface">
+                </div>
+
+                <!-- Right Column: Narrative & Stacked Pillars -->
+                <div class="split-narrative">
+                    <div class="spec-coordinate-tag">
+                        <span class="crosshair">+</span>
+                        <span>RISHI AI // Industrial Agentic RAG</span>
+                    </div>
+                    <h2 class="section-title">AI for Manufacturing That Understands Your Factory.</h2>
+                    <p class="section-lead">
+                        Generic AI can generate an answer. It can't tell you why Line 4 lost throughput last night.
+                        Rishi reads your actual machine data and production history to investigate problems the way
+                        an experienced engineer would — then tells you what to do about it.
+                    </p>
+
+                    <div class="stacked-feature-cards">
+                        <div class="stacked-feature-card">
+                            <div class="feature-marker">01</div>
+                            <div>
+                                <h4>Manufacturing AI &amp; ML</h4>
+                                <p>Spot anomalies, bottlenecks and performance losses automatically.</p>
+                            </div>
+                        </div>
+
+                        <div class="stacked-feature-card">
+                            <div class="feature-marker">02</div>
+                            <div>
+                                <h4>Industrial GenAI</h4>
+                                <p>Ask plain-language questions about your production data and plant knowledge.</p>
+                            </div>
+                        </div>
+
+                        <div class="stacked-feature-card">
+                            <div class="feature-marker">03</div>
+                            <div>
+                                <h4>Manufacturing Agentic AI</h4>
+                                <p>Runs multi-step investigations on its own and tells your team exactly what to fix.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Staggered Testimonials Section -->
+    <section class="testimonials-deck-section" id="testimonials">
+        <div class="stage-boundary">
+            <div class="testimonials-intro">
+                <span class="section-kicker">VERIFIED IMPACT</span>
+                <h2 class="section-title">Loved by the people on the floor.</h2>
+                <p class="section-lead">See what engineers and plant managers have to say about Linecraft.</p>
+            </div>
+
+            <div class="stagger-viewfield">
+                <div id="stagger-track" class="stagger-viewport"></div>
+                <div class="stagger-nav-dock">
+                    <button id="stagger-prev" class="dock-arrow-btn" aria-label="Previous card">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="m15 18-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <span class="deck-divider"></span>
+                    <button id="stagger-next" class="dock-arrow-btn" aria-label="Next card">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Conversion Banner -->
+    <section class="pre-footer-banner">
+        <div class="stage-boundary">
+            <div class="dark-banner-container">
+                <div class="banner-grid-overlay"></div>
+                <div class="banner-content-stack">
+                    <h2 class="banner-h2">Turn raw machine data into capacity you can actually use.</h2>
+                    <p class="banner-subtext">We help manufacturing teams stop guessing. Linecraft turns raw PLC data
+                        into a clear picture of where you're losing time — and what to do about it.</p>
+                    <div class="banner-action-row">
+                        <button class="cta-banner-light" data-open-modal="expert-modal">Consult an Expert</button>
+                        <a href="./case-studies.html" class="cta-banner-ghost">Read Case Studies &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="stage-boundary footer-layout">
+            <div class="footer-meta-col">
+                <img class="footer-logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
+                <p class="footer-mantra">Manufacturing Intelligence,<br>Setup to Peak Production.</p>
+                <div class="trust-pill-badges">
+                    <img class="sprinto-badge" src="./assets/images/soc2.png" alt="SOC 2 Certified">
+                    <img class="sprinto-badge" src="./assets/images/gdpr.png" alt="GDPR Compliant">
+                </div>
+            </div>
+
+            <div class="footer-nav-grid">
+                <div class="footer-link-group">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./ikshana.html">Ikshana</a></li>
+                        <li><a href="https://rishi.linecraft.ai/" target="_blank" rel="noopener">Rishi AI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="./case-studies.html">Case Studies</a></li>
+                        <li><a href="./blog.html">Blogs</a></li>
+                        <li><a href="https://linecraft.gitbook.io/" target="_blank" rel="noopener">Knowledgebase</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-link-group">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="https://www.linkedin.com/company/linecraft-ai/jobs" target="_blank"
+                                rel="noopener">Careers</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="./terms-and-conditions.html">Terms and Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-boundary footer-sub-bar">
+            <p>&copy; 2026 Wipro Linecraft AI. All rights reserved.</p>
+            <div class="sub-links">
+                <a href="https://www.wiproinfra.com/ombuds-process/">OMBUDS Policy</a>
+                <a href="https://www.wiproinfra.com/cobc-policy/">COBC Policy</a>
+                <a href="https://trust.linecraft.ai/">Trust Center</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Expert Lead Modal (Intercom clean dialog) -->
+    <div id="expert-modal" class="figma-modal-backdrop" aria-hidden="true">
+        <div class="modal-dialog-box" role="dialog" aria-modal="true">
+            <button id="close-modal-btn" class="dialog-close" aria-label="Close dialog">&times;</button>
+            <div id="modal-form-container">
+                <div class="dialog-header">
+                    <span class="dialog-kicker">TALK WITH US</span>
+                    <h3 class="dialog-title">Consult an Expert</h3>
+                    <p class="dialog-desc">Leave your email and we will reach out shortly to schedule a session.</p>
+                </div>
+                <form class="lead-form-grid" id="lead-form">
+                    <div class="input-block">
+                        <label for="lead-email">Work Email *</label>
+                        <input type="email" id="lead-email" required placeholder="name@company.com">
+                    </div>
+                    <div class="input-block">
+                        <label for="lead-name">Name</label>
+                        <input type="text" id="lead-name" placeholder="John Doe">
+                    </div>
+                    <div class="input-block">
+                        <label for="lead-notes">Plant / Machine Details</label>
+                        <textarea id="lead-notes" rows="3"
+                            placeholder="Tell us about your machinery or goals..."></textarea>
+                    </div>
+                    <button type="submit" id="lead-submit-btn" class="cta-figma-primary full-width">Request
+                        Consultation</button>
+                </form>
+            </div>
+
+            <div id="modal-success-container" class="dialog-success-view" style="display: none;">
+                <span class="success-glyph">✓</span>
+                <h3>We'll reach out soon!</h3>
+                <p>Thank you for your interest. A member of the Linecraft AI team will contact you via the registered
+                    email shortly.</p>
+                <button id="success-close-btn" class="cta-figma-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/base.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>

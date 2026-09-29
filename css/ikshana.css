@@ -1,0 +1,247 @@
+/* ==========================================================
+   Linecraft AI - Ikshana Product Page
+   Page-specific styles only. Shared nav/footer/modal/typography
+   primitives live in css/base.css.
+   File: css/ikshana.css
+   ========================================================== */
+
+.dropdown-popover.modules-mega {
+    min-width: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+}
+
+/* ==========================================================
+   Product Hero (page-specific: image mockup below the fold)
+   ========================================================== */
+.prod-hero-mockup {
+    margin-top: 56px;
+    padding-bottom: 60px;
+    background: linear-gradient(180deg, transparent 0%, var(--bg-surface-elevated) 100%);
+}
+
+.prod-hero-mockup img {
+    width: 100%;
+    max-width: 1080px;
+    display: block;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-standard);
+    box-shadow: var(--shadow-figma-card);
+}
+
+/* ==========================================================
+   How It Works / Blueprint
+   ========================================================== */
+.how-it-works-section {
+    padding: 100px 0;
+    background: var(--bg-canvas);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.hiw-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.hiw-steps-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hiw-step-row {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.hiw-step-row:hover {
+    background: var(--bg-surface-elevated);
+}
+
+.hiw-step-row.active {
+    background: #ffffff;
+    border-color: var(--border-standard);
+    box-shadow: var(--shadow-figma-card);
+}
+
+.hiw-step-number {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-faint);
+    flex-shrink: 0;
+    width: 26px;
+}
+
+.hiw-step-row.active .hiw-step-number {
+    color: var(--accent-blue);
+}
+
+.hiw-step-content h3 {
+    font-size: 1.05rem;
+    color: var(--ink-heavy);
+    margin-bottom: 4px;
+}
+
+.hiw-step-content p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+}
+
+.hiw-step-content strong {
+    color: var(--ink-standard);
+}
+
+.hiw-visual-pane {
+    position: sticky;
+    top: 100px;
+}
+
+.hiw-blueprint-card {
+    background: #090c14;
+    border: 1px solid #1f2538;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(5, 0, 64, 0.18);
+}
+
+.blueprint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1f2538;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bp-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.bp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 10px var(--accent-green);
+}
+
+.bp-step-indicator {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(37, 99, 235, 0.15);
+    color: #60a5fa;
+}
+
+.blueprint-canvas {
+    padding: 36px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+}
+
+.bp-graphic-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bp-node-element {
+    padding: 14px 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid #1f2538;
+    background: #121724;
+    color: #cbd5e1;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.bp-node-element.highlight-blue {
+    border-color: var(--accent-blue);
+    color: #ffffff;
+    background: rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.25);
+}
+
+.bp-node-element.highlight-pink {
+    border-color: #f472b6;
+    color: #ffffff;
+    background: rgba(244, 114, 182, 0.15);
+    box-shadow: 0 0 20px rgba(244, 114, 182, 0.25);
+}
+
+.bp-connector-line {
+    width: 2px;
+    height: 28px;
+    background: #1f2538;
+}
+
+.bp-connector-line.dashed {
+    background: repeating-linear-gradient(to bottom, #1f2538 0 4px, transparent 4px 8px);
+}
+
+.bp-connector-line.highlight-active {
+    background: var(--accent-blue);
+}
+
+.bp-connector-line.dashed.highlight-active {
+    background: repeating-linear-gradient(to bottom, var(--accent-blue) 0 4px, transparent 4px 8px);
+}
+
+.blueprint-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.blueprint-footer p {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   Responsive Adaptations
+   ========================================================== */
+@media (max-width: 992px) {
+    .hiw-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .hiw-visual-pane {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .dropdown-popover.modules-mega {
+        min-width: 0;
+        grid-template-columns: 1fr;
+    }
+}
