@@ -32,10 +32,11 @@
 }
 
 .mc-visual-shadowed {
-    background: var(--accent-blue);
+    background-color: var(--accent-blue);
     padding: 36px;
     border-radius: var(--radius-md);
     box-shadow: 0 4px 12px rgba(5, 0, 64, 0.06);
+    opacity: 1;
 }
 
 .mc-visual-shadowed img {
