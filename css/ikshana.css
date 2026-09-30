@@ -50,7 +50,7 @@
 }
 
 #mod-bottleneck .mc-visual-shadowed img {
-    border-radius: var(--radius-md);
+    border-radius: 6px;
 }
 
 /* ==========================================================
