@@ -33,7 +33,7 @@
 
 .mc-visual-shadowed {
     background: rgba(255, 255, 255, 0.5);
-    padding: 16px;
+    padding: 28px 16px;
     border-radius: var(--radius-md);
     box-shadow: 0 4px 12px rgba(5, 0, 64, 0.06);
 }
@@ -41,9 +41,6 @@
 .mc-visual-shadowed img {
     border-radius: 2px;
     box-shadow: 0 4px 12px rgba(5, 0, 64, 0.06);
-    width: 75%;
-    display: block;
-    margin: 0 auto;
 }
 
 /* ==========================================================
