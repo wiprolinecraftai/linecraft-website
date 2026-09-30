@@ -45,21 +45,12 @@
     clip-path: inset(1px);
 }
 
-#mod-bottleneck-2 .mc-visual-shadowed {
+#mod-bottleneck .mc-visual-shadowed {
     padding: 8px;
 }
 
-#mod-bottleneck-2 .mc-visual-shadowed img {
+#mod-bottleneck .mc-visual-shadowed img {
     border-radius: 8px;
-}
-
-.mc-visual-shadowed.mc-visual-light {
-    background-color: transparent;
-    padding: 0;
-}
-
-.mc-visual-light img {
-    width: 100%;
 }
 
 /* ==========================================================
