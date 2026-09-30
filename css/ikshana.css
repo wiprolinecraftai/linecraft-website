@@ -32,8 +32,8 @@
 }
 
 .mc-visual-shadowed {
-    background: rgba(255, 255, 255, 0.5);
-    padding: 28px 16px;
+    background: var(--accent-purple);
+    padding: 36px;
     border-radius: var(--radius-md);
     box-shadow: 0 4px 12px rgba(5, 0, 64, 0.06);
 }
