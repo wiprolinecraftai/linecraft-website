@@ -49,6 +49,10 @@
     padding: 8px;
 }
 
+#mod-bottleneck-2 .mc-visual-shadowed img {
+    border-radius: 8px;
+}
+
 .mc-visual-shadowed.mc-visual-light {
     background-color: transparent;
     padding: 0;
