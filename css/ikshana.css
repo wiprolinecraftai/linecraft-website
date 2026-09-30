@@ -13,6 +13,25 @@
 }
 
 /* ==========================================================
+   Module Card Customizations
+   ========================================================== */
+.mc-icon-title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.mc-icon-title-row .mc-icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.mc-icon-title-row .mc-title {
+    margin-bottom: 0;
+}
+
+/* ==========================================================
    Product Hero (page-specific: image mockup below the fold)
    ========================================================== */
 .prod-hero-mockup {
