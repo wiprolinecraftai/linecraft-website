@@ -45,6 +45,10 @@
     clip-path: inset(1px);
 }
 
+.mc-visual-shadowed.mc-visual-light {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
 /* ==========================================================
    Product Hero (page-specific: image mockup below the fold)
    ========================================================== */
