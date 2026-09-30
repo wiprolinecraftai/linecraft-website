@@ -34,33 +34,112 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (track && prevBtn && nextBtn) {
         const testimonialsData = [
-            { id: 0, testimonial: "Linecraft has proven to be a valuable digital companion in our journey toward faster line commissioning, data-driven decision-making and more predictable production.", by: "Head Designate, Control Software" },
-            { id: 1, testimonial: "The Linecraft solution proves highly pertinent and powerful. Their reports boast exceptional clarity and ergonomics, further enhancing its value.", by: "Continuous Improvement Manager" },
-            { id: 2, testimonial: "Before Linecraft, identifying cycle time losses and pinpointing inefficiencies required manually collecting PLC logs, robot counters and operator feedback.", by: "Head Designate, Control Software" },
-            { id: 3, testimonial: "We swiftly achieved our target cycle time for the automatic stations with Linecraft AI", by: "Continuous Improvement Manager" },
-            { id: 4, testimonial: "With Linecraft, automation suppliers and line builders now have real-time visibility into cycle time deviations, machine-level inefficiencies and fault patterns.", by: "Head Designate, Control Software" },
-            { id: 5, testimonial: "Linecraft's unified insight enables our teams to pinpoint and resolve complex issues significantly faster, resulting in a notable reduction in equipment proving time.", by: "Continuous Improvement Manager" },
-            { id: 6, testimonial: "Linecraft has proven to be a valuable digital companion in our journey toward faster line commissioning, data-driven decision-making and more predictable production.", by: "Head Designate, Control Software" },
-            { id: 7, testimonial: "The Linecraft solution proves highly pertinent and powerful. Their reports boast exceptional clarity and ergonomics, further enhancing its value.", by: "Continuous Improvement Manager" },
-            { id: 8, testimonial: "Before Linecraft, identifying cycle time losses and pinpointing inefficiencies required manually collecting PLC logs, robot counters and operator feedback.", by: "Head Designate, Control Software" },
-            { id: 9, testimonial: "We swiftly achieved our target cycle time for the automatic stations with Linecraft AI", by: "Continuous Improvement Manager" },
-            { id: 10, testimonial: "With Linecraft, automation suppliers and line builders now have real-time visibility into cycle time deviations, machine-level inefficiencies and fault patterns.", by: "Head Designate, Control Software" },
-            { id: 11, testimonial: "Linecraft's unified insight enables our teams to pinpoint and resolve complex issues significantly faster, resulting in a notable reduction in equipment proving time.", by: "Continuous Improvement Manager" }
+            {
+                id: 0,
+                tag: "LINE COMMISSIONING",
+                topic: "FASTER EQUIPMENT PROVING",
+                testimonial: "Linecraft has proven to be a valuable digital companion in our journey toward faster line commissioning, data-driven decision-making and more predictable production.",
+                by: "Head Designate, Control Software"
+            },
+            {
+                id: 1,
+                tag: "OPERATIONAL ERGONOMICS",
+                topic: "EXECUTIVE & SHIFT REPORTING",
+                testimonial: "The Linecraft solution proves highly pertinent and powerful. Their reports boast exceptional clarity and ergonomics, further enhancing its value.",
+                by: "Continuous Improvement Manager"
+            },
+            {
+                id: 2,
+                tag: "AUTOMATED TRACING",
+                topic: "ZERO MANUAL DATA LOGGING",
+                testimonial: "Before Linecraft, identifying cycle time losses and pinpointing inefficiencies required manually collecting PLC logs, robot counters and operator feedback.",
+                by: "Head Designate, Control Software"
+            },
+            {
+                id: 3,
+                tag: "CYCLE TIME ATTAINMENT",
+                topic: "TAKT TIME ADHERENCE",
+                testimonial: "We swiftly achieved our target cycle time for the automatic stations with Linecraft AI.",
+                by: "Continuous Improvement Manager"
+            },
+            {
+                id: 4,
+                tag: "FAULT PATTERN VISIBILITY",
+                topic: "LINE BUILDER INSIGHT",
+                testimonial: "With Linecraft, automation suppliers and line builders now have real-time visibility into cycle time deviations, machine-level inefficiencies and fault patterns.",
+                by: "Head Designate, Control Software"
+            },
+            {
+                id: 5,
+                tag: "EQUIPMENT PROVING",
+                topic: "RAPID ROOT-CAUSE ISOLATION",
+                testimonial: "Linecraft's unified insight enables our teams to pinpoint and resolve complex issues significantly faster, resulting in a notable reduction in equipment proving time.",
+                by: "Continuous Improvement Manager"
+            },
+            {
+                id: 6,
+                tag: "LINE COMMISSIONING",
+                topic: "FASTER EQUIPMENT PROVING",
+                testimonial: "Linecraft has proven to be a valuable digital companion in our journey toward faster line commissioning, data-driven decision-making and more predictable production.",
+                by: "Head Designate, Control Software"
+            },
+            {
+                id: 7,
+                tag: "OPERATIONAL ERGONOMICS",
+                topic: "EXECUTIVE & SHIFT REPORTING",
+                testimonial: "The Linecraft solution proves highly pertinent and powerful. Their reports boast exceptional clarity and ergonomics, further enhancing its value.",
+                by: "Continuous Improvement Manager"
+            },
+            {
+                id: 8,
+                tag: "AUTOMATED TRACING",
+                topic: "ZERO MANUAL DATA LOGGING",
+                testimonial: "Before Linecraft, identifying cycle time losses and pinpointing inefficiencies required manually collecting PLC logs, robot counters and operator feedback.",
+                by: "Head Designate, Control Software"
+            },
+            {
+                id: 9,
+                tag: "CYCLE TIME ATTAINMENT",
+                topic: "TAKT TIME ADHERENCE",
+                testimonial: "We swiftly achieved our target cycle time for the automatic stations with Linecraft AI.",
+                by: "Continuous Improvement Manager"
+            },
+            {
+                id: 10,
+                tag: "FAULT PATTERN VISIBILITY",
+                topic: "LINE BUILDER INSIGHT",
+                testimonial: "With Linecraft, automation suppliers and line builders now have real-time visibility into cycle time deviations, machine-level inefficiencies and fault patterns.",
+                by: "Head Designate, Control Software"
+            },
+            {
+                id: 11,
+                tag: "EQUIPMENT PROVING",
+                topic: "RAPID ROOT-CAUSE ISOLATION",
+                testimonial: "Linecraft's unified insight enables our teams to pinpoint and resolve complex issues significantly faster, resulting in a notable reduction in equipment proving time.",
+                by: "Continuous Improvement Manager"
+            }
         ];
 
-        let cardSize = window.innerWidth >= 640 ? 360 : 280;
+        let cardSize = window.innerWidth >= 640 ? 380 : 300;
 
         window.addEventListener('resize', () => {
-            cardSize = window.innerWidth >= 640 ? 360 : 280;
+            cardSize = window.innerWidth >= 640 ? 380 : 300;
             updateTestimonialDOM();
         });
 
         const domNodes = testimonialsData.map(item => {
             const card = document.createElement('div');
             card.innerHTML = `
-        <p class="stagger-quote">"${item.testimonial}"</p>
-        <span class="stagger-author">- ${item.by}</span>
-      `;
+                <div class="stagger-top-meta">
+                    <span class="stagger-tag">${item.tag}</span>
+                    <span class="stagger-verified-pill">✓ Verified Impact</span>
+                </div>
+                <p class="stagger-quote">"${item.testimonial}"</p>
+                <div class="stagger-bottom-meta">
+                    <span class="stagger-author">${item.by}</span>
+                    <span class="stagger-topic">${item.topic}</span>
+                </div>
+            `;
             track.appendChild(card);
             return { id: item.id, el: card };
         });
@@ -91,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const rotate = isCenter ? 0 : (position % 2 !== 0 ? 2 : -2);
 
                 card.style.width = `${cardSize}px`;
-                card.style.height = `${cardSize * 0.72}px`;
+                card.style.height = `${cardSize * 0.78}px`;
                 card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg)`;
 
                 card.onclick = () => {
@@ -104,4 +183,25 @@ document.addEventListener('DOMContentLoaded', () => {
         nextBtn.onclick = () => handleShift(1);
         updateTestimonialDOM();
     }
+
+    // --- Hero Rishi AI Prompt Chips ---
+    const promptChips = document.querySelectorAll('.hero-prompt-chip');
+    promptChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const promptText = chip.getAttribute('data-prompt') || chip.innerText.trim();
+            const leadNotes = document.getElementById('lead-notes');
+            if (leadNotes) {
+                leadNotes.value = `Manufacturing Investigation Query: "${promptText}"`;
+            }
+            const modal = document.getElementById('expert-modal');
+            if (modal) {
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                const emailInput = document.getElementById('lead-email');
+                if (emailInput) emailInput.focus();
+            }
+        });
+    });
 });
+

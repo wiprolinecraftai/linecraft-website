@@ -98,6 +98,14 @@ a {
     z-index: 1000;
     width: 100%;
     padding: 0 20px;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    will-change: transform;
+}
+
+.header-container.nav-hidden {
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .nav-dock {
@@ -348,6 +356,8 @@ a {
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: 0 2px 8px rgba(5, 0, 64, 0.15);
+    text-decoration: none;
+    line-height: 1.2;
 }
 
 .cta-figma-primary:hover {
@@ -504,6 +514,11 @@ a {
 .me-sticky-nav {
     position: sticky;
     top: 100px;
+    transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.nav-is-hidden .me-sticky-nav {
+    top: 24px;
 }
 
 .me-nav-list {
