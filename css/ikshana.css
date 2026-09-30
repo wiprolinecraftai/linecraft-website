@@ -51,7 +51,7 @@
 }
 
 #mod-bottleneck .mc-visual-shadowed img {
-    border-radius: 6px;
+    border-radius: 12px;
     border: 16px solid #050040;
     box-sizing: border-box;
 }
