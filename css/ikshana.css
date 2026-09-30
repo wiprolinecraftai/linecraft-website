@@ -45,6 +45,10 @@
     clip-path: inset(1px);
 }
 
+#mod-bottleneck-2 .mc-visual-shadowed {
+    padding: 8px;
+}
+
 .mc-visual-shadowed.mc-visual-light {
     background-color: transparent;
     padding: 0;
