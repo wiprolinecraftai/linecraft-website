@@ -46,11 +46,20 @@
 }
 
 #mod-bottleneck .mc-visual-shadowed {
-    padding: 8px;
+    width: 800px;
+    height: 420px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #mod-bottleneck .mc-visual-shadowed img {
     border-radius: 6px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(1px);
 }
 
 /* ==========================================================
