@@ -31,6 +31,17 @@
     margin-bottom: 0;
 }
 
+.mc-visual-shadowed {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px rgba(5, 0, 64, 0.06);
+}
+
+.mc-visual-shadowed img {
+    border-radius: calc(var(--radius-md) - 4px);
+}
+
 /* ==========================================================
    Product Hero (page-specific: image mockup below the fold)
    ========================================================== */
