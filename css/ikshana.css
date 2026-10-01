@@ -285,6 +285,7 @@
     align-items: start;
     cursor: pointer;
     will-change: transform;
+    height: 400px;
 }
 
 .me-content-horizontal .module-card:hover {
