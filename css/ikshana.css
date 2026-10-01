@@ -275,10 +275,17 @@
 
 .me-content-horizontal .module-card {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 0.7fr 1.3fr;
     grid-template-rows: auto auto auto auto;
     gap: 0 40px;
     align-items: start;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.me-content-horizontal .module-card:hover {
+    box-shadow: 0 4px 16px rgba(5, 0, 64, 0.12);
+    transform: translateY(-2px);
 }
 
 .me-content-horizontal .mc-icon-title-row {
