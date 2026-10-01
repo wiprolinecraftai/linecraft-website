@@ -143,88 +143,461 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero-stage">
+    <section class="hero-stage" id="hero">
         <div class="stage-boundary">
             <div class="hero-copy-stack">
                 <h1 class="hero-headline">
-                    Your Factory Generates Data. Linecraft Turns It Into <span class="editorial-accent">Manufacturing
-                        Intelligence</span>
+                    Find What Slows Your Line. <span class="editorial-accent">Reduce Downtime.</span> Improve Throughput.
                 </h1>
                 <p class="hero-description">
-                    Connect your machines, see what's actually happening on the floor, and get straight answers about
-                    why performance drops — all from one platform built for manufacturing teams.
+                    Linecraft AI connects and contextualizes shop-floor data to uncover downtime, overcycles, micro-stoppages, bottlenecks and performance losses across the production flow—then drills down to machine-level root causes and makes insights accessible through manufacturing AI.
                 </p>
+
+                <!-- Product Bridge: Dual Engines (Ikshana & Rishi AI) -->
+                <div class="hero-product-bridge">
+                    <a href="./ikshana.html" class="bridge-card bridge-ikshana" aria-label="Explore Ikshana Manufacturing Analytics">
+                        <div class="bridge-headline-row">
+                            <div class="bridge-brand-lockup">
+                                <img src="./assets/images/ikshana-logo.png" alt="Ikshana logo" class="bridge-brand-icon">
+                                <h2 class="bridge-title">Ikshana</h2>
+                            </div>
+                            <span class="bridge-arrow">&rarr;</span>
+                        </div>
+                        <p class="bridge-text"><strong>Manufacturing Analytics:</strong> Isolates downtime, overcycles, bottlenecks, and machine faults across your line in real time.</p>
+                    </a>
+
+                    <a href="#ai" class="bridge-card bridge-rishi" aria-label="Explore Rishi Manufacturing Agentic AI">
+                        <div class="bridge-headline-row">
+                            <div class="bridge-brand-lockup">
+                                <img src="./assets/images/rishi-circle.png" alt="Rishi AI logo" class="bridge-brand-icon">
+                                <h2 class="bridge-title">Rishi AI</h2>
+                            </div>
+                            <span class="bridge-arrow">&rarr;</span>
+                        </div>
+                        <p class="bridge-text"><strong>Manufacturing Agentic AI:</strong> Explains performance losses, investigates root causes and guides next actions.</p>
+                    </a>
+                </div>
+
+                <!-- Hero CTAs -->
                 <div class="hero-cta-duo">
-                    <button class="cta-figma-primary" data-open-modal="expert-modal">
-                        <span>Consult an Expert</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
+                    <a href="./case-studies.html" class="cta-figma-primary" aria-label="See Customer Results and Case Studies">
+                        <span>See Customer Results &amp; Case Studies</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
-                    </button>
-                    <a href="./case-studies.html" class="cta-figma-secondary">
-                        <span>Read Case Studies</span>
-                        <span class="kbd-hint">⌘K</span>
                     </a>
                 </div>
             </div>
+        </div>
 
-            <!-- Linecraft Manufacturing Intelligence Loop -->
-            <div class="signal-board">
+        <!-- Full-Width Contrasting Dark Trust Marquee Strip -->
+        <div class="hero-trust-marquee-fullwidth" aria-label="Trusted by continuous improvement teams">
+            <div class="trust-label">
+                <span>TRUSTED BY CONTINUOUS IMPROVEMENT TEAMS</span>
+            </div>
+            <div class="ticker-belt">
+                <div class="ticker-track">
+                    <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                    <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                    <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                    <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+                    <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                    <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                    <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                    <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+                </div>
+                <div class="ticker-track" aria-hidden="true">
+                    <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                    <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                    <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                    <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+                    <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
+                    <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
+                    <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
+                    <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-boundary">
+            <!-- Supporting Subsection: From Line-Level Losses to Machine-Level Root Causes -->
+            <div class="signal-board hero-supporting-board">
                 <div class="signal-chrome-bar">
                     <div class="signal-title-wrap">
                         <span class="signal-dot-live"></span>
                         <span class="signal-title">THE LINECRAFT MANUFACTURING INTELLIGENCE LOOP</span>
                     </div>
-                    <span class="signal-status-pill">REAL-TIME • CONTEXTUAL • AI-POWERED</span>
+                    <span class="signal-status-pill">5 CORE CAPABILITY PILLARS • REAL-TIME • CONTEXTUAL • AI-POWERED</span>
                 </div>
 
-                <div class="loop-flow-grid">
-                    <div class="loop-step-card">
-                        <div class="loop-num">01</div>
-                        <h3>Connect</h3>
-                        <p>PLCs, machines, sensors and enterprise systems.</p>
+                <!-- Supporting subsection intro & Rishi prompt chips -->
+                <div class="hero-board-header">
+                    <div class="board-copy-block">
+                        <div class="board-badge-eyebrow">ROOT CAUSE INVESTIGATION</div>
+                        <h2 class="board-heading">From Line-Level Losses to Machine-Level Root Causes</h2>
+                        <p class="board-summary">
+                            See whether production is meeting plan, where flow is being interrupted and which assets are affecting throughput. Analyze downtime, overcycles, short stops, blocked and starved conditions, cycle-time variation, changeovers and quality losses—all within the context of the complete production line.
+                        </p>
                     </div>
-                    <div class="loop-step-card">
-                        <div class="loop-num">02</div>
-                        <h3>Contextualize</h3>
-                        <p>Turn raw signals into meaningful production events.</p>
+
+                    <div class="board-rishi-prompt-tray">
+                        <div class="tray-label">
+                            <span class="tray-sparkle">✦</span>
+                            <span>Then use Rishi AI to ask questions such as:</span>
+                        </div>
+                        <div class="tray-chips-cluster">
+                            <button class="hero-prompt-chip" type="button" data-prompt="Why did downtime increase during the last shift?">
+                                <span class="chip-quote">“Why did downtime increase during the last shift?”</span>
+                            </button>
+                            <button class="hero-prompt-chip" type="button" data-prompt="Which machines contributed the most overcycles?">
+                                <span class="chip-quote">“Which machines contributed the most overcycles?”</span>
+                            </button>
+                            <button class="hero-prompt-chip" type="button" data-prompt="What is currently constraining line throughput?">
+                                <span class="chip-quote">“What is currently constraining line throughput?”</span>
+                            </button>
+                            <button class="hero-prompt-chip" type="button" data-prompt="Where are micro-stoppages accumulating?">
+                                <span class="chip-quote">“Where are micro-stoppages accumulating?”</span>
+                            </button>
+                            <button class="hero-prompt-chip" type="button" data-prompt="Which faults caused the largest production loss?">
+                                <span class="chip-quote">“Which faults caused the largest production loss?”</span>
+                            </button>
+                            <button class="hero-prompt-chip" type="button" data-prompt="How did changeover time affect today’s output?">
+                                <span class="chip-quote">“How did changeover time affect today’s output?”</span>
+                            </button>
+                            <button class="hero-prompt-chip" type="button" data-prompt="Which critical machines require immediate attention?">
+                                <span class="chip-quote">“Which critical machines require immediate attention?”</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="loop-step-card">
-                        <div class="loop-num">03</div>
-                        <h3>Analyze</h3>
-                        <p>See OEE, losses, flow, cycle and bottleneck patterns.</p>
+                </div>
+
+                <!-- Recommended Capability Pillars Grid -->
+                <div class="loop-flow-grid capability-pillars-grid">
+                    <div class="loop-step-card pillar-step-card">
+                        <div class="pillar-step-meta">
+                            <span class="loop-num">01</span>
+                            <span class="loop-phase">CONNECT · TELEMETRY</span>
+                        </div>
+                        <h3>Monitor Production</h3>
+                        <p>Track output, target versus actual, shift performance, OEE, availability, cycle time and throughput.</p>
                     </div>
-                    <div class="loop-step-card">
-                        <div class="loop-num">04</div>
-                        <h3>Reason</h3>
-                        <p>Use AI trained on manufacturing data to explain why performance changed.</p>
+                    <div class="loop-step-card pillar-step-card">
+                        <div class="pillar-step-meta">
+                            <span class="loop-num">02</span>
+                            <span class="loop-phase">CONTEXT · DYNAMICS</span>
+                        </div>
+                        <h3>Analyze Production Flow</h3>
+                        <p>Identify bottlenecks, blocked and starved conditions, WIP imbalance and upstream/downstream dependencies.</p>
                     </div>
-                    <div class="loop-step-card">
-                        <div class="loop-num">05</div>
-                        <h3>Act</h3>
-                        <p>Prioritize actions and continuously improve performance.</p>
+                    <div class="loop-step-card pillar-step-card">
+                        <div class="pillar-step-meta">
+                            <span class="loop-num">03</span>
+                            <span class="loop-phase">ANALYZE · DISCOVERY</span>
+                        </div>
+                        <h3>Diagnose Performance Losses</h3>
+                        <p>Investigate downtime, overcycles, micro-stoppages, faults, changeovers, speed losses and quality losses.</p>
+                    </div>
+                    <div class="loop-step-card pillar-step-card">
+                        <div class="pillar-step-meta">
+                            <span class="loop-num">04</span>
+                            <span class="loop-phase">REASON · DRILL-DOWN</span>
+                        </div>
+                        <h3>Drill Down to Machines</h3>
+                        <p>Analyze machine states, critical assets, cycle-time deviation, recurring faults and operating parameters.</p>
+                    </div>
+                    <div class="loop-step-card pillar-step-card">
+                        <div class="pillar-step-meta">
+                            <span class="loop-num">05</span>
+                            <span class="loop-phase">ACT · AI REASONING</span>
+                        </div>
+                        <h3>Ask Manufacturing AI</h3>
+                        <p>Use natural language to analyze trends, compare shifts, investigate root causes and generate operational reports.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Marquee Trust Bar -->
-    <section class="trust-marquee-wrapper">
-        <div class="trust-label">
-            <span>TRUSTED BY CONTINUOUS IMPROVEMENT TEAMS</span>
+
+    <!-- ==========================================================
+       30-Day Operational Impact KPI Cards Row
+       ========================================================== -->
+    <section class="kpi-impact-section" id="impact">
+        <div class="stage-boundary">
+            <div class="kpi-impact-header reveal-up">
+                <span class="section-kicker">DOCUMENTED SHOPFLOOR RESULTS</span>
+                <h2 class="kpi-impact-title">What Manufacturing Plants Achieve in the First 4 Weeks</h2>
+                <p class="kpi-impact-lead">
+                    Measured throughput gains and downtime reduction across automotive assembly, EV battery, powertrain machining, and tyre manufacturing lines — with <strong>zero machine modifications</strong>.
+                </p>
+                <div class="kpi-header-cta-wrap">
+                    <button class="cta-figma-primary" data-open-modal="expert-modal">Talk to an expert</button>
+                </div>
+            </div>
+
+            <div class="impact-poster-grid reveal-up">
+                <!-- Card 1: Amber Gold Duotone (Commissioning & Proving Quote) -->
+                <a href="./about.html" class="impact-poster-card poster-amber">
+                    <div class="poster-glass-glow"></div>
+                    <div class="poster-card-top">
+                        <span class="poster-tag">LINE COMMISSIONING</span>
+                        <div class="poster-arrow-btn" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </div>
+                    </div>
+                    <div class="poster-body">
+                        <blockquote class="poster-quote">
+                            "Linecraft has proven to be a valuable digital companion in our journey toward faster line commissioning, data-driven decision-making and more predictable production."
+                        </blockquote>
+                    </div>
+                    <div class="poster-footer">
+                        <div class="poster-author-block">
+                            <span class="poster-author-name">Head Designate</span>
+                            <span class="poster-author-role">Control Software Engineering</span>
+                        </div>
+                        <span class="poster-pill">55% Faster Equipment Proving</span>
+                    </div>
+                </a>
+
+                <!-- Card 2: Carbon Slate (Tyre Building Machines - 50% Downtime Drop) -->
+                <a href="./case-studies/case-study-2.html" class="impact-poster-card poster-slate">
+                    <div class="poster-glass-glow"></div>
+                    <div class="poster-card-top">
+                        <span class="poster-tag">TYRE &amp; RUBBER MFG</span>
+                        <div class="poster-arrow-btn" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </div>
+                    </div>
+                    <div class="poster-body">
+                        <div class="poster-metric-hero">
+                            <span class="poster-stat-num">50%<span class="poster-stat-unit">↓</span></span>
+                            <span class="poster-stat-headline">Decrease in Unplanned Downtime</span>
+                        </div>
+                        <p class="poster-card-desc">
+                            Autonomous millisecond PLC fault attribution eliminates chronic sub-60s micro-halts, liberating 1,400+ annual machine hours.
+                        </p>
+                    </div>
+                    <div class="poster-footer">
+                        <span class="poster-action-link">Case Study 02 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="poster-pill">+30% Line Uptime</span>
+                    </div>
+                </a>
+
+                <!-- Card 3: Electric Cyan (EV Battery Assembly - +20 JPH Recovery) -->
+                <a href="./case-studies/case-study-1.html" class="impact-poster-card poster-cyan">
+                    <div class="poster-glass-glow"></div>
+                    <div class="poster-card-top">
+                        <span class="poster-tag">AUTOMOTIVE &amp; EV BATTERY</span>
+                        <div class="poster-arrow-btn" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </div>
+                    </div>
+                    <div class="poster-body">
+                        <div class="poster-metric-hero">
+                            <span class="poster-stat-num">+20<span class="poster-stat-unit">JPH</span></span>
+                            <span class="poster-stat-headline">Throughput Recovery Across Bottlenecks</span>
+                        </div>
+                        <p class="poster-card-desc">
+                            Decouples starving vs. blocking states to eliminate dynamic bottlenecks and pace production lines to full design capacity.
+                        </p>
+                    </div>
+                    <div class="poster-footer">
+                        <span class="poster-action-link">Case Study 01 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="poster-pill">+25% Throughput Surge</span>
+                    </div>
+                </a>
+
+                <!-- Card 4: Electric Violet (Cycle Time Attainment Quote) -->
+                <a href="./ikshana.html#mod-cycle-analysis" class="impact-poster-card poster-violet">
+                    <div class="poster-glass-glow"></div>
+                    <div class="poster-card-top">
+                        <span class="poster-tag">CYCLE TIME &amp; FLOW</span>
+                        <div class="poster-arrow-btn" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </div>
+                    </div>
+                    <div class="poster-body">
+                        <div class="poster-metric-badge-row">
+                            <span class="poster-kpi-pill">TAKT ATTAINMENT</span>
+                        </div>
+                        <blockquote class="poster-quote">
+                            "We swiftly achieved our target cycle time for the automatic stations with Linecraft AI."
+                        </blockquote>
+                        <p class="poster-card-desc">
+                            Continuous line flow balancing eliminates silent inter-station buffer starvation across parallel workcells.
+                        </p>
+                    </div>
+                    <div class="poster-footer">
+                        <div class="poster-author-block">
+                            <span class="poster-author-name">Continuous Improvement Manager</span>
+                            <span class="poster-author-role">European Assembly Facility</span>
+                        </div>
+                        <span class="poster-pill">100% Target Adherence</span>
+                    </div>
+                </a>
+
+                <!-- Card 5: Emerald Teal (Powertrain Assembly - 4s Cycle Shaved) -->
+                <a href="./case-studies/case-study-7.html" class="impact-poster-card poster-teal">
+                    <div class="poster-glass-glow"></div>
+                    <div class="poster-card-top">
+                        <span class="poster-tag">POWERTRAIN &amp; MACHINING</span>
+                        <div class="poster-arrow-btn" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </div>
+                    </div>
+                    <div class="poster-body">
+                        <div class="poster-metric-hero">
+                            <span class="poster-stat-num">4s<span class="poster-stat-unit">shaved</span></span>
+                            <span class="poster-stat-headline">Cycle Time Shaved per Workpiece</span>
+                        </div>
+                        <p class="poster-card-desc">
+                            Exposes robotic clearance retracts and sub-second intra-cycle variance to balance parallel workcells.
+                        </p>
+                    </div>
+                    <div class="poster-footer">
+                        <span class="poster-action-link">Case Study 07 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        <span class="poster-pill">+8 to +14 Parts / Shift</span>
+                    </div>
+                </a>
+
+                <!-- Card 6: Dark Obsidian (Automated PLC Tracing - Zero Manual Logs) -->
+                <a href="./case-studies.html" class="impact-poster-card poster-obsidian">
+                    <div class="poster-glass-glow"></div>
+                    <div class="poster-card-top">
+                        <span class="poster-tag">AUTOMATED PLC TRACING</span>
+                        <div class="poster-arrow-btn" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </div>
+                    </div>
+                    <div class="poster-body">
+                        <div class="poster-metric-hero">
+                            <span class="poster-stat-num">0<span class="poster-stat-unit">manual</span></span>
+                            <span class="poster-stat-headline">PLC Log Scraping &amp; Spreadsheet Guesswork</span>
+                        </div>
+                        <blockquote class="poster-quote poster-quote-sm">
+                            "Before Linecraft, identifying cycle time losses required manually collecting PLC logs, robot counters and operator feedback."
+                        </blockquote>
+                    </div>
+                    <div class="poster-footer">
+                        <div class="poster-author-block">
+                            <span class="poster-author-name">Head Designate</span>
+                            <span class="poster-author-role">Control Software</span>
+                        </div>
+                        <span class="poster-pill">&lt; 4 Weeks Full ROI</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Proof Points Strip: Verified Customer Impact -->
+            <div class="kpi-proof-strip reveal-up">
+                <div class="proof-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>Faster Line Commissioning:</strong> 55% reduction in equipment proving time</span>
+                </div>
+                <div class="proof-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>Automated Tracing:</strong> Zero manual PLC log or robot counter extraction</span>
+                </div>
+                <div class="proof-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>Target Cycle Time:</strong> Swift takt adherence across automatic stations</span>
+                </div>
+                <div class="proof-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>Real-Time Fault Patterns:</strong> Direct visibility for line builders &amp; suppliers</span>
+                </div>
+            </div>
         </div>
-        <div class="ticker-belt">
-            <div class="ticker-flow">
-                <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
-                <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
-                <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
-                <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
-                <img class="partner-mark" src="./assets/images/pari.png" alt="Wipro PARI">
-                <img class="partner-mark" src="./assets/images/tata_motors.webp" alt="Tata Motors">
-                <img class="partner-mark" src="./assets/images/tvs.png" alt="TVS Motors">
-                <img class="partner-mark" src="./assets/images/ford.png" alt="Ford">
+    </section>
+
+    <!-- ==========================================================
+       The Unified Shopfloor Story (Jiviq-Inspired Plain-English Narrative)
+       ========================================================== -->
+    <section class="unified-story-section" id="story">
+        <div class="stage-boundary">
+            <div class="story-header-stack reveal-up">
+                <span class="section-kicker">THE CORE BOTTLENECK PROBLEM</span>
+                <h2 class="story-headline">
+                    Every Tool on Your Floor Sees a Fragment. <span class="editorial-accent">None of Them Show You the True Bottleneck.</span>
+                </h2>
+                <p class="story-lead">
+                    PLCs record alarm codes. MES counts parts at shift end. BI dashboards average yesterday's numbers. But when an assembly line loses 18 parts per hour, engineering teams still spend hours piecing together spreadsheets across multiple systems just to pinpoint which station caused the delay. <strong>That is where capacity is lost.</strong>
+                </p>
+
+                <!-- Jiviq-Style "Replaces" Clutter Bar -->
+                <div class="replaces-strip">
+                    <span class="replaces-badge">ELIMINATES MANUAL OVERHEAD</span>
+                    <span class="replaces-item">Manual PLC log dumps</span>
+                    <span class="replaces-bullet">•</span>
+                    <span class="replaces-item">Multi-tab Excel formulas</span>
+                    <span class="replaces-bullet">•</span>
+                    <span class="replaces-item">Delayed BI averages</span>
+                    <span class="replaces-bullet">•</span>
+                    <span class="replaces-item">Morning meeting finger-pointing</span>
+                </div>
+            </div>
+
+            <!-- 4-Pillar Unified Story Deck (Antigravity Design) -->
+            <div class="story-pillars-grid reveal-up">
+                <!-- Pillar 1: Connect -->
+                <div class="story-pillar-card">
+                    <div class="pillar-step-badge">STEP 01 // PLC DATA COLLECTION</div>
+                    <div class="pillar-icon-wrap">
+                        <img src="./assets/images/plug.png" alt="Connect to machines">
+                    </div>
+                    <h3 class="pillar-title">Stream PLC registers without stopping production or altering ladder logic</h3>
+                    <p class="pillar-desc">
+                        Plugs non-intrusively into Siemens, Rockwell, Beckhoff, or legacy controllers over existing factory Ethernet. Zero code modifications, zero line downtime, zero machinery CapEx.
+                    </p>
+                    <div class="pillar-spec-pill">
+                        <span>Native Polling • Non-Intrusive IIoT</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Understand -->
+                <div class="story-pillar-card">
+                    <div class="pillar-step-badge">STEP 02 // PATENTED LINE MODELING</div>
+                    <div class="pillar-icon-wrap">
+                        <img src="./assets/images/brain.png" alt="Patented mathematical modeling">
+                    </div>
+                    <h3 class="pillar-title">Decouple true machine bottlenecks from downstream buffer delays</h3>
+                    <p class="pillar-desc">
+                        Machines don't run in silos. Backed by <a href="https://patents.justia.com/patent/11468216" target="_blank" rel="noopener" class="patent-link-inline">U.S. Patent 11,468,216</a>, our math maps how stations interact through buffers and conveyors, instantly separating true bottlenecks from downstream starvation.
+                    </p>
+                    <div class="pillar-spec-pill">
+                        <span>US Pat. 11,468,216 • Dynamic Flow Model</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: See -->
+                <div class="story-pillar-card">
+                    <div class="pillar-step-badge">STEP 03 // SHIFT GOVERNANCE</div>
+                    <div class="pillar-icon-wrap">
+                        <img src="./assets/images/dashboard.png" alt="Role-ready dashboards">
+                    </div>
+                    <h3 class="pillar-title">Real-time line pacing and lost-minute root cause on shopfloor screens</h3>
+                    <p class="pillar-desc">
+                        Shift supervisors and plant directors get live pacing dials, lost-minute Pareto rankings, and buffer health scores — designed for fast shopfloor action, not retrospective data analysis.
+                    </p>
+                    <div class="pillar-spec-pill">
+                        <span>Linecraft Ikshana • Real-Time Pacing</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 4: Act with AI -->
+                <div class="story-pillar-card">
+                    <div class="pillar-step-badge">STEP 04 // INDUSTRIAL AI ASSISTANT</div>
+                    <div class="pillar-icon-wrap">
+                        <img src="./assets/images/agent.png" alt="Grounded AI answers">
+                    </div>
+                    <h3 class="pillar-title">Investigate line stoppages in plain English using verified PLC logs</h3>
+                    <p class="pillar-desc">
+                        Ask questions like <em>"Why did Cell 4 stop producing at 10:15 AM?"</em> and get immediate, timestamped explanations backed directly by PLC telemetry — 100% grounded facts, never hallucinations.
+                    </p>
+                    <div class="pillar-spec-pill">
+                        <span>Linecraft Rishi • Verified Plant Truth</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -232,58 +605,53 @@
     <!-- Capabilities Section (Figma Spec Bento Grid) -->
     <section class="capabilities-matrix-section" id="capabilities">
         <div class="stage-boundary">
-            <div class="matrix-header-block">
-                <span class="section-kicker">OUR CAPABILITIES</span>
-                <h2 class="section-title">What Powers Our Manufacturing Intelligence</h2>
+            <div class="matrix-header-block reveal-up">
+                <span class="section-kicker">PLATFORM ARCHITECTURE</span>
+                <h2 class="section-title">From Raw PLC Pulses to Line-Flow Analytics: The Three Engineering Layers</h2>
                 <p class="section-lead">
-                    One platform, three layers: connect to your machines, understand what they're telling you, and
-                    act on it — all built to meet enterprise security and IT requirements.
+                    A unified software pipeline backed by <a href="https://patents.justia.com/patent/11468216" target="_blank" rel="noopener" class="patent-link-inline">U.S. Patent 11,468,216</a>: high-frequency PLC data collection, mathematical modeling of machine interactions, and verified root-cause diagnostics.
                 </p>
             </div>
 
-            <div class="matrix-tabs-navigator" role="tablist">
+            <div class="matrix-tabs-navigator reveal-up" role="tablist">
                 <button class="matrix-tab active" data-tab="pillar-1" role="tab" aria-selected="true">
                     <span class="tab-index">01</span>
-                    <span class="tab-label">Data Foundation</span>
+                    <span class="tab-label">IIoT Core &amp; Data Enrichment</span>
                 </button>
                 <button class="matrix-tab" data-tab="pillar-2" role="tab" aria-selected="false">
                     <span class="tab-index">02</span>
-                    <span class="tab-label">Industrial AI Engine</span>
+                    <span class="tab-label">Patented Mathematical Modeling</span>
                 </button>
                 <button class="matrix-tab" data-tab="pillar-3" role="tab" aria-selected="false">
                     <span class="tab-index">03</span>
-                    <span class="tab-label">Enterprise Infrastructure</span>
+                    <span class="tab-label">Analytics &amp; Grounded AI Agents</span>
                 </button>
             </div>
 
-            <div class="matrix-cards-deck">
+            <div class="matrix-cards-deck reveal-up">
                 <!-- Pillar 1 -->
                 <div class="matrix-panel active" id="pillar-1">
                     <div class="panel-narrative">
-                        <span class="panel-tag">LAYER 01</span>
-                        <h3>We bridge the gap between IT/OT</h3>
-                        <p>Most factories have data trapped across machines, PLCs and formats that don't talk to each
-                            other. Linecraft connects directly to your equipment and turns that raw data into metrics
-                            your team can actually use — without touching existing logic or writing custom scripts.</p>
+                        <span class="panel-tag">LAYER 01 // DATA FOUNDATION</span>
+                        <h3>Non-Intrusive IIoT Core &amp; Data Enrichment</h3>
+                        <p>Most factories have data trapped across incompatible PLCs and legacy controllers. Linecraft's IIoT Core connects directly across Industrial Ethernet to stream high-frequency registers at sub-second speeds, automatically enriching and standardizing raw signals into high-fidelity operational events without touching existing ladder logic.</p>
                     </div>
                     <div class="bento-split">
                         <article class="bento-box">
                             <div class="bento-icon-frame">
-                                <img src="./assets/images/plug.png" alt="Collect & Connect">
+                                <img src="./assets/images/plug.png" alt="Data Collection IIoT Core">
                             </div>
-                            <h4>Collect & Connect</h4>
-                            <p>Secure IT/OT connectivity for both modern and legacy PLCs without modifying any existing
-                                logic.</p>
-                            <div class="bento-spec-foot"><span>Zero Logic Disruption</span></div>
+                            <h4>Data Collection IIoT Core</h4>
+                            <p>Sub-second polling rates (up to 1,000 Hz) directly from PLCs, CNCs, and robotics. Connects non-intrusively to Siemens, Rockwell, Beckhoff, Omron, and legacy controllers with zero ladder logic changes.</p>
+                            <div class="bento-spec-foot"><span>Sub-Second Native Polling • Zero Logic Risk</span></div>
                         </article>
                         <article class="bento-box">
                             <div class="bento-icon-frame">
-                                <img src="./assets/images/config.png" alt="Contextualize">
+                                <img src="./assets/images/config.png" alt="Data Enrichment">
                             </div>
-                            <h4>Contextualize</h4>
-                            <p>Turn raw machine data into insights your team can read at a glance, using consistent
-                                tags and definitions across every line.</p>
-                            <div class="bento-spec-foot"><span>Standardized Data Tags</span></div>
+                            <h4>Data Enrichment &amp; Normalization</h4>
+                            <p>Cleanses sensor noise, aligns millisecond clock drifts, and transforms raw electrical and pneumatic telemetry into standardized operational events that reflect genuine line states.</p>
+                            <div class="bento-spec-foot"><span>Standardized Semantic Data Model</span></div>
                         </article>
                     </div>
                 </div>
@@ -291,30 +659,36 @@
                 <!-- Pillar 2 -->
                 <div class="matrix-panel" id="pillar-2">
                     <div class="panel-narrative">
-                        <span class="panel-tag">LAYER 02</span>
-                        <h3>AI trained specifically for the factory floor.</h3>
-                        <p>General-purpose AI wasn't built to understand a production line. Linecraft's models are
-                            trained on manufacturing data specifically, so the answers you get are accurate to your
-                            plant — not generic guesses.</p>
+                        <span class="panel-tag">LAYER 02 // PATENTED TECHNOLOGY</span>
+                        <h3>Mathematical Modeling of Machines &amp; Line Flow</h3>
+                        <p>Backed by <a href="https://patents.justia.com/patent/11468216" target="_blank" rel="noopener" class="patent-link-inline">U.S. Patent 11,468,216</a>, our proprietary algorithms convert raw telemetry into discrete mathematical models of individual assets, then execute a line flow transformation model to calculate dynamic machine interactions across buffers and expose shifting bottlenecks.</p>
+                        <div class="patent-proof-box">
+                            <div class="patent-proof-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="patent-proof-text">
+                                <strong>U.S. Patent 11,468,216 B2</strong>
+                                <span>Method for building a model of a physical system</span>
+                            </div>
+                            <a href="https://patents.justia.com/patent/11468216" target="_blank" rel="noopener" class="patent-proof-btn">View Patent ↗</a>
+                        </div>
                     </div>
                     <div class="bento-split">
                         <article class="bento-box">
                             <div class="bento-icon-frame">
-                                <img src="./assets/images/brain.png" alt="Built-in Domain Intelligence">
+                                <img src="./assets/images/brain.png" alt="Mathematical Machine Modeling">
                             </div>
-                            <h4>Built-in Domain Intelligence</h4>
-                            <p>A library of industry-trained, patented machine learning models, ready to deploy out of
-                                the box — no data science team required.</p>
-                            <div class="bento-spec-foot"><span>Patented Shopfloor ML</span></div>
+                            <h4>Mathematical Machine Modeling</h4>
+                            <p>Data processing algorithms convert raw sensor and PLC register transitions into discrete mathematical models of physical machines—profiling home-to-final state cycles, pneumatic settling, and micro-stoppages with millisecond precision.</p>
+                            <div class="bento-spec-foot"><span>U.S. Patent 11,468,216 Core Algorithm</span></div>
                         </article>
                         <article class="bento-box">
                             <div class="bento-icon-frame">
-                                <img src="./assets/images/agent.png" alt="GenAI & Agents">
+                                <img src="./assets/images/agent.png" alt="Line Flow Transformation Model">
                             </div>
-                            <h4>GenAI & Agents</h4>
-                            <p>More than a chatbot. AI agents that run multi-step diagnostic workflows on their own
-                                and get to the root cause.</p>
-                            <div class="bento-spec-foot"><span>Multi-Step AI Reasoning</span></div>
+                            <h4>Line Flow Transformation Model</h4>
+                            <p>Models physical machine interactions across conveyors, dynamic accumulators, and buffers. Accurately decouples line starvation and blocking from true machine faults to isolate transient bottlenecks.</p>
+                            <div class="bento-spec-foot"><span>Inter-Station Interaction Modeling</span></div>
                         </article>
                     </div>
                 </div>
@@ -322,29 +696,26 @@
                 <!-- Pillar 3 -->
                 <div class="matrix-panel" id="pillar-3">
                     <div class="panel-narrative">
-                        <span class="panel-tag">LAYER 03</span>
-                        <h3>Built for scale. Secured for the enterprise.</h3>
-                        <p>Linecraft fits your IT setup, not the other way around — with the security and compliance
-                            standards enterprise manufacturers require.</p>
+                        <span class="panel-tag">LAYER 03 // INTELLIGENCE &amp; ACTION</span>
+                        <h3>Analytics Presentation &amp; Grounded Agentic AI</h3>
+                        <p>Linecraft connects and presents multi-tier operational analytics for shift governance, while autonomous AI agents access the entire mathematical model to deliver 100% factual, engineer-verified answers with zero hallucination.</p>
                     </div>
                     <div class="bento-split">
                         <article class="bento-box">
                             <div class="bento-icon-frame">
-                                <img src="./assets/images/secure.png" alt="Security & Compliance">
+                                <img src="./assets/images/dashboard.png" alt="Analytics Presentation">
                             </div>
-                            <h4>Security & Compliance</h4>
-                            <p>Bank-grade encryption from edge devices to servers. Fully GDPR and SOC2 compliant
-                                architecture to protect your proprietary operational data.</p>
-                            <div class="bento-spec-foot"><span>SOC2 + GDPR Compliant</span></div>
+                            <h4>Analytics Presentation &amp; Governance</h4>
+                            <p>Linecraft Ikshana connects and visualizes continuous line flow, shift pacing vs. daily quota, transient bottleneck heatmaps, and financial loss translation—delivering clarity from operators to plant directors.</p>
+                            <div class="bento-spec-foot"><span>Role-Tailored Governance &amp; Pacing</span></div>
                         </article>
                         <article class="bento-box">
                             <div class="bento-icon-frame">
-                                <img src="./assets/images/grow.png" alt="Flexible Deployment">
+                                <img src="./assets/images/secure.png" alt="Grounded AI Agents">
                             </div>
-                            <h4>Flexible Deployment</h4>
-                            <p>Host it however your IT team requires — fully on-cloud, on-premise, or a hybrid edge
-                                setup.</p>
-                            <div class="bento-spec-foot"><span>Air-Gapped & Hybrid Ready</span></div>
+                            <h4>Grounded AI Agents (100% True)</h4>
+                            <p>Rishi AI agents access the enriched mathematical model directly, performing multi-step diagnostic investigations linked to verified PLC timestamps. 100% grounded in factory truth with zero hallucination.</p>
+                            <div class="bento-spec-foot"><span>Multi-Step Grounded Agentic Reasoning</span></div>
                         </article>
                     </div>
                 </div>
@@ -357,27 +728,36 @@
        ========================================================== -->
     <section class="platform-signals-section" id="platform">
         <div class="stage-boundary">
-            <div class="canvas-header-spec">
-                <span class="section-kicker">ONE PLATFORM · ONE INTELLIGENCE LAYER</span>
-                <h2 class="section-title">From Machine Signals to Manufacturing Decisions.</h2>
+            <div class="canvas-header-spec reveal-up">
+                <span class="section-kicker">PATENTED PROCESSING PIPELINE // U.S. PAT. 11,468,216</span>
+                <h2 class="section-title">How 1,000 Hz Machine Telemetry Translates Into Root-Cause Actions</h2>
                 <p class="section-lead">
-                    Linecraft connects your machines, explains what's happening on the floor, and helps your team
-                    decide what to do next — moving from "what happened?" to "why did it happen?" to "what should we
-                    do about it?"
+                    The 5-stage data processing pipeline that filters sensor noise, reconstructs physical machine states, and models line-level buffer interactions in real time — backed by <a href="https://patents.justia.com/patent/11468216" target="_blank" rel="noopener" class="patent-link-inline">U.S. Patent 11,468,216</a>.
                 </p>
             </div>
 
-            <div class="signals-grid3">
-                <!-- Card 1 -->
-                <article class="signal-card">
-                    <div class="card-frame-header">
-                        <span class="tag-chip blue">IOT FOUNDATION</span>
-                        <span class="mono-hash">01 / FEED</span>
+            <!-- Patent Verification Strip -->
+            <div class="platform-patent-strip reveal-up">
+                <div class="patent-strip-left">
+                    <span class="patent-badge-flag">PATENTED CORE</span>
+                    <span class="patent-detail-text"><strong>U.S. Patent No. 11,468,216 B2:</strong> "Method for building a model of a physical system"</span>
+                </div>
+                <a href="https://patents.justia.com/patent/11468216" target="_blank" rel="noopener" class="patent-link-btn">
+                    <span>Read Patent Specification on Justia</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </a>
+            </div>
+
+            <div class="signals-pipeline-grid reveal-up">
+                <!-- Step 1: IIoT Core -->
+                <article class="pipeline-step-card">
+                    <div class="pipe-card-header">
+                        <span class="tag-chip blue">01 / COLLECT</span>
+                        <span class="pipe-step-num">STEP 1</span>
                     </div>
-                    <div class="card-body">
-                        <h3>Connect &amp; Monitor Every Machine</h3>
-                        <p>Securely connect PLCs, machines and sensors to continuously monitor production, machine
-                            states, downtime and performance in real time.</p>
+                    <div class="pipe-card-body">
+                        <h3>Data Collection IIoT Core</h3>
+                        <p>Polls native PLC registers, sensors, and actuators at sub-second frequencies (up to 1,000 Hz) across Industrial Ethernet with zero ladder logic changes.</p>
                     </div>
                     <div class="card-canvas-footer">
                         <div class="micro-gauge">
@@ -388,43 +768,79 @@
                     </div>
                 </article>
 
-                <!-- Card 2 -->
-                <article class="signal-card featured-focus">
-                    <div class="card-frame-header">
-                        <span class="tag-chip cyan">DATA INTELLIGENCE</span>
-                        <span class="mono-hash">02 / MODEL</span>
+                <!-- Step 2: Data Enrichment -->
+                <article class="pipeline-step-card">
+                    <div class="pipe-card-header">
+                        <span class="tag-chip cyan">02 / ENRICH</span>
+                        <span class="pipe-step-num">STEP 2</span>
                     </div>
-                    <div class="card-body">
-                        <h3>Contextualize the Factory</h3>
-                        <p>Turn raw signals into a clear picture of machine states, cycles and how work actually flows
-                            through your line.</p>
+                    <div class="pipe-card-body">
+                        <h3>Semantic Data Enrichment</h3>
+                        <p>Cleanses high-frequency telemetry, synchronizes millisecond timestamps, and contextualizes raw register tags into unified operational events.</p>
                     </div>
                     <div class="card-canvas-footer">
                         <div class="micro-gauge">
                             <span class="gauge-fill pulse-blue"></span>
                             <span class="gauge-label">SEMANTIC ONTOLOGY</span>
                         </div>
-                        <span class="baud-rate">MAPPED</span>
+                        <span class="baud-rate">STANDARDIZED</span>
                     </div>
                 </article>
 
-                <!-- Card 3 -->
-                <article class="signal-card">
-                    <div class="card-frame-header">
-                        <span class="tag-chip purple">MANUFACTURING AI</span>
-                        <span class="mono-hash">03 / INFER</span>
+                <!-- Step 3: Machine Model (Patent) -->
+                <article class="pipeline-step-card featured-patent-card">
+                    <div class="pipe-card-header">
+                        <span class="tag-chip purple">03 / MODEL</span>
+                        <span class="pipe-step-num">PATENTED</span>
                     </div>
-                    <div class="card-body">
-                        <h3>AI for Manufacturing</h3>
-                        <p>Ask why performance dropped and get a specific, evidence-backed answer — not a dashboard
-                            full of charts to interpret yourself.</p>
+                    <div class="pipe-card-body">
+                        <h3>Mathematical Machine Modeling</h3>
+                        <p>Proprietary algorithms (US Patent 11,468,216) convert enriched data into discrete mathematical models of individual machines, cycle states, and toolpaths.</p>
                     </div>
                     <div class="card-canvas-footer">
                         <div class="micro-gauge">
                             <span class="gauge-fill pulse-purple"></span>
-                            <span class="gauge-label">MULTI-STEP RAG</span>
+                            <span class="gauge-label">US PAT. 11,468,216</span>
                         </div>
-                        <span class="baud-rate">READY</span>
+                        <span class="baud-rate">DISCRETE-EVENT</span>
+                    </div>
+                </article>
+
+                <!-- Step 4: Line Flow Transformation -->
+                <article class="pipeline-step-card">
+                    <div class="pipe-card-header">
+                        <span class="tag-chip green">04 / TRANSFORM</span>
+                        <span class="pipe-step-num">STEP 4</span>
+                    </div>
+                    <div class="pipe-card-body">
+                        <h3>Line Flow Transformation Model</h3>
+                        <p>Models physical machine interactions across buffers, gantries, and serial/parallel cells. Decouples starvation and blocking to reveal transient bottlenecks.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-green"></span>
+                            <span class="gauge-label">LINE DYNAMICS</span>
+                        </div>
+                        <span class="baud-rate">INTERACTION</span>
+                    </div>
+                </article>
+
+                <!-- Step 5: Analytics & AI Agents -->
+                <article class="pipeline-step-card">
+                    <div class="pipe-card-header">
+                        <span class="tag-chip blue">05 / DECIDE</span>
+                        <span class="pipe-step-num">STEP 5</span>
+                    </div>
+                    <div class="pipe-card-body">
+                        <h3>Analytics &amp; Grounded AI Agents</h3>
+                        <p>Ikshana presents role-tailored dashboards, while Rishi AI agents access the entire mathematical model to deliver 100% truthful, verifiable root causes.</p>
+                    </div>
+                    <div class="card-canvas-footer">
+                        <div class="micro-gauge">
+                            <span class="gauge-fill pulse-blue"></span>
+                            <span class="gauge-label">100% FACTUAL</span>
+                        </div>
+                        <span class="baud-rate">VERIFIED</span>
                     </div>
                 </article>
             </div>
@@ -442,12 +858,11 @@
                 <div class="split-narrative">
                     <div class="spec-coordinate-tag">
                         <span class="crosshair">+</span>
-                        <span>IKSHANA // MANUFACTURING ANALYTICS</span>
+                        <span>LINECRAFT IKSHANA // MANUFACTURING ANALYTICS</span>
                     </div>
-                    <h2 class="section-title">See What Is Happening Across Your Factory.</h2>
+                    <h2 class="section-title">Model True Line Flow Instead of Staring at Static Asset Dashboards</h2>
                     <p class="section-lead">
-                        One shared view of machine health, output and losses — for production, maintenance and
-                        engineering teams alike.
+                        Ikshana calculates real-time machine interactions, buffer starvation, and dynamic bottlenecks across your entire line — showing CI teams exactly where to intervene for maximum throughput recovery.
                     </p>
 
                     <div class="analytics-quad-grid">
@@ -461,8 +876,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h4>Machine &amp; Production Monitoring</h4>
-                                <p>Real-time machine states, OEE, JPH, availability, cycle time and utilization.</p>
+                                <h4>High-Frequency Sub-Second Telemetry</h4>
+                                <p>Sub-second PLC capture for machine states, cycle times, and electrical/mechanical registers.</p>
                             </div>
                         </div>
 
@@ -474,8 +889,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h4>Manufacturing Analytics</h4>
-                                <p>Analyze downtime, micro-stoppages, bad parts, losses and production performance.</p>
+                                <h4>Root-Cause Loss Attribution</h4>
+                                <p>Decouples starvation and blocking from genuine breakdown to eliminate misdiagnosed downtime.</p>
                             </div>
                         </div>
 
@@ -487,9 +902,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h4>Production Flow Analysis</h4>
-                                <p>Understand production flow, identify constraints and quantify bottleneck impact on
-                                    throughput.</p>
+                                <h4>Dynamic Bottleneck Identification</h4>
+                                <p>Builds a mathematical model using actual shopfloor data to expose shifting constraints and quantify throughput impact.</p>
                             </div>
                         </div>
 
@@ -502,8 +916,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h4>Quality &amp; Part Analytics</h4>
-                                <p>Trace parts, analyze variation and connect process signals to quality outcomes.</p>
+                                <h4>Workpiece &amp; Cycle Time Tracking</h4>
+                                <p>Traces workpieces through buffers to correlate station cycle deviations with quality outcomes.</p>
                             </div>
                         </div>
                     </div>
@@ -536,38 +950,35 @@
                 <div class="split-narrative">
                     <div class="spec-coordinate-tag">
                         <span class="crosshair">+</span>
-                        <span>RISHI AI // Industrial Agentic RAG</span>
+                        <span>LINECRAFT RISHI // MANUFACTURING AGENTIC AI</span>
                     </div>
-                    <h2 class="section-title">AI for Manufacturing That Understands Your Factory.</h2>
+                    <h2 class="section-title">An Industrial AI Assistant Grounded in Millisecond PLC Telemetry, Not Generalities</h2>
                     <p class="section-lead">
-                        Generic AI can generate an answer. It can't tell you why Line 4 lost throughput last night.
-                        Rishi reads your actual machine data and production history to investigate problems the way
-                        an experienced engineer would — then tells you what to do about it.
+                        Generic LLMs hallucinate when asked about manufacturing downtime. Rishi queries the mathematical model of your physical line, cross-referencing alarm timestamps, cycle deviations, and buffer states to give engineers 100% verified answers.
                     </p>
 
                     <div class="stacked-feature-cards">
                         <div class="stacked-feature-card">
                             <div class="feature-marker">01</div>
                             <div>
-                                <h4>Manufacturing AI &amp; ML</h4>
-                                <p>Spot anomalies, bottlenecks and performance losses automatically.</p>
+                                <h4>Autonomous Loss Detection</h4>
+                                <p>Identifies micro-halts, slow cycles, and shifting bottlenecks without manual log queries.</p>
                             </div>
                         </div>
 
                         <div class="stacked-feature-card">
                             <div class="feature-marker">02</div>
                             <div>
-                                <h4>Industrial GenAI</h4>
-                                <p>Ask plain-language questions about your production data and plant knowledge.</p>
+                                <h4>Natural Language Factory Queries</h4>
+                                <p>Ask <em>"Which station starved Cell 3 during Shift A?"</em> and receive timestamped evidence.</p>
                             </div>
                         </div>
 
                         <div class="stacked-feature-card">
                             <div class="feature-marker">03</div>
                             <div>
-                                <h4>Manufacturing Agentic AI</h4>
-                                <p>Runs multi-step investigations on its own and tells your team exactly what to fix.
-                                </p>
+                                <h4>Multi-Step Root Cause Investigation</h4>
+                                <p>Traces cascade stoppages across upstream and downstream stations to identify the primary failure.</p>
                             </div>
                         </div>
                     </div>
@@ -580,10 +991,17 @@
     <!-- Social Proof / Staggered Testimonials Section -->
     <section class="testimonials-deck-section" id="testimonials">
         <div class="stage-boundary">
-            <div class="testimonials-intro">
-                <span class="section-kicker">VERIFIED IMPACT</span>
-                <h2 class="section-title">Loved by the people on the floor.</h2>
-                <p class="section-lead">See what engineers and plant managers have to say about Linecraft.</p>
+            <div class="testimonials-intro reveal-up">
+                <span class="section-kicker">VERIFIED FIELD RESULTS</span>
+                <h2 class="section-title">What Controls Engineers and Plant Managers Say About Linecraft</h2>
+                <p class="section-lead">Direct operational feedback from line commissioning, cycle time optimization, and high-volume steady-state production.</p>
+                <div class="impact-keyword-strip">
+                    <span class="impact-pill">Faster Line Commissioning</span>
+                    <span class="impact-pill">Reduced Equipment Proving Time</span>
+                    <span class="impact-pill">Target Cycle Time Adherence</span>
+                    <span class="impact-pill">Zero Manual PLC Log Extraction</span>
+                    <span class="impact-pill">Real-Time Fault Pattern Visibility</span>
+                </div>
             </div>
 
             <div class="stagger-viewfield">
@@ -607,15 +1025,101 @@
         </div>
     </section>
 
+    <!-- ==========================================================
+       Section: Frequently Asked Questions (Operations & Engineering)
+       ========================================================== -->
+    <section class="faq-section" id="faq">
+        <div class="stage-boundary">
+            <div class="faq-header reveal-up">
+                <span class="section-kicker">OPERATIONAL INTELLIGENCE FAQ</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-lead">Answers to technical and operational questions about downtime analysis, overcycle detection, line flow decoupling, and shopfloor integration.</p>
+
+                <!-- Manufacturing Keyword Strip (Categorized Operational Focus) -->
+                <div class="faq-kw-strip" aria-label="Core Manufacturing Operations Capabilities">
+                    <span class="kw-tag">Downtime Analysis</span>
+                    <span class="kw-tag">Overcycle Detection</span>
+                    <span class="kw-tag">Bottleneck Analysis</span>
+                    <span class="kw-tag">Cycle-Time Optimization</span>
+                    <span class="kw-tag">OEE</span>
+                    <span class="kw-tag">Throughput</span>
+                    <span class="kw-tag">Loss Analysis</span>
+                    <span class="kw-tag">Machine Performance</span>
+                </div>
+            </div>
+
+            <div class="faq-accordion-stack reveal-up">
+                <details class="faq-accordion-item" open>
+                    <summary class="faq-accordion-trigger">
+                        <span class="faq-question">How does Linecraft perform automated downtime analysis without manual operator tagging?</span>
+                        <span class="faq-icon-cross"></span>
+                    </summary>
+                    <div class="faq-accordion-content">
+                        <p>Traditional downtime tracking relies on machine operators manually selecting fault reason codes on HMI touchscreens—a process that is prone to human error and misses sub-60-second micro-stops entirely. Linecraft connects directly to native PLC registers and controller states at sub-second intervals. It automatically timestamps every cycle interruption, emergency halt, and electrical fault, categorizing downtime directly from machine telemetry without requiring operator intervention.</p>
+                    </div>
+                </details>
+
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-trigger">
+                        <span class="faq-question">What is overcycle detection, and why does it cause more throughput loss than breakdowns?</span>
+                        <span class="faq-icon-cross"></span>
+                    </summary>
+                    <div class="faq-accordion-content">
+                        <p>An overcycle occurs when an automatic machine runs and passes quality checks, but takes longer than its target takt time (e.g., 52 seconds instead of 44 seconds). Because the asset never halts or trips an alarm, standard SCADA systems report 100% availability. On an interconnected production line, however, that 8-second delay causes upstream buffers to saturate (forcing upstream stations into <strong>Blocked</strong> states) and starves downstream bays. Linecraft flags recurring overcycles and isolates whether the root cause is pneumatic clamp drift, robot clearance paths, or tool degradation.</p>
+                    </div>
+                </details>
+
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-trigger">
+                        <span class="faq-question">How does Linecraft detect shifting bottlenecks across interconnected lines?</span>
+                        <span class="faq-icon-cross"></span>
+                    </summary>
+                    <div class="faq-accordion-content">
+                        <p>Bottlenecks in high-volume manufacturing are rarely fixed to one machine—they migrate across cells depending on part variant mixes, tool wear, and operator handoff pacing. Linecraft leverages patented mathematical line modeling (US Pat. 11,468,216) to continuously map buffer state changes, transfer gantries, and cycle pacing. It calculates the dynamic constraint percentage for every cell, quantifying precisely how many parts per hour (JPH) each station is costing the final line output.</p>
+                    </div>
+                </details>
+
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-trigger">
+                        <span class="faq-question">Why does conventional equipment OEE fall short when diagnosing interconnected line losses?</span>
+                        <span class="faq-icon-cross"></span>
+                    </summary>
+                    <div class="faq-accordion-content">
+                        <p>Conventional OEE calculates availability, performance, and quality on machines in isolation. If Station 10 finishes its cycle but cannot discharge because the conveyor ahead is full, standard OEE penalizes Station 10 as "unplanned idle." Maintenance teams waste hundreds of hours troubleshooting mechanically sound equipment. Linecraft mathematically decouples blockage and starvation from genuine machine failures, directing engineering resources exclusively to the true pacing root cause.</p>
+                    </div>
+                </details>
+
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-trigger">
+                        <span class="faq-question">How quickly can plant teams prove throughput recovery and machine performance improvements?</span>
+                        <span class="faq-icon-cross"></span>
+                    </summary>
+                    <div class="faq-accordion-content">
+                        <p>Because Linecraft requires zero PLC ladder logic modifications and zero new sensors, lines connect in under 4 weeks. Most plants achieve verified cycle time attainment and throughput gains within the first 30 days of live telemetry—typically recovering 5% to 15% hidden capacity ($500K to $1.8M/line annual capacity value) without machinery CapEx.</p>
+                    </div>
+                </details>
+
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-trigger">
+                        <span class="faq-question">Does Linecraft require PLC ladder logic changes or specialized hardware sensors?</span>
+                        <span class="faq-icon-cross"></span>
+                    </summary>
+                    <div class="faq-accordion-content">
+                        <p>No. Linecraft operates strictly via non-intrusive, read-only industrial communication protocols (OPC UA, MQTT, Ethernet/IP, Modbus) across Siemens, Rockwell Automation, Mitsubishi, Omron, and Beckhoff PLCs. No PLC control logic is altered, ensuring zero machine downtime or validation risk during commissioning. The platform is SOC 2 Type II certified and GDPR compliant.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- Bottom Conversion Banner -->
     <section class="pre-footer-banner">
         <div class="stage-boundary">
             <div class="dark-banner-container">
                 <div class="banner-grid-overlay"></div>
                 <div class="banner-content-stack">
-                    <h2 class="banner-h2">Turn raw machine data into capacity you can actually use.</h2>
-                    <p class="banner-subtext">We help manufacturing teams stop guessing. Linecraft turns raw PLC data
-                        into a clear picture of where you're losing time — and what to do about it.</p>
+                    <h2 class="banner-h2">Stop Diagnosing Bottlenecks From Spreadsheets. Start Recovering Line Capacity.</h2>
+                    <p class="banner-subtext">Connect your production line in under four weeks. Zero ladder logic changes, zero machinery CapEx, and zero guesswork.</p>
                     <div class="banner-action-row">
                         <button class="cta-banner-light" data-open-modal="expert-modal">Consult an Expert</button>
                         <a href="./case-studies.html" class="cta-banner-ghost">Read Case Studies &rarr;</a>

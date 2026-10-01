@@ -182,6 +182,12 @@
     align-self: flex-start;
 }
 
+.csc-desc {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+}
+
 /* ==========================================================
    Responsive Adaptations
    ========================================================== */
