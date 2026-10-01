@@ -55,11 +55,22 @@ class CardStack {
   }
 }
 
-// Initialize card stack when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
+// Initialize card stack when DOM is ready (only on larger screens)
+function initCardStack() {
+  if (window.innerWidth > 992) {
     new CardStack('.me-content-horizontal');
-  });
-} else {
-  new CardStack('.me-content-horizontal');
+  }
 }
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCardStack);
+} else {
+  initCardStack();
+}
+
+// Re-initialize on window resize
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(initCardStack, 250);
+});

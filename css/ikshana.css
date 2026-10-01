@@ -318,9 +318,32 @@
    Responsive Adaptations
    ========================================================== */
 @media (max-width: 992px) {
+    .me-content-horizontal {
+        gap: 40px;
+        padding: 40px 0;
+    }
+
     .me-content-horizontal .module-card {
         grid-template-columns: 1fr;
         gap: 24px;
+        position: relative !important;
+        top: auto !important;
+        transform: none !important;
+    }
+
+    .me-content-horizontal .mc-icon-title-row {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .me-content-horizontal .mc-desc {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .me-content-horizontal .mc-features {
+        grid-column: 1;
+        grid-row: auto;
     }
 
     .me-content-horizontal .mc-visual {
