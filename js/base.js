@@ -171,4 +171,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
         revealElements.forEach(el => revealObserver.observe(el));
     }
+
+    // --- Smart Hide Navigation on Scroll Down, Reveal on Scroll Up ---
+    const headerContainer = document.querySelector('.header-container');
+    if (headerContainer) {
+        let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+        let ticking = false;
+        const SCROLL_THRESHOLD = 8;
+        const TOP_OFFSET = 60;
+
+        const onScroll = () => {
+            const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (currentScrollY <= TOP_OFFSET) {
+                // At top of page: always reveal
+                headerContainer.classList.remove('nav-hidden');
+                document.body.classList.remove('nav-is-hidden');
+            } else if (Math.abs(currentScrollY - lastScrollY) > SCROLL_THRESHOLD) {
+                const isMobileOpen = navLinksCluster && navLinksCluster.classList.contains('mobile-open');
+
+                if (currentScrollY > lastScrollY && !isMobileOpen) {
+                    // Scrolling DOWN: hide navigation to maximize viewport
+                    headerContainer.classList.add('nav-hidden');
+                    document.body.classList.add('nav-is-hidden');
+                    closeAllDropdowns();
+                } else {
+                    // Scrolling UP: reveal navigation immediately
+                    headerContainer.classList.remove('nav-hidden');
+                    document.body.classList.remove('nav-is-hidden');
+                }
+                lastScrollY = currentScrollY;
+            }
+
+            ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(onScroll);
+                ticking = true;
+            }
+        }, { passive: true });
+    }
 });
