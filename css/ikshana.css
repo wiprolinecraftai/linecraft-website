@@ -267,10 +267,14 @@
 }
 
 /* ==========================================================
-   Second Module Section: Horizontal Layout
+   Second Module Section: Horizontal Layout with Stacking
    ========================================================== */
 .me-content-horizontal {
     grid-column: 1 / -1 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 60px 0;
 }
 
 .me-content-horizontal .module-card {
@@ -280,12 +284,11 @@
     gap: 0 40px;
     align-items: start;
     cursor: pointer;
-    transition: all 0.3s ease;
+    will-change: transform;
 }
 
 .me-content-horizontal .module-card:hover {
     box-shadow: 0 4px 16px rgba(5, 0, 64, 0.12);
-    transform: translateY(-2px);
 }
 
 .me-content-horizontal .mc-icon-title-row {
