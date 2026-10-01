@@ -229,6 +229,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const loopToggle = heroCarousel.querySelector('#carousel-loop-toggle');
         const iconPause = loopToggle ? loopToggle.querySelector('.icon-pause') : null;
         const iconPlay = loopToggle ? loopToggle.querySelector('.icon-play') : null;
+        const urlText = heroCarousel.querySelector('.mac-url-text');
+
+        const slideUrls = [
+            'ikshana.linecraft.ai/production/line-flow/overview',
+            'ikshana.linecraft.ai/analytics/bottlenecks',
+            'ikshana.linecraft.ai/diagnostics/cycle-progression',
+            'ikshana.linecraft.ai/diagnostics/ab-variance',
+            'ikshana.linecraft.ai/signals/io-timeline',
+            'ikshana.linecraft.ai/analytics/24h-timeline'
+        ];
 
         let currentSlide = 0;
         const totalSlides = slides.length;
@@ -262,6 +272,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 tabBtns[currentSlide].setAttribute('aria-selected', 'true');
             }
             dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+
+            if (urlText && slideUrls[currentSlide]) {
+                urlText.textContent = slideUrls[currentSlide];
+            }
 
             startTime = performance.now();
         }

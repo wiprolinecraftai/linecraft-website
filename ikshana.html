@@ -390,103 +390,52 @@
                         <!-- macOS Window Body & Carousel Viewport -->
                         <div class="mac-window-body">
                             <div class="carousel-viewport">
-                                <!-- Slide 0 (Main Image: Manufacturing Line Flow Overview) -->
+                                <!-- Slide 0: Manufacturing Line Flow Overview -->
                                 <div class="carousel-slide active" data-slide="0">
                                     <div class="slide-media">
                                         <img src="./assets/images/ikshana-line-flow-overview.jpg" alt="Linecraft Ikshana - Manufacturing Line Flow Overview showing live robot stations, machine states, shift progress, and health KPIs">
                                     </div>
-                                    <div class="mac-dock-caption">
-                                        <div class="caption-lead-group">
-                                            <span class="caption-tag tag-blue">DATA-DRIVEN LINE ANALYTICS</span>
-                                            <span class="caption-kpi">OEE: 84.2% · Availability: 86.9% · Live Telemetry</span>
-                                        </div>
-                                        <p class="caption-desc">Full interconnected production line model tracks real-time robot station states (Body Prep, Spot Welding, Paint Prep) and isolates bottlenecks before buffers deplete.</p>
-                                    </div>
                                 </div>
 
-                                <!-- Slide 1 (Second Image: Production Bottleneck Analysis) -->
+                                <!-- Slide 1: Production Bottleneck Analysis -->
                                 <div class="carousel-slide" data-slide="1">
                                     <div class="slide-media">
                                         <img src="./assets/images/ikshana-bottleneck-analysis.png" alt="Linecraft AI - Production Bottleneck Analysis dashboard showing dynamic bottleneck intervals and downtime trends">
                                     </div>
-                                    <div class="mac-dock-caption">
-                                        <div class="caption-lead-group">
-                                            <span class="caption-tag tag-rose">BOTTLENECK ANALYSIS</span>
-                                            <span class="caption-kpi">Bottleneck Impact: -12.6% · Total Output: 128,450 Units</span>
-                                        </div>
-                                        <p class="caption-desc">Dynamic bottleneck intervals isolate shifting line constraints (OP20, OP50, OP210), quantifying lost capacity against ideal throughput in real time.</p>
-                                    </div>
                                 </div>
 
-                                <!-- Slide 2 (Cycle State Progression) -->
+                                <!-- Slide 2: Cycle State Progression -->
                                 <div class="carousel-slide" data-slide="2">
                                     <div class="slide-media">
                                         <img src="./assets/images/cycle-analysis-view1.png" alt="Ikshana Cycle Analysis - Cycle state progression curve and step status over time">
                                     </div>
-                                    <div class="mac-dock-caption">
-                                        <div class="caption-lead-group">
-                                            <span class="caption-tag tag-blue">CYCLE STATE PROGRESSION</span>
-                                            <span class="caption-kpi">Target: 32s | Actual: 114s</span>
-                                        </div>
-                                        <p class="caption-desc">Sub-cycle decomposition from Home to Final State reveals mechanical micro-stops and starvations masked by aggregate OEE.</p>
-                                    </div>
                                 </div>
 
-                                <!-- Slide 3 (A/B Comparison) -->
+                                <!-- Slide 3: A/B Comparison -->
                                 <div class="carousel-slide" data-slide="3">
                                     <div class="slide-media">
                                         <img src="./assets/images/cycle-analysis-ab-compare.png" alt="Ikshana Cycle A/B Comparison - Side-by-side cycle variance analysis and RFID latency">
                                     </div>
-                                    <div class="mac-dock-caption">
-                                        <div class="caption-lead-group">
-                                            <span class="caption-tag tag-rose">A/B VARIANCE TRACING</span>
-                                            <span class="caption-kpi">RFID Read: 113.6s vs 580.9s (Part Rejection)</span>
-                                        </div>
-                                        <p class="caption-desc">Side-by-side cycle comparison identifies specific state delays that cause downstream starvation and correlate with rejected workpieces.</p>
-                                    </div>
                                 </div>
 
-                                <!-- Slide 4 (I/O Signals) -->
+                                <!-- Slide 4: I/O Signals -->
                                 <div class="carousel-slide" data-slide="4">
                                     <div class="slide-media">
                                         <img src="./assets/images/cycle-analysis-view2.png" alt="Ikshana State Snapshot and I/O Transition Sequence showing OP50 Gantry starvation">
                                     </div>
-                                    <div class="mac-dock-caption">
-                                        <div class="caption-lead-group">
-                                            <span class="caption-tag tag-purple">PLC I/O SIGNALS</span>
-                                            <span class="caption-kpi">Starved for: OP50 Gantry | Duration: 132.5s</span>
-                                        </div>
-                                        <p class="caption-desc">Millisecond-accurate sensor and actuator transitions isolate whether a stoppage was an asset fault or an upstream feeder constraint.</p>
-                                    </div>
                                 </div>
 
-                                <!-- Slide 5 (Multi-Cycle Diagnostics) -->
+                                <!-- Slide 5: Multi-Cycle Diagnostics -->
                                 <div class="carousel-slide" data-slide="5">
                                     <div class="slide-media">
                                         <img src="./assets/images/cycle-analysis-view3.png" alt="Ikshana Multi-Cycle State Breakdown and 24-hour Asset State Timeline">
                                     </div>
-                                    <div class="mac-dock-caption">
-                                        <div class="caption-lead-group">
-                                            <span class="caption-tag tag-green">24H LINE TIMELINE</span>
-                                            <span class="caption-kpi">Shift Timeline: 00:00 to 24:00</span>
-                                        </div>
-                                        <p class="caption-desc">Continuous asset state visualization tracks how gantry delays cascade down the line to guide high-ROI maintenance interventions.</p>
-                                    </div>
                                 </div>
-
-                                <!-- Floating Glass Direction Controls -->
-                                <button class="carousel-control prev" id="carousel-prev" aria-label="Previous slide">&#10094;</button>
-                                <button class="carousel-control next" id="carousel-next" aria-label="Next slide">&#10095;</button>
                             </div>
                         </div>
 
-                        <!-- macOS Window Bottom Metadata Bar -->
+                        <!-- macOS Window Bottom Bar -->
                         <div class="mac-window-footer">
-                            <div class="footer-meta-pills">
-                                <span class="footer-pill">Asset: <strong>Interconnected Body Line</strong></span>
-                                <span class="footer-pill">Telemetry: <strong>Live PLC &amp; Robot Controllers</strong></span>
-                                <span class="footer-pill">Sampling: <strong>Sub-Second Real-Time Scan</strong></span>
-                            </div>
                             <!-- Dots Navigation Indicator -->
                             <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Slide Selector">
                                 <button class="dot active" data-slide="0" aria-label="Go to Slide 1"></button>
@@ -496,8 +445,8 @@
                                 <button class="dot" data-slide="4" aria-label="Go to Slide 5"></button>
                                 <button class="dot" data-slide="5" aria-label="Go to Slide 6"></button>
                             </div>
+                        </div>
                     </div>
-                </div>
             </div>
         </div>
     </header>
