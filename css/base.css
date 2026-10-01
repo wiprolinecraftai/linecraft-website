@@ -549,34 +549,6 @@ a {
     padding: 40px;
     box-shadow: var(--shadow-figma-card);
     scroll-margin-top: 130px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto auto;
-    gap: 0 40px;
-    align-items: start;
-}
-
-.mc-icon-title-row {
-    grid-column: 1;
-    grid-row: 1;
-}
-
-.mc-desc {
-    grid-column: 1;
-    grid-row: 2;
-}
-
-.mc-features {
-    grid-column: 1;
-    grid-row: 3;
-}
-
-.mc-visual {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    display: flex;
-    align-items: center;
-    height: 100%;
 }
 
 .mc-icon {
