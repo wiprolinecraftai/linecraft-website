@@ -129,7 +129,7 @@
     <header class="header-container">
         <nav class="nav-dock" aria-label="Main Navigation">
             <a href="./index.html" class="nav-brand">
-                <img class="logo" src="./assets/images/wp-linecraft-logo.png" alt="Linecraft AI">
+                <img class="logo" src="./assets/images/wp-linecraft-logo.svg" alt="Linecraft AI">
             </a>
 
             <div class="nav-links-cluster" id="nav-menu">
@@ -1067,273 +1067,233 @@
             </div>
 
             <div class="me-layout" style="margin-top: 60px;">
-                <aside class="me-sidebar">
-                    <div class="me-sticky-nav">
-                        <ul class="me-nav-list" id="module-nav">
-                            <li><a href="#mod-line-flow" class="me-link">Line Flow Architecture</a></li>
-                            <li><a href="#mod-dashboard" class="me-link active">Dashboards</a></li>
-                            <li><a href="#mod-cycle-analysis" class="me-link">Cycle Analysis</a></li>
-                            <li><a href="#mod-machine" class="me-link">Machine Telemetry</a></li>
-                            <li><a href="#mod-production" class="me-link">Production Flow</a></li>
-                            <li><a href="#mod-bottleneck" class="me-link">Bottleneck Analysis</a></li>
-                            <li><a href="#mod-critical" class="me-link">Critical Stations</a></li>
-                            <li><a href="#mod-loss" class="me-link">Loss Attribution</a></li>
-                            <li><a href="#mod-part" class="me-link">Part Tracing</a></li>
-                            <li><a href="#mod-alerts" class="me-link">Condition Monitoring</a></li>
-                            <li><a href="#mod-reports" class="me-link">Reports</a></li>
-                            <li><a href="#mod-config" class="me-link">Line Flow Configuration</a></li>
-                        </ul>
-                    </div>
-                </aside>
-
-                <div class="me-content">
+                <div class="me-content me-content-horizontal" style="grid-column: 1 / -1;">
                     <article class="module-card" id="mod-dashboard">
-                        <div class="mc-icon"><img src="./assets/images/dashboard.png" alt="Ikshana line flow dashboard icon"></div>
-                        <h3 class="mc-title">Role-Tailored Operational Dashboards &amp; Governance</h3>
-                        <p class="mc-desc">Connects macro executive governance with deep shopfloor engineering. Role-tailored operational views give plant directors, shift managers, and controls engineers the exact level of fidelity they need to govern throughput.</p>
-
-                        <!-- Persona View Switcher -->
-                        <div class="persona-switcher-bar">
-                            <button class="persona-tab-btn active" data-persona="leadership">For Operations Leadership &amp; Plant Directors</button>
-                            <button class="persona-tab-btn" data-persona="engineering">For Process, Reliability &amp; Controls Engineers</button>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/dashboard.png" alt=""></div>
+                            <h3 class="mc-title">Templatized &amp; Customizable Dashboards</h3>
                         </div>
-
-                        <!-- Leadership Persona Pane -->
-                        <div class="persona-pane active" id="pane-leadership">
-                            <div class="persona-kicker">EXECUTIVE &amp; PLANT GOVERNANCE</div>
-                            <div class="persona-lead">Shift Pacing, Daily Quota Governance &amp; Financial Loss Tracking</div>
-                            <ul class="mc-features">
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Real-Time Quota Governance:</strong> Line throughput pacing vs. daily customer delivery quota</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Financial Loss Translation:</strong> Converts micro-stoppages and starvation into dollar impact per shift</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Automated Morning Standup Briefings:</strong> Concise executive shift scorecards delivered prior to shift change</li>
-                            </ul>
-                        </div>
-
-                        <!-- Engineering Persona Pane -->
-                        <div class="persona-pane" id="pane-engineering">
-                            <div class="persona-kicker">PROCESS &amp; CONTROLS ENGINEERING</div>
-                            <div class="persona-lead">Sub-Second Telemetry, Transient Bottlenecks &amp; Verified RCA</div>
-                            <ul class="mc-features">
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Sub-Second PLC Register Traces:</strong> Micro-stop duration, clamp feedback, and pneumatic settling curves</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Transient Bottleneck Detection:</strong> Maps shifting constraints dynamically across serial and parallel buffers</li>
-                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Engineer-Verifiable Evidence:</strong> Audit chains linking every throughput loss to exact PLC tag timestamps</li>
-                            </ul>
-                        </div>
-
-                        <div class="mc-visual">
-                            <img src="./assets/images/ikshana-dashboard.png" alt="Ikshana production line flow dashboard">
-                        </div>
-                    </article>
-
-                    <article class="module-card" id="mod-cycle-analysis">
-                        <div class="mc-icon"><img src="./assets/images/bolt.png" alt="Ikshana cycle analysis icon"></div>
-                        <h3 class="mc-title">Sub-Second Cycle Analysis &amp; Variance Decomposition</h3>
-                        <p class="mc-desc">Decomposes mechanical machine cycles from Home State to Final State down to millisecond I/O transitions. Pinpoints hidden intra-cycle variance and robotic toolpath latency to help engineering teams <strong>swiftly achieve target cycle times on automatic stations</strong> without manually collecting PLC logs and robot counters.</p>
+                        <p class="mc-desc">View your line metrics and KPIs in a single glance. Customize views for
+                            operators, plant managers and executives, so everyone sees the data that matters most to
+                            them.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Target Cycle Time Attainment:</strong> Swiftly holds automatic stations to designed takt pacing</li>
+                                </svg> Real-time OEE tracking</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Zero Manual Data Extraction:</strong> Replaces manual stopwatch studies, robot counters, and operator notes</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Home-to-Final State Curves:</strong> Millisecond PLC sensor timings and pneumatic motion transitions</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Side-by-side A/B Cycle Benchmarking:</strong> Compares ideal vs. anomalous cycles to accelerate equipment proving</li>
+                                </svg> Custom KPI widget builder</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/cycle-analysis-ab-compare.png" alt="Ikshana Cycle Analysis side-by-side comparison view">
+                            <img src="./assets/images/ikshana-dashboard.jpg" alt="Dashboard module screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-machine">
-                        <div class="mc-icon"><img src="./assets/images/heatmap.png" alt="Ikshana machine telemetry icon"></div>
-                        <h3 class="mc-title">High-Frequency Machine &amp; Event Telemetry</h3>
-                        <p class="mc-desc">Sub-second telemetry directly from PLC registers. Gives automation suppliers, line builders, and plant engineers real-time visibility into cycle time deviations, machine-level inefficiencies, and recurring mechanical fault patterns to notably reduce equipment proving time.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/heatmap.png" alt=""></div>
+                            <h3 class="mc-title">Real-Time &amp; Historical Machine Monitoring</h3>
+                        </div>
+                        <p class="mc-desc">Go beyond a simple up/down status. Monitor key physical parameters — like
+                            temperature, pressure and clamp times — for every cell on your line, polled at sub-second
+                            intervals.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Line Builder &amp; Supplier Visibility:</strong> Real-time insight into cycle deviations, inefficiencies, and fault patterns</li>
+                                </svg> High-frequency telemetry</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Reduced Equipment Proving Time:</strong> Accelerates line trial commissioning and equipment buyoff milestones</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Sub-Second PLC Cycle Profiling:</strong> Captures micro-stops, clamp pressures, and temperatures within line flow</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> <strong>Live State &amp; Heatmaps:</strong> Automated root-event loss classification across all stations</li>
+                                </svg> Live state heatmaps</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-machine-monitoring.png"
-                                alt="Ikshana high-frequency machine monitoring interface">
+                            <img src="./assets/images/ikshana-machine-monitoring.jpg"
+                                alt="Machine monitoring module screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-production">
-                        <div class="mc-icon"><img src="./assets/images/production.png" alt="Ikshana production overview icon"></div>
-                        <h3 class="mc-title">Production Flow &amp; Demonstrated Potential Tracking</h3>
-                        <p class="mc-desc">Tracks real-time line pacing against your plant's Demonstrated Flow Potential. Exposes how micro-stoppages and upstream cycle variances propagate across buffers to siphon away proven capacity.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/production.png" alt=""></div>
+                            <h3 class="mc-title">Production Overview</h3>
+                        </div>
+                        <p class="mc-desc">See whether your line is meeting targets and monitor shift-level pacing in
+                            real time. Compare output across shifts, days and historical benchmarks.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Live gap analysis: Actual exit rate vs. Demonstrated Flow Potential</li>
+                                </svg> Shift-to-shift comparisons</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Shift-level pacing &amp; takt time adherence across line stages</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Upstream cycle variance propagation tracking across serial buffers</li>
+                                </svg> Target vs. actual pacing</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-production-overview.png"
-                                alt="Ikshana production overview and pacing monitor">
+                            <img src="./assets/images/ikshana-production-overview.jpg"
+                                alt="Production overview module screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-bottleneck">
-                        <div class="mc-icon"><img src="./assets/images/bottleneck.png" alt="Ikshana bottleneck analysis icon"></div>
-                        <h3 class="mc-title">Transient Bottleneck Analysis &amp; Throughput Gain</h3>
-                        <p class="mc-desc">Bottlenecks shift dynamically across buffers. Ikshana identifies transient bottlenecks, quantifies their exact effect on throughput, traces them to specific machine events, and tells teams where an improvement will generate the greatest production gain.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/bottleneck.png" alt=""></div>
+                            <h3 class="mc-title">Bottleneck Analysis</h3>
+                        </div>
+                        <p class="mc-desc">Automatically find which machines are the real constraint on your line.
+                            Stop spending money optimizing the wrong stations — let Ikshana's algorithm identify the
+                            actual flow restrictor.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Dynamic constraint shift detection &amp; tracing</li>
+                                </svg> Automatic constraint detection</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Quantified throughput gain &amp; ROI prioritization</li>
+                                </svg> Investment payback estimate</li>
                         </ul>
-                        <div class="mc-visual">
-                            <img src="./assets/images/ikshana-bottlenecks.png" alt="Ikshana transient bottleneck analysis interface">
+                        <div class="mc-visual mc-visual-shadowed">
+                            <img src="./assets/images/bottleneck-interface.jpg" alt="Bottleneck analysis interface screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-critical">
-                        <div class="mc-icon"><img src="./assets/images/critical.png" alt="Ikshana critical machine tracking icon"></div>
-                        <h3 class="mc-title">Critical Station &amp; Constraint Monitoring</h3>
-                        <p class="mc-desc">Monitors the specific stations governing total line throughput. Detects micro-fault triggers, speed losses, and buffer depletion risks before line output degrades.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/critical.png" alt=""></div>
+                            <h3 class="mc-title">Critical Machine Analysis</h3>
+                        </div>
+                        <p class="mc-desc">Drill down into the specific assets that need closer monitoring, based on
+                            historical criticality. Set up SMS and email alerts for specific micro-fault conditions.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Constraint sensitivity &amp; criticality ranking</li>
+                                </svg> Condition-based triggers</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Throughput-critical condition alerting</li>
+                                </svg> Multi-channel alerting</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-critical-machines.png" alt="Ikshana critical machine condition tracking">
+                            <img src="./assets/images/ikshana-critical-machines.jpg" alt="Critical machine analysis module screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-loss">
-                        <div class="mc-icon"><img src="./assets/images/loss-management.png" alt="Ikshana loss attribution icon"></div>
-                        <h3 class="mc-title">Root-Event Loss Attribution</h3>
-                        <p class="mc-desc">Decouples genuine machine breakdown from upstream starvation and downstream blocking. Automatically attributes lost hours to root machine events for clear, dispute-free accountability.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/loss-management.png" alt=""></div>
+                            <h3 class="mc-title">Loss Attribution &amp; Analysis</h3>
+                        </div>
+                        <p class="mc-desc">Stop guessing why you missed shift targets. Ikshana automatically captures
+                            and categorizes every micro-stoppage, so you can analyze each loss and its root cause
+                            instantly.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Starvation vs. blocking vs. breakdown decoupling</li>
+                                </svg> Automatic fault categorization</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Event-level loss tracing &amp; waterfall analytics</li>
+                                </svg> Waterfall loss charts</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-loss-management.png" alt="Ikshana loss attribution and waterfall analysis">
+                            <img src="./assets/images/ikshana-loss-management.jpg" alt="Loss management module screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-part">
-                        <div class="mc-icon"><img src="./assets/images/part-tracing.png" alt="Ikshana part tracing icon"></div>
-                        <h3 class="mc-title">Interconnected Part Tracing &amp; Flow History</h3>
-                        <p class="mc-desc">Follows individual workpieces through every station and intermediate buffer. Correlates cycle variances, station parameters, and quality inspection metrics per serial number.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/part-tracing.png" alt=""></div>
+                            <h3 class="mc-title">Lifecycle Part Tracing</h3>
+                        </div>
+                        <p class="mc-desc">Trace the exact lifecycle of a specific part through the entire production
+                            line, including every quality parameter and environmental condition at the moment it was
+                            processed.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Serial-level buffer transit &amp; cycle duration</li>
+                                </svg> Serial number genealogy</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Station parameter stamping &amp; defect correlation</li>
+                                </svg> Quality parameter stamping</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-part-tracing.png" alt="Ikshana lifecycle part tracing view">
+                            <img src="./assets/images/ikshana-part-tracing.jpg" alt="Part tracing module screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-alerts">
-                        <div class="mc-icon"><img src="./assets/images/alerts.png" alt="Ikshana condition alerts icon"></div>
-                        <h3 class="mc-title">Predictive Flow &amp; Micro-Fault Alerts</h3>
-                        <p class="mc-desc">Warns teams before micro-faults trigger line-wide blockages. Configurable thresholds alert maintenance and operations via SMS, email, or webhook when parameters drift.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/alerts.png" alt=""></div>
+                            <h3 class="mc-title">Real-Time, Configurable Alerts</h3>
+                        </div>
+                        <p class="mc-desc">Get notified the moment a machine deviates from its normal range — before a
+                            micro-fault turns into unplanned downtime. Set thresholds per machine, per shift, or per
+                            line.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Flow deviation &amp; buffer depletion alarms</li>
+                                </svg> Configurable threshold alerts</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Multi-channel alerts (SMS, Email, Webhooks)</li>
+                                </svg> SMS &amp; email notifications</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-alerts.png" alt="Ikshana condition monitoring alerts">
+                            <img src="./assets/images/ikshana-condition-monitoring.jpg" alt="Condition monitoring module screenshot">
                         </div>
                     </article>
 
                     <article class="module-card" id="mod-reports">
-                        <div class="mc-icon"><img src="./assets/images/report.png" alt="Ikshana reporting icon"></div>
-                        <h3 class="mc-title">Throughput &amp; Continuous Improvement Reports</h3>
-                        <p class="mc-desc">Standard and custom reports on line constraints, lost throughput, and verified ROI from implemented engineering actions — delivered automatically to engineering and leadership.</p>
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/report.png" alt=""></div>
+                            <h3 class="mc-title">Industry-Standard Reports</h3>
+                        </div>
+                        <p class="mc-desc">Create and schedule reports using out-of-the-box templates, or build your
+                            own — so plant managers and executives get the numbers they need without asking someone
+                            to pull a spreadsheet.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Constraint impact &amp; throughput ROI reports</li>
+                                </svg> Scheduled report delivery</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Automated shift &amp; executive distribution</li>
+                                </svg> Out-of-the-box templates</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-reports.png" alt="Ikshana automated production reporting">
+                            <img src="./assets/images/ikshana-reports.jpg" alt="Reports module screenshot">
                         </div>
                     </article>
 
-                    <article class="module-card" id="mod-config" style="margin-bottom: 0;">
-                        <div class="mc-icon"><img src="./assets/images/config.png" alt="Ikshana configuration manager icon"></div>
-                        <h3 class="mc-title">Line Topology &amp; Flow Configuration</h3>
-                        <p class="mc-desc">Maps PLC tags, conveyor buffer capacities, and station routing in minutes using a visual editor. Deploys non-invasively with zero modifications to PLC ladder logic.</p>
+                    <article class="module-card" id="mod-config">
+                        <div class="mc-icon-title-row">
+                            <div class="mc-icon"><img src="./assets/images/config.png" alt=""></div>
+                            <h3 class="mc-title">Configuration Manager</h3>
+                        </div>
+                        <p class="mc-desc">Map your raw PLC tags to standardized data definitions in minutes, using a
+                            visual interface — no custom ladder logic or edge code required.</p>
                         <ul class="mc-features">
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Visual buffer capacity &amp; line routing editor</li>
+                                </svg> Visual tag mapping</li>
                             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2">
                                     <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg> Non-invasive setup with zero PLC reprogramming</li>
+                                </svg> Standardized tag definitions</li>
                         </ul>
                         <div class="mc-visual">
-                            <img src="./assets/images/ikshana-config-manager.png" alt="Ikshana visual line configuration manager">
+                            <img src="./assets/images/ikshana-config-manager.jpg" alt="Configuration manager module screenshot">
                         </div>
                     </article>
                 </div>
@@ -1531,6 +1491,7 @@
 
     <script src="./js/base.js"></script>
     <script src="./js/ikshana.js"></script>
+    <script src="./js/card-stack.js"></script>
 </body>
 
 </html>

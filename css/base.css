@@ -653,6 +653,16 @@ body.nav-is-hidden .me-sticky-nav {
 }
 
 @media (max-width: 992px) {
+    .module-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .mc-visual {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
     .prod-hero-title {
         font-size: 2.1rem;
     }
