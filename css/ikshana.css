@@ -273,7 +273,7 @@
     grid-column: 1 / -1 !important;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 60px;
     padding: 60px 0;
 }
 

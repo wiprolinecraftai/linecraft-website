@@ -12,7 +12,7 @@ class CardStack {
     // Set initial styles for cards
     this.cards.forEach((card, index) => {
       card.style.position = 'sticky';
-      card.style.top = `100px`;
+      card.style.top = `150px`;
       card.setAttribute('data-card-index', index);
     });
 
@@ -38,7 +38,7 @@ class CardStack {
       // If card is above viewport, scale it down
       if (cardDistanceFromTop < 0) {
         const scrollAmount = Math.abs(cardDistanceFromTop);
-        const maxScroll = viewportHeight * 0.5;
+        const maxScroll = viewportHeight * 1;
         const progress = Math.min(scrollAmount / maxScroll, 1);
         const targetScale = Math.max(0.85, 1 - progress * 0.15);
         scale = targetScale;
