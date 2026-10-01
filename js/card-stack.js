@@ -12,7 +12,7 @@ class CardStack {
     // Set initial styles for cards
     this.cards.forEach((card, index) => {
       card.style.position = 'sticky';
-      card.style.top = `60px`;
+      card.style.top = `100px`;
       card.setAttribute('data-card-index', index);
     });
 
