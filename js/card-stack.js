@@ -33,7 +33,7 @@ class CardStack {
       // Calculate scale based on how far the card has scrolled past
       let scale = 1;
       let opacity = 1;
-      let zIndex = this.cards.length - index;
+      let zIndex = index;
 
       // If card is above viewport, scale it down
       if (cardDistanceFromTop < 0) {
@@ -42,7 +42,7 @@ class CardStack {
         const progress = Math.min(scrollAmount / maxScroll, 1);
         const targetScale = Math.max(0.85, 1 - progress * 0.15);
         scale = targetScale;
-        zIndex = index;
+        zIndex = this.cards.length - index;
       }
 
       // Apply transforms
