@@ -269,7 +269,7 @@
 /* ==========================================================
    Second Module Section: Horizontal Layout
    ========================================================== */
-.me-content:nth-of-type(2) .module-card {
+.me-content-horizontal .module-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto auto auto;
@@ -277,22 +277,22 @@
     align-items: start;
 }
 
-.me-content:nth-of-type(2) .mc-icon-title-row {
+.me-content-horizontal .mc-icon-title-row {
     grid-column: 1;
     grid-row: 1;
 }
 
-.me-content:nth-of-type(2) .mc-desc {
+.me-content-horizontal .mc-desc {
     grid-column: 1;
     grid-row: 2;
 }
 
-.me-content:nth-of-type(2) .mc-features {
+.me-content-horizontal .mc-features {
     grid-column: 1;
     grid-row: 3;
 }
 
-.me-content:nth-of-type(2) .mc-visual {
+.me-content-horizontal .mc-visual {
     grid-column: 2;
     grid-row: 1 / 4;
     display: flex;
@@ -304,12 +304,12 @@
    Responsive Adaptations
    ========================================================== */
 @media (max-width: 992px) {
-    .me-content:nth-of-type(2) .module-card {
+    .me-content-horizontal .module-card {
         grid-template-columns: 1fr;
         gap: 24px;
     }
 
-    .me-content:nth-of-type(2) .mc-visual {
+    .me-content-horizontal .mc-visual {
         grid-column: 1;
         grid-row: auto;
     }
