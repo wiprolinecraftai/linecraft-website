@@ -269,6 +269,10 @@
 /* ==========================================================
    Second Module Section: Horizontal Layout
    ========================================================== */
+.me-content-horizontal {
+    grid-column: 1 / -1 !important;
+}
+
 .me-content-horizontal .module-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
