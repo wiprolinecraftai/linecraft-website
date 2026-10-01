@@ -155,6 +155,10 @@
     padding: 22px;
 }
 
+.b-content .post-meta {
+    margin-bottom: 8px;
+}
+
 .b-title {
     font-size: 1.05rem;
     line-height: 1.4;
@@ -165,6 +169,7 @@
 .b-excerpt {
     font-size: 0.85rem;
     color: var(--ink-muted);
+    line-height: 1.55;
 }
 
 /* ==========================================================

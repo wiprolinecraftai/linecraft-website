@@ -3,123 +3,129 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
-       <loc>https://linecraft-website.vercel.app/</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
+       <loc>https://linecraft.ai/</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>weekly</changefreq>
        <priority>1.0000</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/index.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
+       <loc>https://linecraft.ai/ikshana.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>weekly</changefreq>
+       <priority>0.9000</priority>
+  </url>
+  <url>
+       <loc>https://linecraft.ai/rishi.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>weekly</changefreq>
+       <priority>0.9000</priority>
+  </url>
+  <url>
+       <loc>https://linecraft.ai/case-studies.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>weekly</changefreq>
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/ikshana.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
+       <loc>https://linecraft.ai/blog.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>weekly</changefreq>
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+       <loc>https://linecraft.ai/about.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7000</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/blog.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+       <loc>https://linecraft.ai/privacy-policy.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.5000</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/about.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+       <loc>https://linecraft.ai/cookie-policy.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.5000</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/privacy-policy.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+       <loc>https://linecraft.ai/terms-and-conditions.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.5000</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/cookie-policy.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.8000</priority>
+       <loc>https://linecraft.ai/case-studies/case-study-1.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies/case-study-1.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/case-studies/case-study-2.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies/case-study-2.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/case-studies/case-study-3.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies/case-study-3.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/case-studies/case-study-4.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies/case-study-4.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/case-studies/case-study-5.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies/case-study-5.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/case-studies/case-study-6.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies/case-study-6.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/case-studies/case-study-7.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/case-studies/case-study-7.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/blogs/article-1.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/blogs/article-1.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/blogs/article-2.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/blogs/article-2.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/blogs/article-3.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/blogs/article-3.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/blogs/article-4.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
   <url>
-       <loc>https://linecraft-website.vercel.app/blogs/article-4.html</loc>
-       <lastmod>2026-08-26T04:17:52+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://linecraft-website.vercel.app/blogs/article-5.html</loc>
-       <lastmod>2026-09-30T00:00:00+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
+       <loc>https://linecraft.ai/blogs/article-5.html</loc>
+       <lastmod>2026-10-01T00:00:00+00:00</lastmod>
+       <changefreq>monthly</changefreq>
+       <priority>0.7500</priority>
   </url>
 </urlset>
