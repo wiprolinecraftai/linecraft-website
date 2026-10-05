@@ -380,6 +380,15 @@
     align-items: start;
 }
 
+.hiw-layout > * {
+    min-width: 0;
+}
+
+.hiw-blueprint-card {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
 .hiw-steps-pane {
     display: flex;
     flex-direction: column;
@@ -1090,6 +1099,8 @@
     .me-content-horizontal .module-card {
         grid-template-columns: 1fr;
         gap: 24px;
+        height: auto;
+        min-height: 0;
         position: relative !important;
         top: auto !important;
         transform: none !important;
@@ -1122,6 +1133,32 @@
 
     .hiw-visual-pane {
         position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .hiw-step-row {
+        padding: 18px 16px;
+        gap: 12px;
+    }
+
+    .hiw-blueprint-card {
+        padding: 18px 14px;
+    }
+
+    .blueprint-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .blueprint-canvas {
+        padding: 16px 8px;
+        overflow-x: auto;
+    }
+
+    .phase-connect {
+        flex-wrap: wrap;
+        justify-content: center;
     }
 }
 

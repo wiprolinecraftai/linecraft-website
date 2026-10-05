@@ -98,7 +98,7 @@
     background: #ffffff;
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
-    padding: 13px 18px;
+    padding: 18px 24px;
     text-decoration: none;
     display: block;
     position: relative;
@@ -2029,6 +2029,7 @@
 .rishi-hero-image {
     display: block;
     width: 110%;
+    max-width: 100%;
     height: auto;
     max-height: 720px;
     object-fit: contain;
@@ -2230,6 +2231,7 @@
     position: relative;
     width: 100%;
     height: 480px;
+    overflow-x: clip;
 }
 
 .stagger-viewport {
@@ -2247,7 +2249,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, opacity 0.3s ease;
 }
 
 .stagger-card.is-center {
