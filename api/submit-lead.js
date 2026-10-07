@@ -19,51 +19,58 @@ export default async function handler(req, res) {
   }
 
   try {
-    const slackWebhookUrl = 'https://hooks.slack.com/services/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';
+    // Hardcoded per project owner's request; TEAMS_WEBHOOK_URL env var overrides it if set
+    const webhookUrl = process.env.TEAMS_WEBHOOK_URL || 'https://defaultdfc4fa8bfcad4fbbb659e15549f43d.a5.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/e753e1ee656a4727918aaca7f336f42b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=GfcydyDFucQUreKY1fzdmnqHIN2rcAIlzjy3cIcKjdw';
 
-    if (!slackWebhookUrl) {
-      console.error('Missing SLACK_WEBHOOK_URL environment variable');
-      return res.status(500).json({ error: 'Server configuration error' });
-    }
-
-    // Send formatted message block to Slack channel
-    const slackMessage = {
-      text: `🚀 *New Consultation Lead!*`,
-      blocks: [
+    // Adaptive Card wrapped in the envelope expected by the Teams webhook trigger
+    const teamsMessage = {
+      type: 'message',
+      attachments: [
         {
-          type: 'section',
-          text: {
-            type: 'mrkdwn',
-            text: `🚀 *New Lead Received from Linecraft AI's Website!*`
-          }
-        },
-        {
-          type: 'section',
-          fields: [
-            { type: 'mrkdwn', text: `*Email:*\n${email}` },
-            { type: 'mrkdwn', text: `*Name:*\n${name || 'Not provided'}` }
-          ]
-        },
-        {
-          type: 'section',
-          text: {
-            type: 'mrkdwn',
-            text: `*Notes / Requirements:*\n${notes || 'None provided'}`
+          contentType: 'application/vnd.microsoft.card.adaptive',
+          contentUrl: null,
+          content: {
+            $schema: 'http://adaptivecards.io/schemas/adaptive-card.json',
+            type: 'AdaptiveCard',
+            version: '1.4',
+            body: [
+              {
+                type: 'TextBlock',
+                text: "🚀 New Lead Received from Linecraft AI's Website!",
+                weight: 'Bolder',
+                size: 'Medium',
+                wrap: true
+              },
+              {
+                type: 'FactSet',
+                facts: [
+                  { title: 'Email', value: String(email) },
+                  { title: 'Name', value: String(name || 'Not provided') }
+                ]
+              },
+              { type: 'TextBlock', text: 'Notes / Requirements', weight: 'Bolder', spacing: 'Medium' },
+              { type: 'TextBlock', text: String(notes || 'None provided'), wrap: true }
+            ]
           }
         }
       ]
     };
 
-    await fetch(slackWebhookUrl, {
+    const response = await fetch(webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(slackMessage)
+      body: JSON.stringify(teamsMessage)
     });
+
+    if (!response.ok) {
+      console.error('Teams webhook responded with', response.status, await response.text());
+      return res.status(502).json({ error: 'Failed to send notification' });
+    }
 
     return res.status(200).json({ success: true });
 
   } catch (error) {
-    console.error('Slack Notification Error:', error);
+    console.error('Teams Notification Error:', error);
     return res.status(500).json({ error: 'Failed to send notification' });
   }
 }
