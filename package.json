@@ -5,8 +5,5 @@
   "scripts": {
     "dev": "bash start.sh",
     "start": "bash start.sh"
-  },
-  "dependencies": {
-    "googleapis": "^144.0.0"
   }
 }

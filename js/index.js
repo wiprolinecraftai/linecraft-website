@@ -173,6 +173,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.height = `${cardSize * 0.78}px`;
                 card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg)`;
 
+                const fieldWidth = track.parentElement.clientWidth || track.clientWidth;
+                const fullyVisible = Math.abs(translateX) + cardSize / 2 + 8 <= fieldWidth / 2;
+                card.style.opacity = fullyVisible ? '1' : '0';
+                card.style.pointerEvents = fullyVisible ? '' : 'none';
+
                 card.onclick = () => {
                     if (position !== 0) handleShift(position);
                 };
