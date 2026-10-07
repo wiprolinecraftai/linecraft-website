@@ -20,7 +20,7 @@ export default async function handler(req, res) {
 
   try {
     // Hardcoded per project owner's request; TEAMS_WEBHOOK_URL env var overrides it if set
-    const webhookUrl = process.env.TEAMS_WEBHOOK_URL || 'https://defaultdfc4fa8bfcad4fbbb659e15549f43d.a5.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/e753e1ee656a4727918aaca7f336f42b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=GfcydyDFucQUreKY1fzdmnqHIN2rcAIlzjy3cIcKjdw';
+    const webhookUrl = process.env.TEAMS_WEBHOOK_URL || 'https://defaultdfc4fa8bfcad4fbbb659e15549f43d.a5.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/93ac480d990c4b7a896c56d7796d6ca2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=simO58yBGA7FaNKb0ZacdjwwK_95gdqdOw2WVWv7qP8';
 
     // Adaptive Card wrapped in the envelope expected by the Teams webhook trigger
     const teamsMessage = {
