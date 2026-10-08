@@ -2,19 +2,20 @@
 <html lang="en">
 
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7E34XKB040"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7E34XKB040"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-  gtag('config', 'G-7E34XKB040');
-</script>
+        gtag('config', 'G-7E34XKB040');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>State-Level Intelligence in Manufacturing | Wipro Linecraft AI</title>
-    <meta name="description" content="How Linecraft AI helps manufacturing teams understand machine behaviour and uncover recurring production losses using cycle drill down to state statistics.">
+    <meta name="description"
+        content="How Linecraft AI helps manufacturing teams understand machine behaviour and uncover recurring production losses using cycle drill down to state statistics.">
     <link rel="canonical" href="https://linecraft.ai/blogs/article-6.html">
 
     <!-- Open Graph / Facebook -->
@@ -22,14 +23,16 @@
     <meta property="og:url" content="https://linecraft.ai/blogs/article-6.html">
     <meta property="og:site_name" content="Wipro Linecraft AI">
     <meta property="og:title" content="Inside the Machine: Uncover State-Level Intelligence with Linecraft AI">
-    <meta property="og:description" content="How Linecraft AI helps manufacturing teams understand machine behaviour and uncover recurring production losses using cycle drill down to state statistics.">
+    <meta property="og:description"
+        content="How Linecraft AI helps manufacturing teams understand machine behaviour and uncover recurring production losses using cycle drill down to state statistics.">
     <meta property="og:image" content="https://linecraft.ai/assets/images/article-6-hero.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://linecraft.ai/blogs/article-6.html">
     <meta name="twitter:title" content="Inside the Machine: Uncover State-Level Intelligence with Linecraft AI">
-    <meta name="twitter:description" content="How Linecraft AI helps manufacturing teams understand machine behaviour and uncover recurring production losses using cycle drill down to state statistics.">
+    <meta name="twitter:description"
+        content="How Linecraft AI helps manufacturing teams understand machine behaviour and uncover recurring production losses using cycle drill down to state statistics.">
     <meta name="twitter:image" content="https://linecraft.ai/assets/images/article-6-hero.png">
 
     <!-- Structured Data (JSON-LD) -->
@@ -145,8 +148,8 @@
     </header>
 
     <div class="article-hero-img-container reveal-up">
-        <img src="../assets/images/article-6-hero.png" alt="Inside the Machine: Uncover State-Level Intelligence with Linecraft AI"
-            class="a-hero-img">
+        <img src="../assets/images/article-6-hero.png"
+            alt="Inside the Machine: Uncover State-Level Intelligence with Linecraft AI" class="a-hero-img">
     </div>
 
     <!-- Content Split Layout Grid -->
@@ -160,66 +163,101 @@
                         <li><a href="#section-1" class="toc-link active">Every Cycle Has a Story</a></li>
                         <li><a href="#section-2" class="toc-link">The Pattern Matters as Much as the Event</a></li>
                         <li><a href="#section-3" class="toc-link">A Clearer Starting Point for Improvement</a></li>
-                        <li><a href="#section-4" class="toc-link">Better Visibility Supports Better Production Decisions</a></li>
+                        <li><a href="#section-4" class="toc-link">Better Visibility Supports Better Production
+                                Decisions</a></li>
                         <li><a href="#author-bio" class="toc-link">About the Author</a></li>
                     </ul>
                 </div>
             </aside>
 
             <article class="a-content">
-                <p class="a-lead">How Linecraft AI helps manufacturing teams understand machine behaviour and uncover recurring production losses.</p>
+                <p class="a-lead">How Linecraft AI helps manufacturing teams understand machine behaviour and uncover
+                    recurring production losses.</p>
 
-                <p>A machine is running. Parts are moving. There is no obvious breakdown. Yet some cycles take longer than expected, and the team cannot explain where the extra time goes.</p>
+                <p>A machine is running. Parts are moving. There is no obvious breakdown. Yet some cycles take longer
+                    than expected, and the team cannot explain where the extra time goes.</p>
 
-                <p>These are often the losses that are hardest to investigate. A brief wait, a slower movement or a delayed transition may be easy to overlook in a single cycle. When the same behaviour repeats, it deserves a closer look.</p>
+                <p>These are often the losses that are hardest to investigate. A brief wait, a slower movement or a
+                    delayed transition may be easy to overlook in a single cycle. When the same behaviour repeats, it
+                    deserves a closer look.</p>
 
                 <p>Understanding that behaviour starts with seeing what happens inside the machine.</p>
 
                 <h2 id="section-1">Every cycle has a story</h2>
-                <p>A cycle time tells you how long an operation took. Inside that number is a sequence of actions: a part arrives, a clamp closes, processing begins, and the finished part moves on. Each action contributes to the overall result.</p>
+                <p>A cycle time tells you how long an operation took. Inside that number is a sequence of actions: a
+                    part arrives, a clamp closes, processing begins, and the finished part moves on. Each action
+                    contributes to the overall result.</p>
 
-                <p>Linecraft AI helps teams examine these actions and the signals that mark their transitions. Engineers can look more closely at where time was spent and understand the machine’s behaviour around a delay. This gives them a specific point to investigate when the cycle time alone cannot explain the problem.</p>
+                <p>Linecraft AI helps teams examine these actions and the signals that mark their transitions. Engineers
+                    can look more closely at where time was spent and understand the machine’s behaviour around a delay.
+                    This gives them a specific point to investigate when the cycle time alone cannot explain the
+                    problem.</p>
 
                 <div class="a-callout">
                     <h4>From Macro Cycle Time to Micro Sequence States</h4>
-                    <p>Aggregated cycle metrics only tell you that a station is running slow. State-level intelligence decomposes every cycle into its atomic actions—clamping, positioning, machining, unclamping—isolating exact transition lags in real time.</p>
+                    <p>Aggregated cycle metrics only tell you that a station is running slow. State-level intelligence
+                        decomposes every cycle into its atomic actions—clamping, positioning, machining,
+                        unclamping—isolating exact transition lags in real time.</p>
                 </div>
 
                 <h2 id="section-2">The pattern matters as much as the event</h2>
-                <p>One slow action may be an exception. The same action taking longer across many cycles points to a recurring problem.</p>
+                <p>One slow action may be an exception. The same action taking longer across many cycles points to a
+                    recurring problem.</p>
 
-                <img class="article-img" src="../assets/images/article-6-img-1.png" alt="State Analysis and Cycle Drill Down in Linecraft AI">
-                <p class="article-img-text">Figure 1: Investigating recurring micro-delays at the state level across hundreds of cycles reveals hidden performance variations.</p>
+                <img class="article-img" src="../assets/images/article-6-img-1.png"
+                    alt="State Analysis and Cycle Drill Down in Linecraft AI">
+                <p class="article-img-text">Figure 1: Investigating recurring micro-delays at the state level across
+                    hundreds of cycles reveals hidden performance variations.</p>
 
-                <p>Imagine a clamping action that usually completes quickly but occasionally holds up the next step. Looking at one delayed cycle reveals what happened on that occasion. Studying the same action across hundreds or thousands of cycles helps show how often it repeats and how much its duration varies.</p>
+                <p>Imagine a clamping action that usually completes quickly but occasionally holds up the next step.
+                    Looking at one delayed cycle reveals what happened on that occasion. Studying the same action across
+                    hundreds or thousands of cycles helps show how often it repeats and how much its duration varies.
+                </p>
 
-                <p>With this context, teams can focus their investigation on a recurring behaviour instead of relying on a single observation. Linecraft’s state analysis supports that deeper understanding of how a machine performs over time.</p>
+                <p>With this context, teams can focus their investigation on a recurring behaviour instead of relying on
+                    a single observation. Linecraft’s state analysis supports that deeper understanding of how a machine
+                    performs over time.</p>
 
                 <h2 id="section-3">A clearer starting point for improvement</h2>
-                <p>When engineers can locate the action associated with a delay, they can focus their checks on the relevant mechanism, signals or operating conditions. The analysis guides the investigation; the team determines the underlying cause and the right corrective action.</p>
+                <p>When engineers can locate the action associated with a delay, they can focus their checks on the
+                    relevant mechanism, signals or operating conditions. The analysis guides the investigation; the team
+                    determines the underlying cause and the right corrective action.</p>
 
-                <p>After a change, the same behaviour can be reviewed again. Is the action more consistent? Are prolonged waits less frequent? Have overall cycle times become more stable? These questions help teams check whether the fix made a lasting difference.</p>
+                <p>After a change, the same behaviour can be reviewed again. Is the action more consistent? Are
+                    prolonged waits less frequent? Have overall cycle times become more stable? These questions help
+                    teams check whether the fix made a lasting difference.</p>
 
                 <blockquote class="a-quote">
-                    "Linecraft AI connects the overall cycle with the actions inside it, helping manufacturing teams understand where to investigate and what to improve. The opportunity often begins with a small detail: an action that takes longer than it should, repeatedly."
+                    "Linecraft AI connects the overall cycle with the actions inside it, helping manufacturing teams
+                    understand where to investigate and what to improve. The opportunity often begins with a small
+                    detail: an action that takes longer than it should, repeatedly."
                 </blockquote>
 
                 <h2 id="section-4">Better visibility supports better production decisions</h2>
-                <p>Addressing recurring delays can improve machine consistency and, where the affected operation limits line flow, support better production performance.</p>
+                <p>Addressing recurring delays can improve machine consistency and, where the affected operation limits
+                    line flow, support better production performance.</p>
 
-                <p>Linecraft AI connects the overall cycle with the actions inside it, helping manufacturing teams understand where to investigate and what to improve. The opportunity often begins with a small detail: an action that takes longer than it should, repeatedly.</p>
+                <p>Linecraft AI connects the overall cycle with the actions inside it, helping manufacturing teams
+                    understand where to investigate and what to improve. The opportunity often begins with a small
+                    detail: an action that takes longer than it should, repeatedly.</p>
 
-                <p>Explore how Linecraft AI can help your team understand machine behaviour and investigate hidden production losses using Cycle Drill Down to State Statistics.</p>
+                <p>Explore how Linecraft AI can help your team understand machine behaviour and investigate hidden
+                    production losses using Cycle Drill Down to State Statistics.</p>
 
                 <div id="author-bio" class="a-author-bio">
                     <h3>About the Author</h3>
                     <h4>Mahesh Bhutada</h4>
-                    <p>Product Manager at Wipro Linecraft AI, helping discrete and process manufacturers achieve zero unplanned downtime, identify shifting bottlenecks, and decode machine behaviour at the state level.</p>
+                    <p>Senior Product Manager at Wipro Linecraft AI, with experience spanning enterprise software,
+                        automotive, manufacturing, and industrial IoT. Bringing a blend of engineering expertise,
+                        product strategy, and customer-centric innovation, he is passionate about leveraging AI and
+                        emerging technologies to build scalable products, accelerate industrial digital transformation,
+                        and deliver measurable business impact.</p>
                 </div>
 
                 <div class="a-cta-box">
                     <h3>Uncover Hidden Production Losses in Your Lines</h3>
-                    <p>Explore how Linecraft AI helps manufacturing teams understand machine behaviour and eliminate recurring delays using Cycle Drill Down to State Statistics.</p>
+                    <p>Explore how Linecraft AI helps manufacturing teams understand machine behaviour and eliminate
+                        recurring delays using Cycle Drill Down to State Statistics.</p>
                     <button class="cta-banner-light" data-open-modal="expert-modal">Consult an Expert</button>
                 </div>
             </article>
