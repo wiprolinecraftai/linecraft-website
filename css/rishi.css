@@ -15,11 +15,16 @@
 }
 
 /* ==========================================================
-   Interactive Rishi Terminal Demo
+   Hero Video & Interactive Rishi Terminal Demo
    ========================================================== */
+.prod-hero-section .promo-video-showcase {
+    padding-bottom: 88px;
+}
+
 .rishi-terminal-stage {
-    margin-top: 56px;
-    padding-bottom: 100px;
+    margin-top: 0;
+    margin-bottom: 56px;
+    padding-bottom: 0;
 }
 
 .rishi-interactive-container {
@@ -348,6 +353,14 @@
 }
 
 @media (max-width: 600px) {
+    .prod-hero-section .promo-video-showcase {
+        padding-bottom: 64px;
+    }
+
+    .rishi-terminal-stage {
+        margin-bottom: 40px;
+    }
+
     .rishi-interactive-container {
         grid-template-columns: 1fr;
     }

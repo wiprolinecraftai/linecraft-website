@@ -1014,3 +1014,181 @@ body.nav-is-hidden .me-sticky-nav {
         font-size: 2rem;
     }
 }
+
+/* ==========================================================
+   Embedded Promo Video Showcase (Homepage & Product Heroes)
+   ========================================================== */
+.hero-video-showcase,
+.promo-video-showcase {
+    margin-top: 44px;
+}
+
+.promo-video-frame {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    background: #061417;
+    color: #f8fafc;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(5, 0, 64, 0.14);
+    box-shadow:
+        0 24px 56px -14px rgba(5, 0, 64, 0.2),
+        0 4px 12px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.promo-video-element {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #061417;
+    color: #f8fafc;
+}
+
+.promo-play-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+}
+
+.promo-video-frame[data-state="playing"] .promo-play-overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.promo-play-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(6, 20, 23, 0.18) 0%, rgba(6, 20, 23, 0.45) 100%);
+    transition: background 0.25s ease;
+}
+
+.promo-play-overlay:hover .promo-play-scrim {
+    background: radial-gradient(circle at 50% 50%, rgba(6, 20, 23, 0.1) 0%, rgba(6, 20, 23, 0.36) 100%);
+}
+
+.promo-play-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 22px 12px 12px;
+    border-radius: var(--radius-full);
+    background: rgba(6, 20, 23, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.45);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background 0.22s ease;
+}
+
+.promo-play-overlay:hover .promo-play-pill {
+    transform: translateY(-2px) scale(1.02);
+    background: rgba(6, 20, 23, 0.92);
+    border-color: rgba(45, 212, 191, 0.6);
+}
+
+.promo-play-overlay:focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: -3px;
+}
+
+.promo-play-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #14b8a6;
+    color: #041214;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+}
+
+.promo-play-icon svg {
+    margin-left: 2px;
+}
+
+.promo-play-overlay:hover .promo-play-icon {
+    background: #2dd4bf;
+    transform: scale(1.06);
+}
+
+.promo-play-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+}
+
+.promo-play-label {
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.promo-play-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #99f6e4;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+    .hero-video-showcase,
+    .promo-video-showcase {
+        margin-top: 32px;
+    }
+
+    .promo-video-frame {
+        border-radius: var(--radius-md);
+    }
+
+    .promo-play-pill {
+        gap: 10px;
+        padding: 9px 16px 9px 9px;
+    }
+
+    .promo-play-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .promo-play-label {
+        font-size: 0.84rem;
+    }
+
+    .promo-play-meta {
+        font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-play-overlay,
+    .promo-play-scrim,
+    .promo-play-pill,
+    .promo-play-icon {
+        transition: none;
+    }
+}

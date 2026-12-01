@@ -213,4 +213,38 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: true });
     }
+
+    // --- Embedded Promo Video Players ---
+    document.querySelectorAll('.promo-video-frame').forEach(frame => {
+        const video = frame.querySelector('.promo-video-element');
+        const playBtn = frame.querySelector('.promo-play-overlay');
+        if (!video || !playBtn) return;
+
+        const playLabel = playBtn.querySelector('.promo-play-label');
+        const replayText = playBtn.getAttribute('data-replay-label') || 'Replay Video';
+
+        playBtn.addEventListener('click', () => {
+            video.controls = true;
+            frame.setAttribute('data-state', 'playing');
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    frame.setAttribute('data-state', 'idle');
+                });
+            }
+        });
+
+        video.addEventListener('play', () => {
+            video.controls = true;
+            frame.setAttribute('data-state', 'playing');
+        });
+
+        video.addEventListener('ended', () => {
+            video.controls = false;
+            frame.setAttribute('data-state', 'ended');
+            if (playLabel) {
+                playLabel.textContent = replayText;
+            }
+        });
+    });
 });

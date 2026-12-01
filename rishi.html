@@ -274,82 +274,120 @@
             </div>
         </div>
 
-        <!-- Interactive Rishi Terminal Demo -->
-        <div class="stage-boundary rishi-terminal-stage reveal-up">
-            <div class="rishi-interactive-container">
-                <div class="rishi-bot-sidebar">
-                    <div class="r-sidebar-top">
-                        <div class="r-logo">
-                            <img src="./assets/images/rishi-sidebar-logo.png" alt="Rishi">
-                        </div>
-                        <button class="r-icon-btn" aria-label="New conversation">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <!-- Rishi Analytics Promo Video Showcase -->
+        <div class="stage-boundary promo-video-showcase" id="rishi-promo-video">
+            <div class="promo-video-frame" data-state="idle">
+                <video
+                    id="rishi-hero-promo-video"
+                    class="promo-video-element"
+                    poster="./assets/images/wipro-linecraft-rishi-promo-poster.webp"
+                    preload="metadata"
+                    playsinline
+                    width="1920"
+                    height="1080"
+                    aria-label="Rishi AI analytics walkthrough video">
+                    <source src="./assets/videos/Wipro-Linecraft-AI-Rishi-Analytics-Promo.mp4" type="video/mp4">
+                    Your browser does not support embedded MP4 videos. You can <a href="./assets/videos/Wipro-Linecraft-AI-Rishi-Analytics-Promo.mp4">download the Rishi promo video</a> instead.
+                </video>
+
+                <button
+                    type="button"
+                    class="promo-play-overlay"
+                    id="rishi-promo-play"
+                    data-replay-label="Replay Rishi Walkthrough"
+                    aria-label="Play Rishi AI analytics walkthrough video (50 seconds)">
+                    <span class="promo-play-scrim" aria-hidden="true"></span>
+                    <span class="promo-play-pill">
+                        <span class="promo-play-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
                             </svg>
-                        </button>
-                    </div>
-                    <div class="r-sidebar-bottom">
-                        <button class="r-icon-btn" aria-label="Expand">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="rishi-bot-main">
-                    <div id="rishi-home-screen" class="rishi-home-screen">
-                        <div class="rishi-greeting">
-                            <div class="rishi-glow-logo">
-                                <img src="./assets/images/rishi-product-logo.png" alt="Rishi">
-                            </div>
-                            <h3>Rishi Agent Terminal</h3>
-                            <p>Query station cycle times, availability anomalies, or machine alarms</p>
-                        </div>
-
-                        <div class="rishi-input-box">
-                            <input type="text" id="rishi-chat-input"
-                                placeholder="Ask for availability RCA, cycle time shifts, or SOP checks...">
-                            <span class="rishi-input-hint">Press Enter to ask</span>
-                        </div>
-
-                        <div class="rishi-presets-grid">
-                            <div class="r-preset-col">
-                                <div class="r-preset-header">AVAILABILITY</div>
-                                <button class="r-preset-btn">Provide availability RCA for all machines</button>
-                                <button class="r-preset-btn">Provide daily availability trend line graph</button>
-                            </div>
-                            <div class="r-preset-col">
-                                <div class="r-preset-header">PERFORMANCE</div>
-                                <button class="r-preset-btn">Provide performance RCA for all machines</button>
-                                <button class="r-preset-btn">Generate daywise heatmap for all machines</button>
-                            </div>
-                            <div class="r-preset-col">
-                                <div class="r-preset-header">QUALITY</div>
-                                <button class="r-preset-btn">Provide top 3 faults with highest downtime</button>
-                                <button class="r-preset-btn">Provide quality RCA for all machines</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="rishi-chat-screen" class="rishi-chat-screen" style="display: none;">
-                        <div class="r-chat-history" id="r-chat-history"></div>
-                    </div>
-                </div>
+                        </span>
+                        <span class="promo-play-copy">
+                            <span class="promo-play-label">Watch Rishi Walkthrough</span>
+                            <span class="promo-play-meta">0:50 &middot; Rishi Analytics AI</span>
+                        </span>
+                    </span>
+                </button>
             </div>
         </div>
     </header>
 
     <!-- Capabilities Explorer -->
-    <section class="module-explorer-section">
+    <section class="module-explorer-section" id="capabilities">
         <div class="stage-boundary">
             <div class="canvas-header-spec reveal-up">
                 <span class="section-kicker">CAPABILITIES</span>
                 <h2 class="section-title">Four Ways Rishi Investigates Your Line.</h2>
                 <p class="section-lead">Each capability answers a different kind of question about your
                     production line.</p>
+            </div>
+
+            <!-- Interactive Rishi Terminal Demo -->
+            <div class="rishi-terminal-stage reveal-up" id="rishi-terminal">
+                <div class="rishi-interactive-container">
+                    <div class="rishi-bot-sidebar">
+                        <div class="r-sidebar-top">
+                            <div class="r-logo">
+                                <img src="./assets/images/rishi-sidebar-logo.png" alt="Rishi">
+                            </div>
+                            <button class="r-icon-btn" aria-label="New conversation">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="r-sidebar-bottom">
+                            <button class="r-icon-btn" aria-label="Expand">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rishi-bot-main">
+                        <div id="rishi-home-screen" class="rishi-home-screen">
+                            <div class="rishi-greeting">
+                                <div class="rishi-glow-logo">
+                                    <img src="./assets/images/rishi-product-logo.png" alt="Rishi">
+                                </div>
+                                <h3>Rishi Agent Terminal</h3>
+                                <p>Query station cycle times, availability anomalies, or machine alarms</p>
+                            </div>
+
+                            <div class="rishi-input-box">
+                                <input type="text" id="rishi-chat-input"
+                                    placeholder="Ask for availability RCA, cycle time shifts, or SOP checks...">
+                                <span class="rishi-input-hint">Press Enter to ask</span>
+                            </div>
+
+                            <div class="rishi-presets-grid">
+                                <div class="r-preset-col">
+                                    <div class="r-preset-header">AVAILABILITY</div>
+                                    <button class="r-preset-btn">Provide availability RCA for all machines</button>
+                                    <button class="r-preset-btn">Provide daily availability trend line graph</button>
+                                </div>
+                                <div class="r-preset-col">
+                                    <div class="r-preset-header">PERFORMANCE</div>
+                                    <button class="r-preset-btn">Provide performance RCA for all machines</button>
+                                    <button class="r-preset-btn">Generate daywise heatmap for all machines</button>
+                                </div>
+                                <div class="r-preset-col">
+                                    <div class="r-preset-header">QUALITY</div>
+                                    <button class="r-preset-btn">Provide top 3 faults with highest downtime</button>
+                                    <button class="r-preset-btn">Provide quality RCA for all machines</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="rishi-chat-screen" class="rishi-chat-screen" style="display: none;">
+                            <div class="r-chat-history" id="r-chat-history"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="me-layout">
@@ -396,9 +434,9 @@
                     <article class="module-card" id="mod-rag">
                         <div class="mc-icon"><img src="./assets/images/config.png" alt="Document search icon"></div>
                         <h3 class="mc-title">Get Answers From Your Own Documents</h3>
-                        <p class="mc-desc">Rishi reads your O&amp;M manuals, maintenance logs and changeover SOPs, and
-                            answers your question with an exact page citation — so you can verify it, not just trust
-                            it.</p>
+                        <p class="mc-desc">Powered by Retrieval-Augmented Generation (RAG), Rishi reads your O&amp;M manuals,
+                            maintenance logs and changeover SOPs, and answers your question with an exact page citation
+                            — so you can verify it, not just trust it.</p>
                         <div class="mc-visual">
                             <img src="./assets/images/rishi-rag.png" alt="Document search screenshot">
                         </div>
